@@ -5,7 +5,7 @@
     var nSol = document.querySelectorAll("details.woo-solution").length, nPf = sols.length - nSol;
     var whatAll = nSol && nPf ? "všechna řešení a důkazy" : nPf ? "všechny důkazy" : "všechna řešení";
     var h1 = document.querySelector(".md-content__inner h1");
-    if (!sols.length || !h1) return;
+    if (!sols.length || !h1 || document.getElementById("quiz-app")) return;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "woo-toggle";

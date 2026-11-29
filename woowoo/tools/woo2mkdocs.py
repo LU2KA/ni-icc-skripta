@@ -947,7 +947,7 @@ def write_pdf_doc(chapters):
             if body:
                 parts.append(body)
     (DOCS / "index.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-    copy_assets(skip=("tex-svg-full.js", "mathjax-config.js", "woo.js", "pojmy.js"))
+    copy_assets(skip=("tex-svg-full.js", "mathjax-config.js", "woo.js", "pojmy.js", "quiz.js"))
     write_config({
         "site_name": SITE_NAME,
         "site_description": SITE_DESC,
@@ -1013,7 +1013,16 @@ def write_site(chapters):
     (DOCS / "index.md").write_text("\n\n".join(home) + "\n", encoding="utf-8")
 
     # navigace
-    nav = [{"Úvod": "index.md"}]
+    nav = [{"Úvod": "index.md"}, {"Procvičování": "procvicovani/index.md"}]
+    # procvičovací stránka: data (javascripts/quiz-data.js) doplní po buildu tools/build_quiz.py, logika je v quiz.js
+    (DOCS / "procvicovani").mkdir(exist_ok=True)
+    (DOCS / "procvicovani" / "index.md").write_text(
+        "# Procvičování\n\n"
+        "Úlohy k zápočtovému testu ze všech částí skript (typové úlohy, ukázkový test, cvičení, úlohy navíc a sbírka) "
+        "podle čtyř typů úloh testu. Vyfiltruj si, co chceš procvičit, a procházej úlohy jednu po druhé. "
+        "U každé si můžeš označit, že je hotová, a napsat poznámku.\n\n"
+        '<div id="quiz-app"><p>Načítám úlohy…</p></div>\n'
+        '<script src="../javascripts/quiz-data.js"></script>\n', encoding="utf-8")
     for g, chs in groups:
         entries = []
         for ch in chs:
@@ -1049,7 +1058,7 @@ def write_site(chapters):
         "markdown_extensions": ["attr_list", {"toc": {"permalink": True, "toc_depth": 3}},
                                 {"pymdownx.arithmatex": {"generic": True}}],
         "extra_css": ["stylesheets/extra.css"],
-        "extra_javascript": ["javascripts/mathjax-config.js", mathjax, "javascripts/woo.js"],
+        "extra_javascript": ["javascripts/mathjax-config.js", mathjax, "javascripts/woo.js", "javascripts/quiz.js"],
         "plugins": ["search", "offline"],
         "nav": nav,
     }

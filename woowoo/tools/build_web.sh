@@ -17,5 +17,6 @@ if [ "$1" = "serve" ]; then
 else
   NO_MKDOCS_2_WARNING=1 .venv/bin/mkdocs build -q -f .build/mkdocs/mkdocs.yml
   .venv/bin/python tools/link_terms.py "$OUT/html"      # vyskakovací definice (src/pojmy.yaml)
+  python3 tools/build_quiz.py "$OUT/html"              # data pro procvičování (procvicovani/index.html)
   echo "web: $OUT/html/index.html"
 fi
