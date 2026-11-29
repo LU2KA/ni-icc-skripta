@@ -88,6 +88,83 @@
   k $n$ a polynomiální velikost dotazů.
 
 
+  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5 a 2.7 až 2.9 ukazujeme na stejném grafu $G$
+  s $n=8$ vrcholy a $m=10$ hranami: trojúhelníky $abc$ a $def$ spojené hranou $cd$ a cestou $b-g-h-f$. Vrcholy
+  procházíme v abecedním pořadí, hrany v pořadí $ab,ac,bc,cd,de,df,ef,bg,gh,hf$.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-08
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
+
+  Hodnoty, které v úlohách vyjdou (ověřené hrubou silou):
+
+  .table:
+    columns: 'lcl'
+
+    .row:
+      head: true
+
+      veličina
+
+      hodnota
+
+      nejmenší (největší) řešení
+
+    .row:
+
+      vrcholové pokrytí $\tau(G)$
+
+      $5$
+
+      např. $\{a,b,d,e,h\}$ (celkem 10 nejmenších)
+
+    .row:
+
+      hamiltonovská kružnice
+
+      ~
+
+      jediná: $a,b,g,h,f,e,d,c,a$
+
+    .row:
+
+      chromatické číslo $\chi(G)$
+
+      $3$
+
+      třídy např. $\{a,f\},\{b,d,h\},\{c,e,g\}$
+
+    .row:
+
+      dominující množina $\gamma(G)$
+
+      $2$
+
+      jediná: $\{b,f\}$
+
+    .row:
+
+      zpětnovazební množina $\mathrm{fvs}(G)$
+
+      $2$
+
+      např. $\{a,d\}$ (celkem 8 nejmenších)
+
+    .row:
+
+      souvislé vrcholové pokrytí $\tau_c(G)$
+
+      $5$
+
+      jen $\{b,c,d,f,g\}$ a $\{b,c,d,f,h\}$
+
+
 .Subsection Kde to ve skriptech je
   label: ch-typove-sr-kde
 
@@ -353,6 +430,123 @@
   $\lceil\log_2(n+1)\rceil+n=O(n)$ dotazů na grafy velikosti nejvýše $|G|$.
 
 
+  "Příklad (vzorový graf).".notion a) Na $[0,8]$: $O(G,4)=\NE$ ($lo:=5$), $O(G,6)=\ANO$ ($hi:=6$),
+  $O(G,5)=\ANO$ ($hi:=5$), tedy $\tau(G)=5$ po 3 dotazech. b) Začínáme s $k'=5$, $O(H,k)$ je odpověď orákula:
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      vrchol
+
+      dotaz
+
+      odpověď
+
+      $C$ po kroku
+
+    .row:
+
+      $a$
+
+      $O(G'-a,\,4)$
+
+      $\ANO$
+
+      $\{a\}$
+
+    .row:
+
+      $b$
+
+      $O(G'-b,\,3)$
+
+      $\ANO$
+
+      $\{a,b\}$
+
+    .row:
+
+      $c$
+
+      $O(G'-c,\,2)$
+
+      $\NE$: trojúhelník $def$ chce 2 vrcholy a hrana $gh$ třetí
+
+      $\{a,b\}$
+
+    .row:
+
+      $d$
+
+      $O(G'-d,\,2)$
+
+      $\ANO$
+
+      $\{a,b,d\}$
+
+    .row:
+
+      $e$
+
+      $O(G'-e,\,1)$
+
+      $\ANO$
+
+      $\{a,b,d,e\}$
+
+    .row:
+
+      $f$
+
+      $O(G'-f,\,0)$
+
+      $\NE$: zbyla hrana $gh$
+
+      $\{a,b,d,e\}$
+
+    .row:
+
+      $g$
+
+      $O(G'-g,\,0)$
+
+      $\NE$: zbyla hrana $hf$
+
+      $\{a,b,d,e\}$
+
+    .row:
+
+      $h$
+
+      $O(G'-h,\,0)$
+
+      $\ANO$: graf je bez hran, $k'=0$
+
+      $\{a,b,d,e,h\}$
+
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-09
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {c,f,g} \node[v] at (\n) {$\n$};
+      \foreach \n in {a,b,d,e,h} \node[vsel] at (\n) {$\n$};
+      \foreach \n/\k/\dx/\dy in {a/1/-0.38/0.3,b/2/-0.38/0.3,c/3/0.05/0.4,d/4/-0.1/0.4,e/5/0.38/0.3,f/6/0.38/0.3,g/7/-0.38/-0.3,h/8/0.38/-0.3}
+        \node[font=\tiny\bfseries,circle,fill=defc!80!black,text=white,inner sep=1pt,minimum size=3.6mm] at ($(\n)+(\dx,\dy)$) {\k};
+
+  Výsledné pokrytí $C=\{a,b,d,e,h\}$ (zeleně) po $3+8=11$ dotazech, čísla jsou pořadí dotazů v části b).
+  "Všimni si:".emphasize každá hrana má zelený konec. Odpověď $\NE$ u $c$ znamená, že $c$ neleží v žádném
+  pokrytí tehdejšího $G'$ velikosti $3$: graf $G'-c$ s hranami $de,df,ef,gh,hf$ potřebuje 3 vrcholy, rozpočet je
+  jen 2.
+
+
   "Pozor:".notion část b) musí běžet s "přesným".emphasize $k'=\tau(G)$. S větším prahem by orákulum souhlasilo
   i s vrcholy, které v žádném nejmenším pokrytí nejsou, a výsledek by byl jen nějaké pokrytí velikosti nejvýše $k$ –
   stejná past jako u TSP (redukce "nalezení optimální kružnice TSP"#red-tspsearch).
@@ -410,42 +604,25 @@
 
     !tikz:
       filename: 17b-self-redukce-01
-      options: 'scale=0.82,every node/.style={transform shape}'
+      options: 'x=1.5cm,y=1.3cm'
 
-      \def\pent{%
-        \node[v] (a) at (90:1.6) {$a$};
-        \node[v] (b) at (18:1.6) {$b$};
-        \node[v] (c) at (-54:1.6) {$c$};
-        \node[v] (d) at (-126:1.6) {$d$};
-        \node[v] (e) at (162:1.6) {$e$};}
-      \begin{scope}
-        \pent
-        \draw[ebad] (a)--(c);
-        \draw[e] (a)--(b) (b)--(c) (b)--(d) (c)--(d) (d)--(e) (e)--(a);
-        \node[font=\Large\sffamily,align=center] at (0,-2.8) {smaž $ac$?\\ \ANO\ $\Rightarrow$ pryč};
-      \end{scope}
-      \begin{scope}[xshift=5.4cm]
-        \pent
-        \draw[ebad] (a)--(b);
-        \draw[e] (b)--(c) (b)--(d) (c)--(d) (d)--(e) (e)--(a);
-        \node[font=\Large\sffamily,align=center] at (0,-2.8) {smaž $ab$?\\ \NE\ $\Rightarrow$ nechat};
-      \end{scope}
-      \begin{scope}[xshift=10.8cm]
-        \pent
-        \draw[ebad] (b)--(d);
-        \draw[esel] (a)--(b) (b)--(c);
-        \draw[e] (c)--(d) (d)--(e) (e)--(a);
-        \node[font=\Large\sffamily,align=center] at (0,-2.8) {$bc$ \NE; smaž $bd$?\\ \ANO\ $\Rightarrow$ pryč};
-      \end{scope}
-      \begin{scope}[xshift=16.2cm]
-        \pent
-        \draw[esel] (a)--(b) (b)--(c) (c)--(d) (d)--(e) (e)--(a);
-        \node[font=\Large\sffamily,align=center] at (0,-2.8) {$cd$, $de$, $ea$: \NE\\ zbylo $n=5$ hran};
-      \end{scope}
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[esel] (a)--(b) (a)--(c) (c)--(d) (d)--(e) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \draw[ebad] (b)--(c) (d)--(f);
+      \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
+      \foreach \u/\w/\k/\dx/\dy in {a/b/2/-0.17/0.17,a/c/3/0.17/0.15,b/c/4/0/0.24,c/d/5/0/0.24,d/e/6/-0.17/0.15,d/f/7/0/0.27,e/f/8/0.18/0.05,b/g/9/-0.18/-0.08,g/h/10/0/-0.24,h/f/11/0.17/-0.15}
+        \node[font=\tiny\bfseries,circle,fill=defc!80!black,text=white,inner sep=0.8pt,minimum size=3.6mm] at ($($(\u)!0.5!(\w)$)+(\dx,\dy)$) {\k};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, hrana zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,1.8) {dotaz 1: celý $G$, \ANO};
 
 
-  Ukázka na grafu s hranami $ac,ab,bc,bd,cd,de,ea$ (v tomto pořadí), $1+7=8$ dotazů. Hrana $bc$ smazat nejde:
-  bez $ac$ a $bc$ by vrchol $c$ měl jen souseda $d$.
+  Ukázka na vzorovém grafu (hrany v pořadí $ab,ac,\dots,hf$), čísla u hran jsou pořadí dotazů. Smazat jde jen
+  $bc$ (dotaz 4) a $df$ (dotaz 7); zbude kružnice $a,b,g,h,f,e,d,c,a$ po $1+10=11$ dotazech. Na ostatních osmi
+  hranách orákulum řekne $\NE$, protože kružnice je jediná: $a$, $e$, $g$, $h$ mají stupeň 2, takže kružnice musí
+  použít $ab,ac,de,ef,bg,gh,hf$; vrchol $b$ má pak obě hrany ($ab$, $bg$), takže $bc$ nepoužije, $f$ také
+  ($ef$, $hf$), takže ani $df$, a $d$ potřebuje druhou hranu $cd$. Má-li graf kružnic víc, výsledek závisí na
+  pořadí hran.
 
 
 .Exercise:
@@ -733,8 +910,9 @@
   orákula.
 
 
-  "Příklad.".notion $G=C_5$ s hranami $ab,bc,cd,de,ea$. Binární vyhledávání: $O(G,3)=\ANO$, $O(G,2)=\NE$
-  (lichá kružnice), tedy $\chi=3$. Nesousední dvojice v pořadí $ac,ad,bd,be,ce$:
+  "Příklad (vzorový graf).".notion Binární vyhledávání na $[1,8]$: $O(G,4)=\ANO$, $O(G,2)=\NE$ (trojúhelník),
+  $O(G,3)=\ANO$, tedy $w=\chi(G)=3$ po 3 dotazech. Nesousedních dvojic je $\binom82-10=18$, procházíme je
+  abecedně ($ad,ae,af,ag,ah,bd,\dots,fg$); každá je jeden dotaz $O(H+uv,3)$:
 
   .table:
     columns: 'lll'
@@ -742,87 +920,84 @@
     .row:
       head: true
 
-      dotaz
+      $u$
 
-      odpověď
+      $\ANO$ (hrana $uv$ přidána)
 
-      akce
-
-    .row:
-
-      $O(G+ac,3)$
-
-      $\ANO$
-
-      hranu $ac$ přidej
+      $\NE$ ($u$, $v$ stejnou barvu)
 
     .row:
 
-      $O(H+ad,3)$
+      $a$
 
-      $\ANO$
+      $ad,\ ae,\ ag,\ ah$
 
-      hranu $ad$ přidej
-
-    .row:
-
-      $O(H+bd,3)$
-
-      $\NE$
-
-      $a,b,c,d$ by tvořily $K_4$
+      $af$
 
     .row:
 
-      $O(H+be,3)$
+      $b$
 
-      $\ANO$
+      $be,\ bf$
 
-      hranu $be$ přidej
+      $bd,\ bh$
 
     .row:
 
-      $O(H+ce,3)$
+      $c$
 
-      $\NE$
+      $cf,\ ch$
 
-      $a,c,d,e$ by tvořily $K_4$
+      $ce,\ cg$
 
+    .row:
+
+      $d$
+
+      $dg$
+
+      $dh$
+
+    .row:
+
+      $e$
+
+      $eh$
+
+      $eg$
+
+    .row:
+
+      $f$
+
+      $fg$
+
+      ~
+
+
+  První dvě odpovědi $\NE$ jsou vidět hned: po přidání $ad$, $ae$ by hrana $af$ udělala z $a,d,e,f$ kliku $K_4$
+  a hrana $bd$ z $a,b,c,d$ také. Přidá se 11 hran, $\NE$ dostane 7 dvojic a ty jsou přesně nesousední dvojice
+  výsledného $H$. Třídy jsou $\{a,f\}$, $\{b,d,h\}$, $\{c,e,g\}$ a $H$ je úplný tripartitní graf $K_{2,3,3}$
+  ($10+11=21$ hran). Krok 3 dá $a,f$ barvu 1, $b,d,h$ barvu 2 a $c,e,g$ barvu 3. Celkem $3+18=21$ dotazů.
 
   .centered:
 
     !tikz:
       filename: 17b-self-redukce-03
-      options: 'x=1cm,y=1cm'
+      options: 'x=1.5cm,y=1.3cm'
 
-      \def\pent{%
-        \coordinate (A) at (90:1.5); \coordinate (B) at (18:1.5); \coordinate (C) at (-54:1.5);
-        \coordinate (D) at (-126:1.5); \coordinate (E) at (162:1.5);}
-      \begin{scope}
-        \pent
-        \draw[efaint,dashed] (A)--(C) (A)--(D) (B)--(D) (B)--(E) (C)--(E);
-        \draw[e] (A)--(B)--(C)--(D)--(E)--(A);
-        \foreach \p/\n in {A/a,B/b,C/c,D/d,E/e} \node[v] at (\p) {$\n$};
-        \node[font=\small] at (0,-2.2) {$G=C_5$, $\chi(G)=3$};
-      \end{scope}
-      \draw[flow] (2.2,0) -- node[above,font=\scriptsize,align=center]{5 dotazů\\ $O(H+uv,3)$} (4.0,0);
-      \begin{scope}[xshift=6.2cm]
-        \pent
-        \draw[typpair] (B)--(D) (C)--(E);
-        \draw[e] (A)--(B)--(C)--(D)--(E)--(A);
-        \draw[esel] (A)--(C) (A)--(D) (B)--(E);
-        \node[v,fill=tT!40] at (A) {$a$};
-        \node[v,fill=tF!40] at (B) {$b$}; \node[v,fill=tF!40] at (D) {$d$};
-        \node[v,fill=tB!40] at (C) {$c$}; \node[v,fill=tB!40] at (E) {$e$};
-        \node[font=\small] at (0,-2.2) {výsledné $H=K_{1,2,2}$};
-      \end{scope}
-      \node[font=\scriptsize,align=left,anchor=west] at (8.1,0.9) {\textcolor{acc!80!black}{\textbf{zeleně}}: přidáno ($\ANO$)};
-      \node[font=\scriptsize,align=left,anchor=west] at (8.1,0.3) {\textcolor{rej}{\textbf{čárkovaně}}: $\NE$ $\Rightarrow$\\ stejná barva};
-      \node[font=\scriptsize,align=left,anchor=west] at (8.1,-0.7) {třídy $\{a\}$, $\{b,d\}$, $\{c,e\}$};
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,f} \node[v,fill=tT!40] at (\n) {$\n$};
+      \foreach \n in {b,d,h} \node[v,fill=tF!40] at (\n) {$\n$};
+      \foreach \n in {c,e,g} \node[v,fill=tB!40] at (\n) {$\n$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.7) {\textbf{barva 1}: $a,f$ \quad (\NE: $af$)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.2) {\textbf{barva 2}: $b,d,h$ \quad (\NE: $bd,bh,dh$)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,1.7) {\textbf{barva 3}: $c,e,g$ \quad (\NE: $ce,cg,eg$)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.0,1.1) {přidáno 11 hran $\Rightarrow$ $H=K_{2,3,3}$};
 
-  Vlevo $C_5$ se zkoušenými dvojicemi (šedě čárkovaně), vpravo výsledný graf $H$: zeleně přidané hrany, červeně
-  čárkovaně dvojice s odpovědí $\NE$. "Všimni si:".emphasize nesousední dvojice v $H$ jsou přesně $\{b,d\}$ a
-  $\{c,e\}$, takže třídy jsou $\{a\},\{b,d\},\{c,e\}$ a krok 3 dá tři barvy. Celkem $2+5=7$ dotazů.
+  Obarvení vzorového grafu, které algoritmus vydá. "Všimni si:".emphasize dvojice s odpovědí $\NE$ jsou přesně
+  dvojice uvnitř barevných tříd; mezi třídami orákulum hranu vždy dovolilo přidat.
 
 
   Totéž lze udělat "slepováním".emphasize nesousedních vrcholů místo přidávání hran (alternativa u
@@ -1197,37 +1372,116 @@
   Každý dotazovaný graf má nejvýše $n+g\le 2n$ vrcholů, takže algoritmus je polynomiální vzhledem k volání orákula.
 
 
-  "Příklad.".notion Cesta s vrcholy $a,b,c,d,e,f$ (v tomto pořadí): $O(G,3)=\ANO$, $O(G,2)=\ANO$, $O(G,1)=\NE$, tedy $\gamma=2$. Vrchol $a$:
-  dominující množina se dvěma vrcholy obsahující $a$ neexistuje (druhý vrchol by musel dominovat $c,d,e,f$, ale
-  vrchol cesty dominuje nejvýše tři vrcholy), $\NE$.
-  Vrchol $b$: $\ANO$ ($\{b,e\}$), list $b'$ zůstane. Vrcholy $c,d$: $\NE$. Vrchol $e$: $\ANO$, $|F|=2=g$, konec.
-  Výstup $\{b,e\}$ po $3+5=8$ dotazech.
+  "Příklad (vzorový graf).".notion a) $O(G,4)=\ANO$, $O(G,2)=\ANO$, $O(G,1)=\NE$ (žádný vrchol nesousedí se
+  všemi ostatními), tedy $g=\gamma(G)=2$ po 3 dotazech. c) Při $g=2$ se dotaz $O(G_{F\cup\{v\}},2)$ ptá, zda
+  existuje dominující množina se dvěma vrcholy obsahující $F\cup\{v\}$:
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      dotaz
+
+      $F$ před dotazem
+
+      odpověď
+
+      proč
+
+    .row:
+
+      1: $v=a$
+
+      $\emptyset$
+
+      $\NE$
+
+      druhý vrchol by musel dominovat $d,e,f,g,h$; to nedokáže žádný ($N[f]=\{d,e,f,h\}$ nemá $g$)
+
+    .row:
+
+      2: $v=b$
+
+      $\emptyset$
+
+      $\ANO$
+
+      $\{b,f\}$ dominuje: $N[b]\cup N[f]=V$; $F:=\{b\}$
+
+    .row:
+
+      3: $v=c$
+
+      $\{b\}$
+
+      $\NE$
+
+      $\{b,c\}$ nedominuje $e,f,h$
+
+    .row:
+
+      4: $v=d$
+
+      $\{b\}$
+
+      $\NE$
+
+      $\{b,d\}$ nedominuje $h$
+
+    .row:
+
+      5: $v=e$
+
+      $\{b\}$
+
+      $\NE$
+
+      $\{b,e\}$ nedominuje $h$
+
+    .row:
+
+      6: $v=f$
+
+      $\{b\}$
+
+      $\ANO$
+
+      $F:=\{b,f\}$, $|F|=2=g$, konec
+
+
+  Výstup $\{b,f\}$ (jediná nejmenší dominující množina) po $3+6=9$ dotazech.
 
 
   .centered:
 
     !tikz:
       filename: 17b-self-redukce-05
-      options: 'x=1cm,y=1cm'
+      options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n [count=\i] in {a,b,c,d,e,f} \coordinate (\n) at (1.6*\i,0);
-      \draw[e] (a)--(b)--(c)--(d)--(e)--(f);
-      \foreach \n in {a,c,d} {
-        \node[v,draw=rej,dashed] (\n p) at ($(\n)+(0,-1.4)$) {$\n'$};
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.2/3.8,b/-0.3/2,c/1.95/1.45,d/2.4/2.75,e/3.4/3.8,f/4.4/2} \coordinate (\n p) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,c,d,e} {
         \draw[ebad,line width=1pt] (\n)--(\n p);
-        \node[font=\scriptsize,rej] at ($(\n)+(0.35,-0.7)$) {\NE};}
-      \foreach \n in {b,e} {
-        \node[v,draw=acc!80!black,very thick] (\n p) at ($(\n)+(0,-1.4)$) {$\n'$};
+        \node[v,draw=rej,dashed] at (\n p) {$\n'$};}
+      \foreach \n in {b,f} {
         \draw[esel] (\n)--(\n p);
-        \node[font=\scriptsize,acc!80!black] at ($(\n)+(0.42,-0.7)$) {\ANO};}
-      \foreach \n in {a,c,d,f} \node[v] at (\n) {$\n$};
-      \foreach \n in {b,e} \node[vsel] at (\n) {$\n$};
-      \foreach \n/\k in {a/1,b/2,c/3,d/4,e/5} \node[font=\tiny\bfseries,circle,fill=defc!80!black,text=white,inner sep=1pt,minimum size=3.6mm] at ($(\n)+(-0.42,0.42)$) {\k};
-      \node[note] at ($(f)+(0,-1.4)$) {netestuje se};
+        \node[v,draw=acc!80!black,very thick] at (\n p) {$\n'$};}
+      \foreach \n in {a,c,d,e,g,h} \node[v] at (\n) {$\n$};
+      \foreach \n in {b,f} \node[vsel] at (\n) {$\n$};
+      \node[font=\scriptsize,text=rej] at (1.75,3.8) {1: \NE};
+      \node[font=\scriptsize,text=acc!80!black] at (-0.3,2.45) {2: \ANO};
+      \node[font=\scriptsize,text=rej] at (2.55,1.45) {3: \NE};
+      \node[font=\scriptsize,text=rej] at (2.4,3.2) {4: \NE};
+      \node[font=\scriptsize,text=rej] at (3.95,3.8) {5: \NE};
+      \node[font=\scriptsize,text=acc!80!black] at (4.4,2.45) {6: \ANO};
+      \node[note] at (1.9,0.55) {$g$, $h$ se netestují};
 
-  Výsledný graf $G_F$ pro $F=\{b,e\}$: zeleně listy, které zůstaly (vrchol zafixovaný v množině), červeně
-  čárkovaně listy zkoušené s odpovědí $\NE$ (do dalšího dotazu se nepřenesou). Čísla jsou pořadí dotazů ve
-  smyčce. "Všimni si:".emphasize u vrcholu $f$ se už neptáme, protože $|F|=\gamma$.
+  Vzorový graf se všemi zkoušenými listy: zeleně listy, které zůstaly (vrchol zafixovaný v množině), červeně
+  čárkovaně listy zkoušené s odpovědí $\NE$ (do dalšího dotazu se nepřenesou), u listů pořadí dotazu ve smyčce.
+  "Všimni si:".emphasize u vrcholů $g$, $h$ se už neptáme, protože $|F|=\gamma$.
 
 
 .Exercise:
@@ -1340,11 +1594,13 @@
   $vv'$ by kružnici tvořila, ale orákulum bere jednoduché grafy – proto trojúhelník.
 
 
-  "Příklad.".notion „Motýlek“: trojúhelníky $abc$ a $cde$ se společným vrcholem $c$ ($n=5$). Binární vyhledávání na
-  $[0,5]$: $O(G,2)=\ANO$, $O(G,1)=\ANO$, $O(G,0)=\NE$ (graf má kružnici), tedy $g=1$. Vrchol $a$: graf
-  $G_{\{a\}}$ obsahuje dva disjunktní trojúhelníky $T_a$ a $cde$, na ně jeden vrchol nestačí, $\NE$. Vrchol $b$:
-  stejně ($T_b$ a $cde$), $\NE$. Vrchol $c$: $\{c\}$ zasáhne $abc$, $cde$ i $T_c$, $\ANO$; $|F|=1=g$, konec. Výstup
-  $\{c\}$ po $3+3=6$ dotazech.
+  "Příklad (vzorový graf).".notion a) Na $[0,8]$: $O(G,4)=\ANO$, $O(G,2)=\ANO$, $O(G,1)=\NE$ (trojúhelníky $abc$
+  a $def$ jsou disjunktní, jeden vrchol je oba nezasáhne), tedy $g=2$ po 3 dotazech. b) Vrchol $a$: $\{a,d\}$ je
+  zpětnovazební množina obsahující $a$ ($G-\{a,d\}$ je cesta $c,b,g,h,f,e$), $\ANO$, $F=\{a\}$. Vrchol $b$: graf
+  $G_{\{a,b\}}$ obsahuje tři disjunktní kružnice $T_a$, $T_b$ a $def$, dva vrcholy nestačí, $\NE$. Vrchol $c$:
+  stejně ($T_a$, $T_c$ a $def$), $\NE$. Vrchol $d$: $\{a,d\}$ zasáhne $T_a$, $T_d$ i všechny kružnice $G$, $\ANO$;
+  $|F|=2=g$, konec. Výstup $\{a,d\}$ po $3+4=7$ dotazech. Nejmenších zpětnovazebních množin má vzorový graf osm,
+  při jiném pořadí vrcholů tedy může vyjít jiná.
 
 
   .centered:
@@ -1353,39 +1609,48 @@
       filename: 17b-self-redukce-06
       options: 'x=1cm,y=1cm'
 
-      \begin{scope}
-        \draw[black!40,thick,rounded corners=12pt,fill=black!3] (-2.6,-1.9) rectangle (0.4,1.0);
-        \node[font=\small,black!60] at (-2.1,0.65) {$G$};
-        \node[v] (v) at (0,-0.45) {$v$};
-        \node[v] (n1) at (-1.2,0.25) {}; \node[v] (n2) at (-1.4,-0.9) {}; \node[v] (n3) at (-0.6,-1.45) {};
-        \draw[e] (v)--(n1) (v)--(n2) (v)--(n3) (n1)--(n2);
-        \node[v,draw=acc!80!black,very thick,dashed] (vp) at (1.5,0.35) {$v'$};
-        \node[v,draw=acc!80!black,very thick,dashed] (vpp) at (1.5,-1.25) {$v''$};
-        \draw[esel] (v)--(vp) (vp)--(vpp) (vpp)--(v);
-        \node[font=\scriptsize,align=center] at (0.3,-2.5) {trojúhelník $T_v$: zasáhne ho jen $v$, $v'$, $v''$;\\ $v'$, $v''$ vyměníme za $v$};
-      \end{scope}
-      \begin{scope}[xshift=6.4cm]
-        \node[v] (c) at (0,0) {$c$};
-        \node[v] (a) at (-1.3,0.8) {$a$}; \node[v] (b) at (-1.3,-0.8) {$b$};
-        \node[v] (d) at (1.3,0.8) {$d$}; \node[v] (e) at (1.3,-0.8) {$e$};
-        \node[v,draw=rej,dashed] (ap) at (-2.0,2.0) {$a'$}; \node[v,draw=rej,dashed] (app) at (-2.75,0.95) {$a''$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(a);
-        \draw[ebad] (a)--(ap) (ap)--(app) (app)--(a) (c)--(d) (d)--(e) (e)--(c);
-        \node[font=\scriptsize,align=center] at (0,-1.75) {$G_{\{a\}}$: $T_a$ a $cde$ jsou disjunktní\\ $\Rightarrow$ $\mathrm{fvs}=2>1$, \NE};
-      \end{scope}
-      \begin{scope}[xshift=11.6cm]
-        \node[vsel] (c) at (0,0) {$c$};
-        \node[v] (a) at (-1.3,0.8) {$a$}; \node[v] (b) at (-1.3,-0.8) {$b$};
-        \node[v] (d) at (1.3,0.8) {$d$}; \node[v] (e) at (1.3,-0.8) {$e$};
-        \node[v,draw=acc!80!black,very thick] (cp) at (-0.5,1.6) {$c'$}; \node[v,draw=acc!80!black,very thick] (cpp) at (0.5,1.6) {$c''$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(a) (c)--(d) (d)--(e) (e)--(c);
-        \draw[esel] (c)--(cp) (cp)--(cpp) (cpp)--(c);
-        \node[font=\scriptsize,align=center] at (0,-1.75) {$G_{\{c\}}$: $\{c\}$ zasáhne $abc$, $cde$, $T_c$\\ $\Rightarrow$ \ANO};
+      \draw[black!40,thick,rounded corners=12pt,fill=black!3] (-2.6,-1.9) rectangle (0.4,1.0);
+      \node[font=\small,black!60] at (-2.1,0.65) {$G$};
+      \node[v] (v) at (0,-0.45) {$v$};
+      \node[v] (n1) at (-1.2,0.25) {}; \node[v] (n2) at (-1.4,-0.9) {}; \node[v] (n3) at (-0.6,-1.45) {};
+      \draw[e] (v)--(n1) (v)--(n2) (v)--(n3) (n1)--(n2);
+      \node[v,draw=acc!80!black,very thick,dashed] (vp) at (1.5,0.35) {$v'$};
+      \node[v,draw=acc!80!black,very thick,dashed] (vpp) at (1.5,-1.25) {$v''$};
+      \draw[esel] (v)--(vp) (vp)--(vpp) (vpp)--(v);
+      \node[font=\scriptsize,align=center] at (0.3,-2.5) {trojúhelník $T_v$: zasáhne ho jen $v$, $v'$, $v''$;\\ $v'$, $v''$ vyměníme za $v$};
+
+  Gadget: trojúhelník $T_v$ připojený jen ve vrcholu $v$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-10
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \dx in {0,4.9} {
+        \begin{scope}[xshift=\dx*1.5cm]
+          \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+          \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \end{scope}}
+      % G_{a,b}: dotaz 2, NE
+      \draw[ebad] (1.2,3)--(0.8,3.75)--(1.6,3.75)--cycle (0.5,2)--(-0.25,2.45)--(-0.25,1.55)--cycle;
+      \draw[ebad] (2.8,2)--(3.4,3)--(3.6,2)--cycle;
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1,a'/0.8/3.75,a''/1.6/3.75,b'/-0.25/2.45,b''/-0.25/1.55}
+        \node[v] at (\x,\y) {$\n$};
+      \node[font=\scriptsize,align=center] at (1.7,0.25) {$G_{\{a,b\}}$: $T_a$, $T_b$, $def$ jsou disjunktní\\ $\Rightarrow$ $\mathrm{fvs}=3>2$, \NE};
+      % G_{a,d}: dotaz 4, ANO
+      \begin{scope}[xshift=4.9*1.5cm]
+        \draw[esel] (1.2,3)--(0.8,3.75)--(1.6,3.75)--cycle (2.8,2)--(2.2,2.8)--(2.75,2.95)--cycle;
+        \foreach \n/\x/\y in {b/0.5/2,c/1.7/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \node[v] at (\x,\y) {$\n$};
+        \foreach \n/\x/\y in {a/1.2/3,d/2.8/2} \node[vsel] at (\x,\y) {$\n$};
+        \foreach \n/\x/\y in {a'/0.8/3.75,a''/1.6/3.75,d'/2.2/2.8,d''/2.75/2.95} \node[v,draw=acc!80!black,very thick] at (\x,\y) {$\n$};
+        \node[font=\scriptsize,align=center] at (1.9,0.25) {$G_{\{a,d\}}$: bez $a$, $d$ zbude cesta $c,b,g,h,f,e$\\ $\Rightarrow$ \ANO};
       \end{scope}
 
-  Vlevo gadget: trojúhelník $T_v$ připojený jen ve vrcholu $v$. Uprostřed a vpravo dotazy z příkladu.
-  "Všimni si:".emphasize trojúhelník u $a$ je s kružnicí $cde$ disjunktní, takže vynucené $a$ stojí jeden vrchol
-  navíc; trojúhelník u $c$ sdílí $c$ se vším a nic nestojí.
+  Dotazy 2 a 4 z příkladu, červeně tři disjunktní kružnice, zeleně vynucené vrcholy a jejich trojúhelníky.
+  "Všimni si:".emphasize trojúhelník u $b$ je s $T_a$ i s $def$ disjunktní, takže vynucené $b$ stojí vrchol navíc;
+  trojúhelník u $d$ sdílí $d$ s $def$ i se všemi delšími kružnicemi a nic nestojí.
 
 
   "Jinak (bez gadgetu):".notion u zpětnovazební množiny funguje i mazání jako u vrcholového pokrytí ("typová úloha 2.2"#typ-2-2): $X$ je zpětnovazební množina $G$ obsahující $v$, právě když $X\setminus\{v\}$ je zpětnovazební
@@ -1566,3 +1831,44 @@
   (jeden vrchol nepokryje tři hrany), tedy $g=2$. Vrchol $a$: souvislé pokrytí obsahující $a$ musí pokrýt $cd$
   a s $c$ nebo $d$ se spojit přes $b$, nejmenší je $\{a,b,c\}$, $\NE$. Vrchol $b$: $\ANO$ ($\{b,c\}$), list $b'$
   zůstane. Vrchol $c$: $\ANO$, $|F|=2=g$, konec. Výstup $\{b,c\}$ po $2+3=5$ dotazech.
+
+
+  "Příklad (vzorový graf).".notion a) Na $[1,7]$: $O(G,4)=\NE$ (už obyčejné vrcholové pokrytí potřebuje 5 vrcholů,
+  "typová úloha 2.2"#typ-2-2), $O(G,6)=\ANO$, $O(G,5)=\ANO$, tedy $g=\tau_c(G)=5$ po 3 dotazech. c) Vrcholy
+  abecedně: $a$ $\NE$, $b$, $c$, $d$ $\ANO$, $e$ $\NE$, $f$, $g$ $\ANO$; tím $|F|=5=g$ a $h$ se netestuje. Výstup
+  $\{b,c,d,f,g\}$ po $3+7=10$ dotazech. Nejmenší souvislá pokrytí má vzorový graf jen dvě, $\{b,c,d,f,g\}$
+  a $\{b,c,d,f,h\}$ (ověřeno hrubou silou), a ani jedno neobsahuje $a$ ani $e$ – proto u nich $\NE$
+  ($\tau_c(G_{\{a\}})=\tau_c(G_{\{b,c,d,e\}})=6$). Pokrytí $\{a,b,d,e,h\}$ z úlohy 2.2 má také 5 vrcholů, ale
+  souvislé není: $G[\{a,b,d,e,h\}]$ má komponenty $\{a,b\}$, $\{d,e\}$ a $\{h\}$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-11
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.2/3.8,b/-0.3/2,c/1.95/1.45,d/2.4/2.75,e/3.4/3.8,f/4.4/2,g/0.3/0.8} \coordinate (\n p) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,e} {
+        \draw[ebad,line width=1pt] (\n)--(\n p);
+        \node[v,draw=rej,dashed] at (\n p) {$\n'$};}
+      \foreach \n in {b,c,d,f,g} {
+        \draw[esel] (\n)--(\n p);
+        \node[v,draw=acc!80!black,very thick] at (\n p) {$\n'$};}
+      \draw[esel] (g)--(b)--(c)--(d)--(f);
+      \foreach \n in {a,e,h} \node[v] at (\n) {$\n$};
+      \foreach \n in {b,c,d,f,g} \node[vsel] at (\n) {$\n$};
+      \node[font=\scriptsize,text=rej] at (1.75,3.8) {1: \NE};
+      \node[font=\scriptsize,text=acc!80!black] at (-0.3,2.45) {2: \ANO};
+      \node[font=\scriptsize,text=acc!80!black] at (2.6,1.45) {3: \ANO};
+      \node[font=\scriptsize,text=acc!80!black] at (2.4,3.2) {4: \ANO};
+      \node[font=\scriptsize,text=rej] at (3.95,3.8) {5: \NE};
+      \node[font=\scriptsize,text=acc!80!black] at (4.4,2.45) {6: \ANO};
+      \node[font=\scriptsize,text=acc!80!black] at (0.3,0.35) {7: \ANO};
+      \node[note] at (2.7,0.45) {$h$ se netestuje};
+
+  Výsledný graf $G_F$ pro $F=\{b,c,d,f,g\}$ se zkoušenými listy (barvy jako u úlohy 2.7), u listů pořadí dotazu
+  ve smyčce. "Všimni si:".emphasize zelené vrcholy pokrývají všechny hrany a jsou spojené zelenou cestou
+  $g,b,c,d,f$; vrchol $h$ potřeba není, protože hrany $gh$ a $hf$ pokryjí $g$ a $f$.

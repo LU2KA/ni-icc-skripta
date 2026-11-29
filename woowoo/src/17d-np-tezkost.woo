@@ -34,6 +34,95 @@ v oddílu .reference:ch-test-postup-np.
       důsledek .reference:cor-jaknpc).
 
 
+  "Vzorový graf.".notion Grafové redukce v této části ukazujeme na stejném grafu $G$ s 8 vrcholy a 10 hranami:
+  dva trojúhelníky $a,b,c$ a $d,e,f$ spojené hranou $\{c,d\}$ a cestou $b,g,h,f$. Na jednom známém grafu je
+  lépe vidět, co redukce přidá a co se změní. Všechny obrázky ho kreslí ve stejném rozložení.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17d-np-tezkost-10
+      options: 'x=1.5cm,y=1.5cm'
+
+      \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+      \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+      \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \node[font=\small] at (2.05,0.45) {vzorový graf $G$};
+
+
+  Parametry, které budeme potřebovat (ověřeno hrubou silou přes všechny podmnožiny vrcholů):
+
+  .table:
+    columns: 'p{6.6cm}p{1.8cm}l'
+
+    .row:
+      head: true
+
+      parametr
+
+      hodnota
+
+      příklad
+
+    .row:
+
+      největší nezávislá množina $\alpha(G)$
+
+      3
+
+      $\{a,d,g\}$
+
+    .row:
+
+      nejmenší vrcholové pokrytí $\tau(G)=8-\alpha(G)$
+
+      5
+
+      $\{a,b,d,e,h\}$, doplněk $\{c,f,g\}$
+
+    .row:
+
+      největší klika
+
+      3
+
+      $\{a,b,c\}$, $\{d,e,f\}$
+
+    .row:
+
+      hamiltonovská kružnice
+
+      právě jedna
+
+      $a,b,g,h,f,e,d,c,a$
+
+    .row:
+
+      největší řídká množina (úloha 4.5)
+
+      5
+
+      $\{a,b,d,e,h\}$
+
+    .row:
+
+      nejméně vrcholů k odebrání na stupeň 2 (úloha 4.8)
+
+      2
+
+      $\{a,d\}$
+
+    .row:
+
+      nejméně vrcholů k rozbití trojúhelníků (úloha 4.9)
+
+      2
+
+      $\{a,d\}$
+
+
   "Problémy, ze kterých se redukuje".notion (NP-úplné z přednášky, smíš je použít bez důkazu):
 
   .table:
@@ -113,32 +202,233 @@ v oddílu .reference:ch-test-postup-np.
       ~
 
 
-  "Typické gadgety".notion (rigidita a gadgety v oddílu .reference:ch-is-anatomie-redukci):
+  "Jak najít redukci ve čtyřech krocích".notion "(nad rámec přednášky)".emphasize – návod, jak k redukci dojít;
+  rigidita a gadgety z přednášky jsou v oddílu .reference:ch-is-anatomie-redukci.
+
+
+  "Krok 1: zdroj podle tvaru certifikátu.".notion Co ověřovatel cílového problému dostane jako certifikát? Zdroj
+  s certifikátem stejného tvaru se obvykle převádí nejsnáz.
 
   .itemize:
 
     .item:
 
-      "Přivěšený list".notion „spotřebuje“ stupeň nebo povoleného souseda vrcholu (4.2, 4.5; dva listy 4.8).
-      "Trojúhelník".notion: nový vrchol $w_{uv}$ za hranu udělá z hrany trojúhelník (4.9, .reference:cv-3-5,
-      .reference:cv-3-6).
+      "Množina vrcholů".notion (nebo hran) s mezí velikosti $\to$ $\prob{VC}$, $\prob{IS}$, $\prob{Clique}$,
+      $\prob{Dominating Set}$ (4.4, 4.5, 4.8, 4.9).
 
     .item:
 
-      "Rozdělení vrcholu".notion na hranu $v^{\mathrm{in}}\to v^{\mathrm{out}}$: výběr vrcholu = výběr hrany (4.4,
-      redukce "$\prob{DHP}\redp\prob{UHP}$"#red-uhp). "Vrstva za klauzuli".notion s vrcholem za každý výskyt
-      literálu a zákazem opačných literálů (4.1, "$\prob{3-SAT}\redp\prob{IS}$"#red-is); automat za klauzuli (4.6).
+      "Rozdělení do tříd".notion (barvy, skupiny, časové sloty) $\to$ $\prob{3-Coloring}$.
 
     .item:
 
-      "Doplněk".notion: grafu ("$\prob{IS}\redp\prob{Clique}$"#red-clique) nebo množiny
-      ("$\prob{IS}\redp\prob{VC}$"#red-vc). "Přidání čísel".notion: vyrovnávací číslo $|S-2T|$ (4.3, redukce
-      "$\prob{Subset Sum}\redp\prob{Partition}$"#red-partition), posun všech čísel o 1 a přidané jedničky (4.7).
+      "Pořadí nebo cesta".notion přes všechny vrcholy $\to$ hamiltonovská cesta / kružnice (4.2).
 
     .item:
 
-      "Normalizace".notion (výměnný argument) v ($\Leftarrow$): řešení cílové instance, které používá nové prvky,
-      přestav bez zhoršení na „hezké“ (4.4, 4.5, 4.8, 4.9).
+      "Čísla se součtem".notion $\to$ $\prob{Subset Sum}$ / $\prob{Partition}$ (4.3, 4.7).
+
+    .item:
+
+      „"Každý prvek přesně jednou".notion“ $\to$ $\prob{X3C}$ / $\prob{1-in-3 SAT}$.
+
+    .item:
+
+      "Ohodnocení s lokálními podmínkami".notion (volby, které spolu musí být konzistentní) $\to$ $\prob{3-SAT}$
+      (4.1, 4.6).
+
+
+  "Krok 2: poznej vzor.".notion Skoro každá redukce v testu je jeden ze čtyř typů:
+
+  .itemize:
+
+    .item:
+
+      "Zobecnění".notion (skoro identita): zdroj je speciální případ cíle, stačí nastavit parametr, např.
+      "$\prob{VC}\redp\prob{Hitting Set}$"#red-hs, "Longest Path"#red-longpath s $k=n-1$ nebo .reference:cv-3-2
+      s $H=K_k$. U čísel se k tomu přidá vyrovnávací číslo (4.3, jako
+      "$\prob{Subset Sum}\redp\prob{Partition}$"#red-partition) nebo se čísla posunou (4.7).
+
+    .item:
+
+      "Doplněk".notion: množiny ("$\prob{IS}\redp\prob{VC}$"#red-vc, $S\mapsto V\setminus S$, $k\mapsto n-k$; na
+      vzorovém grafu nezávislá $\{a,d,g\}$ $\leftrightarrow$ pokrytí $\{b,c,e,f,h\}$) nebo grafu
+      ("$\prob{IS}\redp\prob{Clique}$"#red-clique).
+
+    .item:
+
+      "Gadget za každý prvek".notion: přivěšený list (4.2, 4.5), dva listy (4.8), nový vrchol za hranu, který z ní
+      udělá trojúhelník (4.9, .reference:cv-3-5, .reference:cv-3-6), rozpůlení vrcholu na hranu
+      $v^{\mathrm{in}}\to v^{\mathrm{out}}$, aby se výběr vrcholu stal výběrem hrany (4.4,
+      "$\prob{DHP}\redp\prob{UHP}$"#red-uhp).
+
+    .item:
+
+      "Konstrukce z dílů ze SATu".notion: gadget proměnné (volba pravda/nepravda), gadget klauzule a spojení, které
+      hlídá konzistenci ("$\prob{3-SAT}\redp\prob{IS}$"#red-is, "$\prob{3-SAT}\redp\prob{3-Coloring}$"#red-3col).
+      Ve 4.1 je dílem vrstva za klauzuli a konzistenci hlídají zakázané dvojice, ve 4.6 automat za klauzuli.
+
+
+  "Krok 3: jak vymyslet gadget.".notion Zkus nejdřív identitu a zeptej se: "co cíl povoluje navíc oproti zdroji?".emphasize
+  Pak přidej něco, co právě tuhle volnost předem spotřebuje nebo zablokuje. Příklad 4.5 na vzorovém grafu
+  (obrázek níže): nezávislá množina v $G$ má nejvýše $\alpha=3$ vrcholy, ale řídká množina smí mít uvnitř hrany,
+  takže $\{a,b,d,e,h\}$ s hranami $\{a,b\}$ a $\{d,e\}$ je řídká velikosti 5 (vlevo). Navíc je tedy
+  "jeden povolený soused".emphasize každého vybraného vrcholu. Spotřebujeme ho listem: ke každému vrcholu $v$ přivěsíme
+  nový list $v'$. Listy se vyplatí brát vždy, a pak už vybraný vrchol $G$ žádného souseda z $G$ mít nesmí –
+  vpravo má $a$ v množině dva sousedy $b$ a $a'$. Z $G$ tak zbude jen nezávislá množina a největší řídká
+  množina v $G'$ má $8+\alpha=11$ vrcholů (ověřeno hrubou silou), odtud $k'=n+k$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17d-np-tezkost-11
+      options: 'x=1.5cm,y=1.5cm'
+
+      \begin{scope}
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \draw[e] (a)--(c) (b)--(c) (c)--(d) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \draw[esel] (a)--(b) (d)--(e);
+        \node[font=\small,align=center] at (2.05,0.2) {$G$: řídká množina velikosti 5,\\ nezávislá jen 3};
+      \end{scope}
+      \draw[flow] (4.0,2)--(4.8,2);
+      \begin{scope}[xshift=8.3cm]
+        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+          \node[vsel] (\x1) at \p {$\x'$};
+        \draw[e] (a)--(c) (b)--(c) (c)--(d) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \draw[esel] (a)--(a1) (b)--(b1) (c)--(c1) (d)--(d1) (e)--(e1) (f)--(f1) (g)--(g1) (h)--(h1);
+        \draw[rej,line width=2pt] (a)--(b) (d)--(e);
+        \node[font=\small,align=center] at (2.05,-0.25) {$G'$: s listy už $a,b,d,e$ mají\\ v množině dva sousedy};
+      \end{scope}
+
+
+  Stejná otázka vede k ostatním gadgetům. Ve 4.8 povoluje stupeň 2 každému zbylému vrcholu dva sousedy, proto dva
+  listy (identita dá na $G$ hodnotu 2 místo $\tau=5$, jeden list 3). Ve 4.9 se hrana mimo trojúhelník rozbíjet
+  nemusí, proto z každé hrany uděláme trojúhelník (identita dá 2 místo 5). Ve 4.2 dovoluje mez 3 o jeden stupeň
+  víc než hamiltonovská cesta, proto jeden list.
+
+
+  "Krok 4: kostra důkazu a výměnný argument.".notion Důkaz piš podle šablony „Za plné body“ na konci rámečku.
+  ($\Rightarrow$) bývá snadný: řešení zdroje přeneseš do nové instance (vezmi všechny listy, vnitřní hrany
+  vybraných vrcholů …). V ($\Leftarrow$) může řešení cílové instance používat nové prvky (listy, vrcholy $w_{uv}$,
+  spojovací hrany), které ve zdroji nejsou. Pak přijde "výměnný argument".notion (normalizace): každý nový prvek
+  v řešení nahraď původním prvkem, se kterým sousedí, a ukaž, že (a) řešení se nezhorší a (b) podmínka cíle platí
+  dál. Po výměnách obsahuje řešení jen původní prvky a řešení zdroje z něj přímo přečteš (4.4, 4.5, 4.8, 4.9).
+  Příklad 4.8 na vzorovém grafu: $S=\{a,b,d,f,g_1,h_1\}$ je pro $k=6$ přípustná (vrcholy $g$, $h$ si místo listů
+  $g_1$, $h_1$ ponechaly hranu $\{g,h\}$), ale $\{a,b,d,f\}$ hranu $\{g,h\}$ nepokrývá. Výměna $g_1\to g$,
+  $h_1\to h$ dá $\{a,b,d,f,g,h\}$, vrcholové pokrytí velikosti 6.
+
+
+  "Typové úlohy podle vzorů".notion (z řešení níže):
+
+  .table:
+    columns: 'p{3.3cm}p{2.1cm}p{3cm}p{5.4cm}'
+
+    .row:
+      head: true
+
+      úloha
+
+      zdroj
+
+      vzor
+
+      gadget / trik
+
+    .row:
+
+      "4.1"#typ-4-1 cesta se zakázanými dvojicemi
+
+      $\prob{3-SAT}$
+
+      díly ze SATu
+
+      vrstva za klauzuli, zakázané dvojice mezi opačnými literály
+
+    .row:
+
+      "4.2"#typ-4-2 kostra se stupni $\le3$
+
+      HP
+
+      gadget za vrchol
+
+      list u každého vrcholu spotřebuje jeden stupeň
+
+    .row:
+
+      "4.3"#typ-4-3 rozvrh na dva stroje
+
+      $\prob{Subset Sum}$
+
+      zobecnění
+
+      vyrovnávací úloha $d=|S-2T|$, termín $D=\max(T,S-T)$
+
+    .row:
+
+      "4.4"#typ-4-4 $\prob{Feedback Arc Set}$
+
+      $\prob{VC}$
+
+      gadget za vrchol
+
+      rozpůlení vrcholu na hranu $v^{\mathrm{in}}\to v^{\mathrm{out}}$
+
+    .row:
+
+      "4.5"#typ-4-5 řídká množina
+
+      $\prob{IS}$
+
+      gadget za vrchol
+
+      list u každého vrcholu, $k'=n+k$
+
+    .row:
+
+      "4.6"#typ-4-6 společné slovo automatů
+
+      $\prob{3-SAT}$
+
+      díly ze SATu
+
+      automat za klauzuli, slovo délky $n$ = ohodnocení
+
+    .row:
+
+      "4.7"#typ-4-7 vyvážené rozdělení
+
+      $\prob{Partition}$
+
+      zobecnění
+
+      čísla posunout o 1 a přidat $n$ jedniček
+
+    .row:
+
+      "4.8"#typ-4-8 odebrání na stupeň 2
+
+      $\prob{VC}$
+
+      gadget za vrchol
+
+      dva listy u každého vrcholu
+
+    .row:
+
+      "4.9"#typ-4-9 rozbití trojúhelníků
+
+      $\prob{VC}$
+
+      gadget za hranu
+
+      vrchol $w_{uv}$ udělá z hrany trojúhelník
 
 
   "Nejčastější chyby".notion (podrobně u postupu .reference:ch-test-postup-np): opačný směr ($Q\redp\prob{SAT}$
@@ -406,24 +696,34 @@ v oddílu .reference:ch-test-postup-np.
 
     !tikz:
       filename: 17d-np-tezkost-02
+      options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[v] (a) at (0,1.4) {$a$}; \node[v] (b) at (1.4,1.4) {$b$};
-        \node[v] (c) at (1.4,0) {$c$}; \node[v] (d) at (0,0) {$d$};
-        \draw[esel] (a)--(b) (b)--(c) (c)--(d);
-        \draw[e] (d)--(a) (a)--(c);
-        \node[font=\small] at (0.7,-0.8) {$G$: cesta $a,b,c,d$};
+        \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \draw[e] (a)--(c) (b)--(c) (d)--(f);
+        \draw[esel] (a)--(b) (b)--(g) (g)--(h) (h)--(f) (f)--(e) (e)--(d) (d)--(c);
+        \node[font=\small,align=center] at (2.05,0.2) {$G$: hamiltonovská cesta\\ $a,b,g,h,f,e,d,c$};
       \end{scope}
-      \draw[flow] (2.4,0.7)--(3.6,0.7);
-      \begin{scope}[xshift=5.2cm]
-        \node[v] (a) at (0,1.4) {$a$}; \node[v] (b) at (1.4,1.4) {$b$};
-        \node[v] (c) at (1.4,0) {$c$}; \node[v] (d) at (0,0) {$d$};
-        \node[v,fill=intc!15] (a1) at (-1.1,2.3) {$a'$}; \node[v,fill=intc!15] (b1) at (2.5,2.3) {$b'$};
-        \node[v,fill=intc!15] (c1) at (2.5,-0.9) {$c'$}; \node[v,fill=intc!15] (d1) at (-1.1,-0.9) {$d'$};
-        \draw[esel] (a)--(b) (b)--(c) (c)--(d) (a)--(a1) (b)--(b1) (c)--(c1) (d)--(d1);
-        \draw[e] (d)--(a) (a)--(c);
-        \node[font=\small] at (0.7,-1.6) {$G'$: kostra se stupni $2,3,3,2$};
+      \draw[flow] (4.0,2)--(4.8,2);
+      \begin{scope}[xshift=8.3cm]
+        \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+          \node[v,fill=intc!15] (\x1) at \p {$\x'$};
+        \draw[e] (a)--(c) (b)--(c) (d)--(f);
+        \draw[esel] (a)--(b) (b)--(g) (g)--(h) (h)--(f) (f)--(e) (e)--(d) (d)--(c);
+        \draw[esel] (a)--(a1) (b)--(b1) (c)--(c1) (d)--(d1) (e)--(e1) (f)--(f1) (g)--(g1) (h)--(h1);
+        \node[font=\small,align=center] at (2.05,-0.25) {$G'$: kostra, stupně $a,c$ jsou 2,\\ ostatních vrcholů $G$ 3};
       \end{scope}
+
+
+  Obrázek: vlevo vzorový graf s hamiltonovskou cestou $a,b,g,h,f,e,d,c$ (zeleně), vpravo $G'$ s listy $a',\dots,h'$.
+  Zelená kostra $T'$ je cesta a všechny hrany $\{v,v'\}$: vnitřní vrcholy cesty mají v $T'$ stupeň $2+1=3$, konce
+  $a$ a $c$ stupeň $1+1=2$, listy 1. Hrany $\{a,c\}$, $\{b,c\}$, $\{d,f\}$ v kostře nejsou. $G'$ má
+  $2\cdot8=16$ vrcholů a $10+8=18$ hran.
 
 
   "3. Polynomialita.".notion $G'$ má $2n$ vrcholů a $m+n$ hran, sestrojíme ho v lineárním čase.
@@ -625,26 +925,33 @@ v oddílu .reference:ch-test-postup-np.
 
       \tikzset{gio/.style={typlit,minimum size=10mm,font=\footnotesize},
         gcut/.style={->,draw=rej,very thick,dashed}}
-      \node[font=\small,anchor=east] at (-1,2.6) {$G$};
-      \node[font=\small,anchor=east] at (-1,0) {$D_G$};
-      \node[v] (Ga) at (0,2.6) {$a$}; \node[vsel] (Gb) at (2.8,2.6) {$b$};
-      \node[vsel] (Gc) at (5.6,2.6) {$c$}; \node[v] (Gd) at (8.4,2.6) {$d$};
-      \draw[e] (Ga)--(Gb)--(Gc)--(Gd);
-      \foreach \n/\x in {a/0,b/2.8,c/5.6,d/8.4} {
-        \node[gio] (\n1) at (\x,1) {$\n^{\mathrm{in}}$};
-        \node[gio] (\n2) at (\x,-1) {$\n^{\mathrm{out}}$};}
-      \draw[typarc] (a1)--(a2); \draw[typarc] (d1)--(d2);
-      \draw[gcut] (b1)--(b2); \draw[gcut] (c1)--(c2);
-      \foreach \u/\v in {a/b,b/c,c/d} {\draw[typarc] (\u2)--(\v1); \draw[typarc] (\v2)--(\u1);}
-      \node[font=\scriptsize,rej] at (2.8,-1.8) {odebrat};
-      \node[font=\scriptsize,rej] at (5.6,-1.8) {odebrat};
+      \begin{scope}[x=1.5cm,y=1.5cm,yshift=-3.75cm]
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \draw[e] (a)--(b) (a)--(c) (b)--(c);
+        \draw[efaint,dashed] (c)--(2.15,2) (b)--(0.72,1.62);
+        \node[font=\small] at (1.2,1.2) {výřez $G$};
+      \end{scope}
+      \draw[flow] (3.4,0)--(4.4,0);
+      \begin{scope}[xshift=7.6cm]
+        \node[gio] (ai) at (120:2.4) {$a^{\mathrm{in}}$}; \node[gio] (ao) at (60:2.4) {$a^{\mathrm{out}}$};
+        \node[gio] (ci) at (0:2.4) {$c^{\mathrm{in}}$}; \node[gio] (co) at (-60:2.4) {$c^{\mathrm{out}}$};
+        \node[gio] (bi) at (-120:2.4) {$b^{\mathrm{in}}$}; \node[gio] (bo) at (180:2.4) {$b^{\mathrm{out}}$};
+        \draw[gcut] (ai)--(ao); \draw[gcut] (bi)--(bo); \draw[typarc,very thick] (ci)--(co);
+        \draw[typarc] (ao)--(ci); \draw[typarc] (co)--(bi); \draw[typarc] (bo)--(ai);
+        \draw[typarc] (ao) to[bend left=12] (bi); \draw[typarc] (co) to[bend left=12] (ai);
+        \draw[typarc] (bo) to[bend left=12] (ci);
+        \node[font=\small] at (0,-3.1) {výřez $D_G$};
+      \end{scope}
 
 
-  Obrázek: cesta $a,b,c,d$ a graf $D_G$ pod ní (vrchol $v$ nahoře, jeho dvojice $v^{\mathrm{in}}$,
-  $v^{\mathrm{out}}$ pod ním). Každá hrana $G$ dává v $D_G$ cyklus délky 4, např.
-  $a^{\mathrm{in}}\to a^{\mathrm{out}}\to b^{\mathrm{in}}\to b^{\mathrm{out}}\to a^{\mathrm{in}}$. Vrcholové
-  pokrytí $\{b,c\}$ (zeleně) určuje zpětnovazební množinu: obě červené čárkované vnitřní hrany. Po jejich
-  odebrání žádný cyklus nezbude.
+  Obrázek: výřez $D_G$ pro trojúhelník $a,b,c$ vzorového grafu (celé $D_G$ má $2\cdot8=16$ vrcholů
+  a $8+2\cdot10=28$ hran a nebylo by přehledné). Každý vrchol $v$ je dvojice $v^{\mathrm{in}}\to v^{\mathrm{out}}$
+  sousedící na obvodu šestiúhelníku. Výřez má pět cyklů: tři délky 4, jeden za každou hranu trojúhelníku (např.
+  $a^{\mathrm{in}}\to a^{\mathrm{out}}\to b^{\mathrm{in}}\to b^{\mathrm{out}}\to a^{\mathrm{in}}$), a dva délky 6,
+  které obíhají trojúhelník oběma směry (obvod šestiúhelníku a cyklus přes úhlopříčky). Pokrytí $\{a,b\}$ hran
+  trojúhelníku (zeleně) určuje zpětnovazební množinu: obě červené čárkované vnitřní hrany; po jejich odebrání
+  žádný cyklus nezbude. Pro celý vzorový graf dá pokrytí $\{a,b,d,e,h\}$ zpětnovazební množinu pěti vnitřních hran
+  a menší neexistuje (hrubou silou: nejmenší zpětnovazební množina $D_G$ má 5 hran, stejně jako $\tau(G)=5$).
 
 
   "3. Polynomialita.".notion $D_G$ má $2n$ vrcholů a $n+2m$ hran; sestrojíme ho jedním průchodem vrcholů a hran,
@@ -731,27 +1038,32 @@ v oddílu .reference:ch-test-postup-np.
 
     !tikz:
       filename: 17d-np-tezkost-05
+      options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[v] (a) at (0,1.4) {$a$}; \node[vsel] (b) at (1.4,1.4) {$b$};
-        \node[v] (c) at (1.4,0) {$c$}; \node[vsel] (d) at (0,0) {$d$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(d) (d)--(a) (a)--(c);
-        \node[font=\small] at (0.7,-0.8) {$G$: IS $\{b,d\}$, $k=2$};
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[vsel] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \node[font=\small] at (2.05,0.3) {$G$: IS $\{a,d,g\}$, $k=3$};
       \end{scope}
-      \draw[flow] (2.4,0.7)--(3.6,0.7);
-      \begin{scope}[xshift=5.2cm]
-        \node[v] (a) at (0,1.4) {$a$}; \node[vsel] (b) at (1.4,1.4) {$b$};
-        \node[v] (c) at (1.4,0) {$c$}; \node[vsel] (d) at (0,0) {$d$};
-        \node[vsel] (a1) at (-1.1,2.3) {$a'$}; \node[vsel] (b1) at (2.5,2.3) {$b'$};
-        \node[vsel] (c1) at (2.5,-0.9) {$c'$}; \node[vsel] (d1) at (-1.1,-0.9) {$d'$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(d) (d)--(a) (a)--(c) (a)--(a1) (c)--(c1);
-        \draw[esel] (b)--(b1) (d)--(d1);
-        \node[font=\small] at (0.7,-1.6) {$G'$: řídká $\{b,d,a',b',c',d'\}$, $k'=4+2=6$};
+      \draw[flow] (4.0,2)--(4.8,2);
+      \begin{scope}[xshift=8.3cm]
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[vsel] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+          \node[vsel] (\x1) at \p {$\x'$};
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \draw[e] (b)--(b1) (c)--(c1) (e)--(e1) (f)--(f1) (h)--(h1);
+        \draw[esel] (a)--(a1) (d)--(d1) (g)--(g1);
+        \node[font=\small] at (2.05,-0.2) {$G'$: řídká $\{a,d,g\}\cup V'$, $k'=8+3=11$};
       \end{scope}
 
 
-  Obrázek: zeleně nezávislá množina $\{b,d\}$ v $G$ a z ní řídká množina v $G'$ (všechny listy a $b$, $d$). Zeleně
-  vytažené hrany jsou jediné hrany uvnitř řídké množiny: každý vybraný vrchol $G$ má za jediného souseda svůj list.
+  Obrázek: zeleně nezávislá množina $\{a,d,g\}$ vzorového grafu a z ní řídká množina v $G'$ (všech 8 listů a $a$,
+  $d$, $g$). Zeleně vytažené hrany jsou jediné hrany uvnitř řídké množiny: každý vybraný vrchol $G$ má za jediného
+  souseda svůj list. Větší řídká množina v $G'$ není (hrubou silou: největší má $11=8+\alpha(G)$ vrcholů).
 
 
   "3. Polynomialita.".notion $G'$ má $2n$ vrcholů a $m+n$ hran, sestrojíme ho v čase $O(n+m)$; číslo $k'=n+k$
@@ -765,7 +1077,8 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "5. ($\Leftarrow$)".notion Nechť $S'$ je řídká množina v $G'$, $|S'|\ge n+k$. Nemusí obsahovat všechny listy
-  (např. $\{a,b,c',d'\}$ v obrázku je řídká), proto ji nejdřív "normalizujeme".emphasize. Postupně pro každý
+  (např. pro $k=2$, $k'=10$ je v obrázku řídká množina $\{a,b,d,h,c',d',e',f',g',h'\}$ bez listů $a'$, $b'$
+  a s hranou $\{a,b\}$ uvnitř), proto ji nejdřív "normalizujeme".emphasize. Postupně pro každý
   vrchol $v\in V$ s $v'\notin S'$:
 
   .itemize:
@@ -784,6 +1097,8 @@ v oddílu .reference:ch-test-postup-np.
   a $|S''|\ge|S'|\ge n+k$. Položme $S=S''\cap V$; pak $|S|=|S''|-n\ge k$. Každý $v\in S$ má v $S''$ souseda $v'$,
   a protože smí mít jen jednoho, žádný jeho soused z $G$ v $S''$ není. Tedy $S$ je nezávislá množina v $G$ velikosti
   alespoň $k$.
+  V příkladu normalizace nahradí $a$ listem $a'$ a $b$ listem $b'$; vznikne $\{d,h\}\cup V'$ velikosti 10
+  a $\{d,h\}$ je nezávislá množina velikosti $2=k$.
 
 
   "6. Závěr.".notion $\prob{IS}$ je NP-úplný a $\prob{IS}\redp\prob{Řídká množina}$, tedy $\prob{Řídká množina}$
@@ -791,7 +1106,8 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "Proč gadget.".notion Identita $(G,k)\mapsto(G,k)$ nefunguje: jediná hrana $\{u,v\}$ má nezávislou množinu
-  velikosti 1, ale řídkou velikosti 2. Přivěšený list „spotřebuje“ jediného povoleného souseda každého vybraného
+  velikosti 1, ale řídkou velikosti 2; ve vzorovém grafu je největší nezávislá množina velikosti 3, ale řídká
+  $\{a,b,d,e,h\}$ velikosti 5. Přivěšený list „spotřebuje“ jediného povoleného souseda každého vybraného
   vrcholu $G$, takže vybrané vrcholy $G$ už spolu sousedit nesmějí. Je to stejný trik jako v
   "typové úloze 4.2"#typ-4-2, kde list spotřebuje jeden stupeň v kostře.
 
@@ -1071,31 +1387,36 @@ v oddílu .reference:ch-test-postup-np.
 
     !tikz:
       filename: 17d-np-tezkost-08
+      options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[v] (a) at (0,0) {$a$}; \node[vsel] (b) at (2.2,0) {$b$};
-        \node[vsel] (c) at (1.1,1.7) {$c$}; \node[v] (d) at (3.3,1.7) {$d$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(a) (c)--(d);
-        \node[font=\small] at (1.65,-1.2) {$G$: pokrytí $\{b,c\}$, $k=2$};
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \node[font=\small] at (2.05,0.3) {$G$: pokrytí $\{a,b,d,e,h\}$, $k=5$};
       \end{scope}
-      \draw[flow] (4.3,0.85)--(5.5,0.85);
-      \begin{scope}[xshift=7.3cm]
-        \node[v] (a) at (0,0) {$a$}; \node[vbad] (b) at (2.2,0) {$b$};
-        \node[vbad] (c) at (1.1,1.7) {$c$}; \node[v] (d) at (3.3,1.7) {$d$};
-        \node[vs] (a1) at (-0.9,-0.4) {}; \node[vs] (a2) at (-0.4,-0.95) {};
-        \node[vs] (b1) at (2.6,-0.95) {}; \node[vs] (b2) at (3.1,-0.4) {};
-        \node[vs] (c1) at (0.6,2.6) {}; \node[vs] (c2) at (1.6,2.6) {};
-        \node[vs] (d1) at (4.2,2.2) {}; \node[vs] (d2) at (4.2,1.2) {};
-        \draw[efaint] (a)--(b) (b)--(c) (c)--(a) (c)--(d) (b)--(b1) (b)--(b2) (c)--(c1) (c)--(c2);
-        \draw[esel] (a)--(a1) (a)--(a2) (d)--(d1) (d)--(d2);
-        \node[font=\small] at (1.65,-1.6) {$G'-\{b,c\}$: stupně nejvýše 2, $k=2$};
+      \draw[flow] (4.0,2)--(4.8,2);
+      \begin{scope}[xshift=8.3cm]
+        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vbad] (h) at (2.7,1) {$h$};
+        \foreach \x/\p/\q in {a/{(0.8,3.35)}/{(1.5,3.45)},b/{(0.0,2.3)}/{(0.0,1.7)},c/{(1.45,1.5)}/{(1.95,1.5)},
+          d/{(2.3,2.4)}/{(2.65,2.6)},e/{(3.1,3.45)}/{(3.8,3.4)},f/{(4.1,2.3)}/{(4.1,1.7)},
+          g/{(0.65,0.6)}/{(1.15,0.45)},h/{(2.45,0.5)}/{(2.95,0.5)}}
+          {\node[vs] (\x1) at \p {}; \node[vs] (\x2) at \q {};}
+        \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \draw[efaint] (a)--(a1) (a)--(a2) (b)--(b1) (b)--(b2) (d)--(d1) (d)--(d2) (e)--(e1) (e)--(e2) (h)--(h1) (h)--(h2);
+        \draw[esel] (c)--(c1) (c)--(c2) (f)--(f1) (f)--(f2) (g)--(g1) (g)--(g2);
+        \node[font=\small] at (2.05,-0.05) {$G'-\{a,b,d,e,h\}$: stupně nejvýše 2};
       \end{scope}
 
 
-  Obrázek: vlevo graf $G$ (trojúhelník $a,b,c$ a vrchol $d$) se zeleným vrcholovým pokrytím $\{b,c\}$. Vpravo
-  $G'$: každý vrchol má dva nové listy (malé kroužky). Odebereme-li $b$ a $c$ (červeně, jejich hrany šedě), mají
-  $a$ a $d$ stupeň přesně 2 (jen své listy, zeleně), jejich listy stupeň 1 a listy vrcholů $b$, $c$ zůstanou
-  izolované.
+  Obrázek: vlevo vzorový graf se zeleným vrcholovým pokrytím $\{a,b,d,e,h\}$ ($\tau(G)=5$). Vpravo $G'$: každý
+  vrchol má dva nové listy (malé kroužky), celkem $3\cdot8=24$ vrcholů a $10+16=26$ hran. Odebereme-li $a,b,d,e,h$
+  (červeně, jejich hrany šedě), mají $c$, $f$, $g$ stupeň přesně 2 (jen své listy, zeleně), jejich listy stupeň 1
+  a listy odebraných vrcholů zůstanou izolované. Žádné menší odebrání v $G'$ nestačí (hrubou silou: nejmenší má
+  5 vrcholů a všechna nejmenší leží ve $V$).
 
 
   "3. Polynomialita.".notion $G'$ má $3n$ vrcholů a $m+2n$ hran, sestrojíme ho v čase $O(n+m)$; číslo $k$ jen
@@ -1120,7 +1441,8 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "5. ($\Leftarrow$)".notion Nechť $S$ je množina vrcholů $G'$, $|S|\le k$, a v $G'-S$ mají všechny vrcholy
-  stupeň nejvýše 2. Množina $S$ může obsahovat i listy (např. v obrázku vyhovuje i $S=\{a,c,a_1\}$ pro $k=3$),
+  stupeň nejvýše 2. Množina $S$ může obsahovat i listy (např. v obrázku vyhovuje pro $k=6$ i $S=\{a,b,d,f,g_1,h_1\}$:
+  $g$ a $h$ mají každý jeden list a souseda přes hranu $\{g,h\}$, kterou $\{a,b,d,f\}$ nepokrývá),
   proto ji nejdřív "normalizujeme".emphasize výměnným argumentem: dokud $S$ obsahuje nějaký list $v_i$, nahradíme
   ho jeho sousedem, $S:=(S\setminus\{v_i\})\cup\{v\}$.
 
@@ -1137,7 +1459,8 @@ v oddílu .reference:ch-test-postup-np.
 
   Po normalizaci je $S\subseteq V$ a $|S|\le k$. Tvrdíme, že $S$ je vrcholové pokrytí $G$. Kdyby hrana
   $\{u,v\}\in E$ neměla konec v $S$, měl by $u$ v $G'-S$ sousedy $u_1$, $u_2$ (listy v $S$ nejsou) a navíc $v$,
-  tedy stupeň aspoň 3 – spor. Graf $G$ má tedy vrcholové pokrytí velikosti nejvýše $k$.
+  tedy stupeň aspoň 3 – spor. Graf $G$ má tedy vrcholové pokrytí velikosti nejvýše $k$. V příkladu výměny $g_1\to g$
+  a $h_1\to h$ dají $\{a,b,d,f,g,h\}$, vrcholové pokrytí velikosti 6.
 
 
   "6. Závěr.".notion $\prob{Vertex Cover}$ je NP-úplný (redukce "$\prob{IS} \redp \prob{VC}$"#red-vc) a
@@ -1147,7 +1470,9 @@ v oddílu .reference:ch-test-postup-np.
 
   "Proč dva listy.".notion Identita $(G,k)\mapsto(G,k)$ nefunguje: cesta $a,b,c$ má všechny stupně nejvýše 2
   (stačí $k=0$), ale její nejmenší vrcholové pokrytí má velikost 1. Jeden list na vrchol také nestačí: v grafu
-  s jedinou hranou $\{u,v\}$ a listy $u_1$, $v_1$ mají $u$ i $v$ stupeň 2, takže opět stačí $k=0$. Teprve dva
+  s jedinou hranou $\{u,v\}$ a listy $u_1$, $v_1$ mají $u$ i $v$ stupeň 2, takže opět stačí $k=0$. Na vzorovém
+  grafu: bez listů stačí odebrat 2 vrcholy ($\{a,d\}$), s jedním listem na vrchol 3 (např. $\{b,d,h\}$), ale
+  $\tau(G)=5$. Teprve dva
   listy vyčerpají celý povolený stupeň, a proto nesmí zůstat oba konce žádné hrany. Je to stejný trik jako
   v "typové úloze 4.2"#typ-4-2 a "4.5"#typ-4-5.
 
@@ -1220,29 +1545,35 @@ v oddílu .reference:ch-test-postup-np.
 
     !tikz:
       filename: 17d-np-tezkost-09
+      options: 'x=1.5cm,y=1.5cm'
 
-      \tikzset{vw/.style={v,fill=intc!25,font=\scriptsize}}
+      \tikzset{vw/.style={circle,draw=black!80,fill=intc!45,thick,minimum size=3mm,inner sep=0pt}}
       \begin{scope}
-        \node[v] (a) at (0,0) {$a$}; \node[vsel] (b) at (2.4,0) {$b$};
-        \node[vsel] (c) at (1.2,1.9) {$c$}; \node[v] (d) at (3.6,1.9) {$d$};
-        \draw[e] (a)--(b) (b)--(c) (c)--(a) (c)--(d);
-        \node[font=\small] at (1.8,-1.4) {$G$: pokrytí $\{b,c\}$, $k=2$};
+        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \node[font=\small] at (2.05,0.3) {$G$: pokrytí $\{a,b,d,e,h\}$, $k=5$};
       \end{scope}
-      \draw[flow] (4.4,0.95)--(5.6,0.95);
-      \begin{scope}[xshift=7.4cm]
-        \node[v] (a) at (0,0) {$a$}; \node[vbad] (b) at (2.4,0) {$b$};
-        \node[vbad] (c) at (1.2,1.9) {$c$}; \node[v] (d) at (3.6,1.9) {$d$};
-        \node[vw] (wab) at (1.2,-0.95) {$w_{ab}$}; \node[vw] (wbc) at (2.75,1.2) {$w_{bc}$};
-        \node[vw] (wca) at (-0.3,1.45) {$w_{ca}$}; \node[vw] (wcd) at (2.4,2.85) {$w_{cd}$};
-        \draw[efaint] (a)--(b) (b)--(c) (c)--(a) (c)--(d) (b)--(wab) (b)--(wbc) (c)--(wbc) (c)--(wca) (c)--(wcd);
-        \draw[esel] (a)--(wab) (a)--(wca) (d)--(wcd);
-        \node[font=\small] at (1.8,-1.8) {$G'-\{b,c\}$: bez trojúhelníků, $k=2$};
+      \draw[flow] (4.0,2)--(4.8,2);
+      \begin{scope}[xshift=8.3cm]
+        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.1,1) {$g$}; \node[vbad] (h) at (2.7,1) {$h$};
+        \foreach \u/\v/\p in {a/b/{(0.56,2.7)},a/c/{(1.76,2.66)},b/c/{(1.1,1.62)},c/d/{(2.25,2.38)},d/e/{(2.8,2.68)},
+          e/f/{(3.85,2.57)},d/f/{(3.25,2.33)},b/g/{(0.5,1.32)},g/h/{(1.9,0.62)},h/f/{(3.41,1.27)}}
+          {\node[vw] (w\u\v) at \p {}; \draw[efaint] (w\u\v)--(\u) (w\u\v)--(\v);}
+        \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \draw[esel] (c)--(wac) (c)--(wbc) (c)--(wcd) (f)--(wdf) (f)--(wef) (f)--(whf) (g)--(wbg) (g)--(wgh);
+        \node[font=\small] at (2.05,0.15) {$G'-\{a,b,d,e,h\}$: bez trojúhelníků};
       \end{scope}
 
 
-  Obrázek: vlevo graf $G$ se zeleným vrcholovým pokrytím $\{b,c\}$, vpravo $G'$ s oranžovými vrcholy $w_{uv}$
-  za hrany. $G'$ má pět trojúhelníků: čtyři $u,v,w_{uv}$ a původní $a,b,c$. Po odebrání $b$ a $c$ (červeně,
-  jejich hrany šedě) zbudou jen zelené hrany mezi $\{a,d\}$ a vrcholy $w_{uv}$ – žádný trojúhelník.
+  Obrázek: vlevo vzorový graf se zeleným vrcholovým pokrytím $\{a,b,d,e,h\}$, vpravo $G'$ s malými oranžovými
+  vrcholy $w_{uv}$, každý u své hrany (celkem $8+10=18$ vrcholů a $3\cdot10=30$ hran). $G'$ má 12 trojúhelníků:
+  deset $u,v,w_{uv}$ a původní $a,b,c$ a $d,e,f$. Po odebrání $a,b,d,e,h$ (červeně, jejich hrany šedě) zbude jen
+  osm zelených hran mezi $\{c,f,g\}$ a vrcholy $w_{uv}$ – žádný trojúhelník. Hrubou silou: menší množina
+  trojúhelníky v $G'$ nerozbije, přestože v samotném $G$ stačí odebrat 2 vrcholy.
 
 
   "3. Polynomialita.".notion $G'$ má $n+m$ vrcholů a $3m$ hran, sestrojíme ho v čase $O(n+m)$; číslo $k$ jen
@@ -1258,7 +1589,8 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "5. ($\Leftarrow$)".notion Nechť $S$ je množina vrcholů $G'$, $|S|\le k$, a $G'-S$ nemá trojúhelník. Množina
-  $S$ může obsahovat vrcholy $w_{uv}$, které v $G$ nejsou, proto ji "normalizujeme".emphasize: dokud $S$ obsahuje
+  $S$ může obsahovat vrcholy $w_{uv}$, které v $G$ nejsou (v obrázku vyhovuje pro $k=5$ i
+  $S=\{a,b,d,f,w_{gh}\}$), proto ji "normalizujeme".emphasize: dokud $S$ obsahuje
   nějaký $w_{uv}$, nahradíme ho vrcholem $u$, $S:=(S\setminus\{w_{uv}\})\cup\{u\}$.
 
   .itemize:
@@ -1274,7 +1606,8 @@ v oddílu .reference:ch-test-postup-np.
 
   Po normalizaci je $S\subseteq V$ a $|S|\le k$. Pro každou hranu $\{u,v\}\in E$ je $u,v,w_{uv}$ trojúhelník
   v $G'$ a $w_{uv}\notin S$; protože $G'-S$ trojúhelník nemá, je $u\in S$ nebo $v\in S$. Množina $S$ tedy pokrývá
-  všechny hrany a je to vrcholové pokrytí $G$ velikosti nejvýše $k$.
+  všechny hrany a je to vrcholové pokrytí $G$ velikosti nejvýše $k$. (V příkladu se $w_{gh}$ nahradí vrcholem $g$
+  a vznikne vrcholové pokrytí $\{a,b,d,f,g\}$.)
 
 
   "6. Závěr.".notion $\prob{Vertex Cover}$ je NP-úplný, $\prob{Vertex Cover}\redp\prob{Rozbití trojúhelníků}$,
@@ -1282,7 +1615,8 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "Proč gadget.".notion Identita nefunguje: cesta $a,b,c$ nemá trojúhelník (stačí $k=0$), ale potřebuje
-  vrcholové pokrytí velikosti 1. Vrchol $w_{uv}$ udělá z každé hrany trojúhelník, který se dá rozbít jen
+  vrcholové pokrytí velikosti 1. Ve vzorovém grafu stačí k rozbití obou trojúhelníků odebrat $\{a,d\}$,
+  ale $\tau(G)=5$. Vrchol $w_{uv}$ udělá z každé hrany trojúhelník, který se dá rozbít jen
   odebráním $u$, $v$ nebo $w_{uv}$, a výměnný argument ukáže, že $w_{uv}$ brát nemá smysl. Stejný gadget
   používá "$\prob{VC}\redp\prob{Feedback Vertex Set}$"#red-fvs: tam se v bodu 4 ukazuje, že $G'-S$ je les,
   tady stačí, že nemá trojúhelník. Z bodu 4 dokonce plyne, že $G'-S$ je bipartitní (části $V\setminus C$

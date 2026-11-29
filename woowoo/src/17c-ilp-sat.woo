@@ -184,6 +184,21 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
   vzorec; krátce, proč se optimum modelu shoduje s optimem úlohy (u SAT dekódování a obě implikace).
 
 
+  "Vzorový graf.".notion Grafové formulace 3.3, 3.5 a 3.7 zkoušíme na stejném grafu $G$ jako self-redukce
+  (oddíl .reference:ch-typove-typ-2-self-redukce): $n=8$ vrcholů, $m=10$ hran, trojúhelníky $abc$ a $def$ spojené
+  hranou $cd$ a cestou $b-g-h-f$. U každé z těch úloh je spočtená velikost formule pro tento graf a jedno řešení.
+
+  .centered:
+
+    !tikz:
+      filename: 17c-ilp-sat-09
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
+
+
 .Subsection Kde to ve skriptech je
   label: ch-typove-ilp-kde
 
@@ -462,24 +477,29 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
   "Velikost:".notion $nk$ proměnných a $n+n\binom k2+|E|(3k-2)$ klauzulí, tedy $O(nk^2+|E|k)$.
 
 
-  "Příklad.".notion Trojúhelník potřebuje $k\ge5$ (tři kanály po dvou vzdálené aspoň o 2, např. $1,3,5$); pro
-  $k=4$ je formule nesplnitelná.
+  "Příklad (vzorový graf).".notion Trojúhelník potřebuje $k\ge5$ (tři kanály po dvou vzdálené aspoň o 2,
+  např. $1,3,5$), takže pro vzorový graf je formule s $k=4$ nesplnitelná. Pro $k=5$ stačí vzít 3-obarvení
+  a barvě $j$ dát kanál $2j-1$: $a,f\mapsto1$; $b,d,h\mapsto3$; $c,e,g\mapsto5$. Formule pro $k=5$ má $nk=40$
+  proměnných a $n+n\binom k2+|E|(3k-2)=8+80+130=218$ klauzulí; splňujících ohodnocení (přípustných přidělení)
+  je 96 (ověřeno skriptem).
 
   .centered:
 
     !tikz:
       filename: 17c-ilp-sat-01
+      options: 'x=1.5cm,y=1.3cm'
 
-      \node[v,fill=tT!30] (a) at (0,1.6) {$a$};
-      \node[v,fill=tB!30] (b) at (-1.2,0) {$b$};
-      \node[v,fill=tF!30] (c) at (1.2,0) {$c$};
-      \node[v,fill=tT!30] (d) at (3.2,0) {$d$};
-      \draw[e] (a)--(b)--(c)--(a) (c)--(d);
-      \node[font=\scriptsize] at (0,2.25) {kanál 1};
-      \node[font=\scriptsize] at (-1.2,-0.65) {kanál 3};
-      \node[font=\scriptsize] at (1.2,-0.65) {kanál 5};
-      \node[font=\scriptsize] at (3.2,-0.65) {kanál 1};
-      \node[note,anchor=west,text width=48mm,align=left] at (4.2,0.8) {$k=5$: např. $x_{a,1},x_{b,3},x_{c,5},x_{d,1}$ pravdivé, ostatní nepravdivé. Pro $d$ by šel i kanál 2 nebo 3.};
+      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,f} \node[v,fill=tT!30] at (\n) {$\n$};
+      \foreach \n in {b,d,h} \node[v,fill=tB!30] at (\n) {$\n$};
+      \foreach \n in {c,e,g} \node[v,fill=tF!30] at (\n) {$\n$};
+      \foreach \n/\k/\dx/\dy in {a/1/0/0.4,b/3/-0.33/0.3,c/5/0.05/-0.4,d/3/-0.12/0.4,e/5/0/0.4,f/1/0.36/0.3,g/5/-0.36/-0.25,h/3/0.36/-0.25}
+        \node[font=\scriptsize\bfseries,text=defc!80!black] at ($(\n)+(\dx,\dy)$) {\k};
+      \node[note,anchor=west,align=left] at (4.2,2.2) {$k=5$: pravdivé\\ $x_{a,1},x_{b,3},x_{c,5},x_{d,3}$,\\ $x_{e,5},x_{f,1},x_{g,5},x_{h,3}$,\\ ostatní nepravdivé};
+
+  Čísla u vrcholů jsou přidělené kanály, barvy vrcholů odpovídají 3-obarvení. "Všimni si:".emphasize oba
+  trojúhelníky spotřebují kanály $1,3,5$, takže čtyři kanály nestačí, ačkoli tři barvy stačí.
 
 
   "Poznámka.".notion Skupinu 2 lze vynechat: formule zůstane ekvisplnitelná, jen se při dekódování vybere
@@ -831,10 +851,11 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
   to je $n$ proměnných a $2n$ klauzulí místo $\binom n2$.
 
 
-  "Příklad.".notion Stanoviště $s,a,b,c,t$, chodby $sa,sb,ab,ac,bc,bt,ct$ ($n=5$, $m=7$). Hamiltonovské cesty
-  z $s$ do $t$ jsou tři: $s,a,b,c,t$; $s,a,c,b,t$ a $s,b,a,c,t$. Se zásilkou $Q=\{(c,b)\}$ zbude jediná,
-  $s,a,c,b,t$. Formule má $25$ proměnných a $10+100+24+2+10=146$ klauzulí a právě jeden splňující model, ten
-  z obrázku.
+  "Příklad (vzorový graf).".notion Nabíječka $s=a$, výdej $t=g$. Hamiltonovská cesta z $a$ do $g$ je ve vzorovém
+  grafu jediná, $a,b,c,d,e,f,h,g$ (ověřeno hrubou silou). Formule má $n^2=64$ proměnných a
+  $2n+2n\binom n2+2(n-1)\bigl(\binom n2-m\bigr)+2=16+448+252+2=718$ klauzulí (nehran je $\binom82-10=18$) a právě
+  jeden model, ten z obrázku. Zásilka $Q=\{(d,f)\}$ přidá $\binom82=28$ klauzulí (celkem 746) a model zůstane, protože
+  $d$ je na 4. místě a $f$ na 6.; zásilka $Q=\{(e,d)\}$ jediný model vyloučí a formule je nesplnitelná.
 
   .centered:
 
@@ -842,28 +863,29 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
       filename: 17c-ilp-sat-04
       options: 'x=1cm,y=1cm'
 
-      \tikzset{gc/.style={draw=black!45,minimum width=7mm,minimum height=6mm,inner sep=0pt,font=\scriptsize,fill=white},
+      \tikzset{gc/.style={draw=black!45,minimum width=6mm,minimum height=5mm,inner sep=0pt,font=\scriptsize,fill=white},
         gcT/.style={gc,fill=tT!28},gcF/.style={gc,fill=black!6,text=black!45}}
-      \node[v] (s) at (0,0.8) {$s$};
-      \node[v] (a) at (1.5,1.6) {$a$};
-      \node[v] (b) at (1.5,0) {$b$};
-      \node[v] (c) at (3.0,1.6) {$c$};
-      \node[v] (t) at (3.0,0) {$t$};
-      \draw[e] (s)--(b) (a)--(b) (c)--(t);
-      \draw[esel,->] (s)--(a); \draw[esel,->] (a)--(c); \draw[esel,->] (c)--(b); \draw[esel,->] (b)--(t);
-      \node[font=\scriptsize,align=center] at (1.5,-0.8) {zásilka: $c$ před $b$};
-      \begin{scope}[xshift=4.6cm,yshift=1.9cm]
-        \foreach \i in {1,...,5} \node[font=\scriptsize] at (\i*0.75,0.45) {$i=\i$};
-        \foreach \v/\pos/\r in {s/1/0,a/2/1,b/4/2,c/3/3,t/5/4} {
-          \node[font=\scriptsize,anchor=east] at (0.3,-\r*0.6) {$p_{\v,i}$};
-          \foreach \i in {1,...,5} {
-            \ifnum\i=\pos \node[gcT] at (\i*0.75,-\r*0.6) {1};
-            \else \node[gcF] at (\i*0.75,-\r*0.6) {0}; \fi}}
+      \begin{scope}[x=1.5cm,y=1.3cm]
+        \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+        \draw[e] (a)--(c) (d)--(f) (b)--(g);
+        \foreach \u/\w in {a/b,b/c,c/d,d/e,e/f,f/h,h/g} \draw[esel,->,shorten >=3.4mm,shorten <=3.4mm] (\u)--(\w);
+        \foreach \n in {b,c,d,e,f,h} \node[v] at (\n) {$\n$};
+        \node[vsel] at (a) {$a$}; \node[vsel] at (g) {$g$};
+        \node[font=\scriptsize] at ($(a)+(0,0.42)$) {$s$}; \node[font=\scriptsize] at ($(g)+(-0.38,-0.2)$) {$t$};
+      \end{scope}
+      \begin{scope}[xshift=6.9cm,yshift=3.9cm]
+        \foreach \i in {1,...,8} \node[font=\scriptsize] at (\i*0.62,0.4) {$\i$};
+        \node[font=\scriptsize,anchor=east] at (0.25,0.4) {$i=$};
+        \foreach \v/\pos/\r in {a/1/0,b/2/1,c/3/2,d/4/3,e/5/4,f/6/5,g/8/6,h/7/7} {
+          \node[font=\scriptsize,anchor=east] at (0.25,-\r*0.5) {$p_{\v,i}$};
+          \foreach \i in {1,...,8} {
+            \ifnum\i=\pos \node[gcT] at (\i*0.62,-\r*0.5) {1};
+            \else \node[gcF] at (\i*0.62,-\r*0.5) {0}; \fi}}
       \end{scope}
 
-  Jediný model pro $Q=\{(c,b)\}$: cesta $s,a,c,b,t$ (zeleně) a matice $p_{v,i}$ s jedinou jedničkou v každém
-  řádku i sloupci. "Všimni si:".emphasize cesty $s,a,b,c,t$ a $s,b,a,c,t$ jsou v grafu také, ale mají $b$ před
-  $c$, a vylučuje je tedy klauzule $(\lnot p_{b,i}\lor\lnot p_{c,j})$ pro nějaké $i<j$.
+  Jediný model pro $s=a$, $t=g$: cesta $a,b,c,d,e,f,h,g$ (zeleně) a matice $p_{v,i}$ s jedinou jedničkou v každém
+  řádku i sloupci. "Všimni si:".emphasize hrany $ac$, $df$, $bg$ cesta nepoužije; klauzule skupiny 5 zakazují jen
+  "nehrany".emphasize, hrany grafu cesta používat nemusí.
 
 
 .Exercise:
@@ -1116,40 +1138,43 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
   jeden model.
 
 
-  "Příklad.".notion Mřížka $2\times3$: místnosti $A,B,C$ nad $D,E,F$, dveře mezi sousedy. Pro $k=2$ jsou
-  dominující dvojice právě $\{A,F\}$, $\{B,E\}$, $\{C,D\}$. Pro $W=\{C\}$ a $k=2$ je formule nesplnitelná:
-  oba strážci by museli stát v $N[C]=\{B,C,F\}$, a pak nikdo nehlídá $D$ ($N[D]=\{A,D,E\}$). Pro $k=3$ už jde
-  např. $B,D,F$. Formule pro $k=3$, $W=\{C\}$ má $18$ proměnných, $3+45+6+3=57$ klauzulí a $57$ modelů; se
-  $30$ klauzulemi symetrie jich zbude $11$ – tolik je přípustných rozestavení.
+  "Příklad (vzorový graf).".notion Pro $k=2$ je jediná dominující dvojice $\{b,f\}$ (formule z části a) má
+  $2$ modely: strážce 1 v $b$ a strážce 2 v $f$, nebo naopak). Pro $W=\{c\}$ a $k=2$ je formule nesplnitelná:
+  z dvojice $b,f$ hlídá $c$ jen strážce v $b$ ($N[c]=\{a,b,c,d\}$). Pro $k=3$ už jde např. $b,d,f$ ($c$ hlídají
+  strážci v $b$ a $d$). Formule pro $k=3$, $W=\{c\}$ má $kn=24$ proměnných, $k+k\binom n2+n+|W|k=3+84+8+3=98$
+  klauzulí a $57$ modelů; s $(k-1)\binom n2=56$ klauzulemi symetrie jich zbude $10$ – tolik je přípustných
+  rozestavení (ověřeno skriptem).
 
   .centered:
 
     !tikz:
       filename: 17c-ilp-sat-06
-      options: 'x=1cm,y=1cm'
+      options: 'x=1.3cm,y=1.15cm'
 
-      \tikzset{rm/.style={v,minimum size=8mm},rmg/.style={vsel,minimum size=8mm},
-        wv/.style={double,double distance=1.2pt},cnt/.style={font=\scriptsize,text=defc!80!black}}
-      \foreach \dx/\nadpis in {0/{a) $k=2$: strážci v $B$, $E$},5.4/{b) $k=3$, $W=\{C\}$: strážci v $B$, $D$, $F$}} {
-        \node[font=\scriptsize] at (\dx+1.5,2.35) {\nadpis};}
-      % a)
-      \node[rm] (a1) at (0,1.5) {$A$}; \node[rmg] (b1) at (1.5,1.5) {$B$}; \node[rm] (c1) at (3,1.5) {$C$};
-      \node[rm] (d1) at (0,0) {$D$}; \node[rmg] (e1) at (1.5,0) {$E$}; \node[rm] (f1) at (3,0) {$F$};
-      \draw[e] (a1)--(b1)--(c1) (d1)--(e1)--(f1) (a1)--(d1) (b1)--(e1) (c1)--(f1);
-      \foreach \n/\c/\dx/\dy in {a1/1/-0.55/0.45,b1/2/-0.55/0.45,c1/1/0.55/0.45,d1/1/-0.55/-0.45,e1/2/-0.55/-0.45,f1/1/0.55/-0.45}
-        \node[cnt] at ($(\n)+(\dx,\dy)$) {$\times\c$};
-      % b)
-      \begin{scope}[xshift=5.4cm]
-        \node[rm] (a2) at (0,1.5) {$A$}; \node[rmg] (b2) at (1.5,1.5) {$B$}; \node[rm,wv] (c2) at (3,1.5) {$C$};
-        \node[rmg] (d2) at (0,0) {$D$}; \node[rm] (e2) at (1.5,0) {$E$}; \node[rmg] (f2) at (3,0) {$F$};
-        \draw[e] (a2)--(b2)--(c2) (d2)--(e2)--(f2) (a2)--(d2) (b2)--(e2) (c2)--(f2);
-        \foreach \n/\c/\dx/\dy in {a2/2/-0.55/0.45,b2/1/-0.55/0.45,c2/2/0.55/0.45,d2/1/-0.55/-0.45,e2/3/-0.55/-0.45,f2/1/0.55/-0.45}
+      \tikzset{wv/.style={double,double distance=1.2pt},cnt/.style={font=\scriptsize,text=defc!80!black}}
+      \begin{scope}[xshift=0cm]
+        \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \foreach \n in {a,c,d,e,g,h} \node[v] at (\n) {$\n$};
+        \foreach \n in {b,f} \node[vsel] at (\n) {$\n$};
+        \foreach \n/\c/\dx/\dy in {a/1/0/0.4,b/1/-0.36/0.3,c/1/0.05/-0.4,d/1/-0.12/0.4,e/1/0/0.4,f/1/0.36/0.3,g/1/-0.36/-0.25,h/1/0.36/-0.25}
           \node[cnt] at ($(\n)+(\dx,\dy)$) {$\times\c$};
+        \node[font=\scriptsize] at (2.05,3.75) {a) $k=2$: strážci v $b$, $f$};
+      \end{scope}
+      \begin{scope}[xshift=6.0cm]
+        \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+        \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+        \foreach \n in {a,e,g,h} \node[v] at (\n) {$\n$};
+        \foreach \n in {b,d,f} \node[vsel] at (\n) {$\n$};
+        \node[v,wv] at (c) {$c$};
+        \foreach \n/\c/\dx/\dy in {a/1/0/0.4,b/1/-0.36/0.3,c/2/0.05/-0.4,d/2/-0.12/0.4,e/2/0/0.4,f/2/0.36/0.3,g/1/-0.36/-0.25,h/1/0.36/-0.25}
+          \node[cnt] at ($(\n)+(\dx,\dy)$) {$\times\c$};
+        \node[font=\scriptsize] at (2.05,3.75) {b) $k=3$, $W=\{c\}$: strážci v $b$, $d$, $f$};
       \end{scope}
 
   Zeleně místnosti se strážcem, u každé místnosti počet strážců, kteří ji hlídají; dvojitý kruh je cenná
-  místnost $C$. "Všimni si:".emphasize v a) hlídá $C$ jen strážce v $B$, proto pro $W=\{C\}$ dva strážci
-  nestačí; v b) hlídají $C$ strážci v $B$ a $F$.
+  místnost $c$. "Všimni si:".emphasize v a) hlídá $c$ jen strážce v $b$, proto pro $W=\{c\}$ dva strážci
+  nestačí; v b) hlídají $c$ strážci v $b$ a $d$.
 
 
 
