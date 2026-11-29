@@ -98,7 +98,7 @@
       filename: 17b-self-redukce-08
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
 
@@ -534,11 +534,11 @@
       filename: 17b-self-redukce-09
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \foreach \n in {c,f,g} \node[v] at (\n) {$\n$};
       \foreach \n in {a,b,d,e,h} \node[vsel] at (\n) {$\n$};
-      \foreach \n/\k/\dx/\dy in {a/1/-0.38/0.3,b/2/-0.38/0.3,c/3/0.05/0.4,d/4/-0.1/0.4,e/5/0.38/0.3,f/6/0.38/0.3,g/7/-0.38/-0.3,h/8/0.38/-0.3}
+      \foreach \n/\k/\dx/\dy in {a/1/-0.38/0.3,b/2/-0.38/0.3,c/3/0.08/0.4,d/4/-0.08/0.4,e/5/0.38/0.3,f/6/0.38/0.3,g/7/-0.38/-0.3,h/8/0.38/-0.3}
         \node[font=\tiny\bfseries,circle,fill=defc!80!black,text=white,inner sep=1pt,minimum size=3.6mm] at ($(\n)+(\dx,\dy)$) {\k};
 
   Výsledné pokrytí $C=\{a,b,d,e,h\}$ (zeleně) po $3+8=11$ dotazech, čísla jsou pořadí dotazů v části b).
@@ -606,11 +606,11 @@
       filename: 17b-self-redukce-01
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
       \draw[esel] (a)--(b) (a)--(c) (c)--(d) (d)--(e) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \draw[ebad] (b)--(c) (d)--(f);
       \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
-      \foreach \u/\w/\k/\dx/\dy in {a/b/2/-0.17/0.17,a/c/3/0.17/0.15,b/c/4/0/0.24,c/d/5/0/0.24,d/e/6/-0.17/0.15,d/f/7/0/0.27,e/f/8/0.18/0.05,b/g/9/-0.18/-0.08,g/h/10/0/-0.24,h/f/11/0.17/-0.15}
+      \foreach \u/\w/\k/\dx/\dy in {a/b/2/-0.17/0.17,a/c/3/0.17/0.15,b/c/4/0/0.24,c/d/5/0/0.24,d/e/6/-0.17/0.15,d/f/7/0/0.24,e/f/8/0.17/0.17,b/g/9/-0.18/-0.08,g/h/10/0/-0.24,h/f/11/0.18/-0.08}
         \node[font=\tiny\bfseries,circle,fill=defc!80!black,text=white,inner sep=0.8pt,minimum size=3.6mm] at ($($(\u)!0.5!(\w)$)+(\dx,\dy)$) {\k};
       \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: smazáno (\ANO)};
       \node[font=\scriptsize,align=left,anchor=west] at (4.0,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, hrana zůstane};
@@ -986,7 +986,7 @@
       filename: 17b-self-redukce-03
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \foreach \n in {a,f} \node[v,fill=tT!40] at (\n) {$\n$};
       \foreach \n in {b,d,h} \node[v,fill=tF!40] at (\n) {$\n$};
@@ -1460,8 +1460,8 @@
       filename: 17b-self-redukce-05
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
-      \foreach \n/\x/\y in {a/1.2/3.8,b/-0.3/2,c/1.95/1.45,d/2.4/2.75,e/3.4/3.8,f/4.4/2} \coordinate (\n p) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3.8,b/-0.3/2,c/1.7/2.7,d/2.4/2.7,e/3.1/3.8,f/4.4/2} \coordinate (\n p) at (\x,\y);
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \foreach \n in {a,c,d,e} {
         \draw[ebad,line width=1pt] (\n)--(\n p);
@@ -1471,13 +1471,13 @@
         \node[v,draw=acc!80!black,very thick] at (\n p) {$\n'$};}
       \foreach \n in {a,c,d,e,g,h} \node[v] at (\n) {$\n$};
       \foreach \n in {b,f} \node[vsel] at (\n) {$\n$};
-      \node[font=\scriptsize,text=rej] at (1.75,3.8) {1: \NE};
+      \node[font=\scriptsize,text=rej] at (0.45,3.8) {1: \NE};
       \node[font=\scriptsize,text=acc!80!black] at (-0.3,2.45) {2: \ANO};
-      \node[font=\scriptsize,text=rej] at (2.55,1.45) {3: \NE};
-      \node[font=\scriptsize,text=rej] at (2.4,3.2) {4: \NE};
-      \node[font=\scriptsize,text=rej] at (3.95,3.8) {5: \NE};
+      \node[font=\scriptsize,text=rej] at (1.6,3.15) {3: \NE};
+      \node[font=\scriptsize,text=rej] at (2.5,3.15) {4: \NE};
+      \node[font=\scriptsize,text=rej] at (3.65,3.8) {5: \NE};
       \node[font=\scriptsize,text=acc!80!black] at (4.4,2.45) {6: \ANO};
-      \node[note] at (1.9,0.55) {$g$, $h$ se netestují};
+      \node[note] at (2.05,0.55) {$g$, $h$ se netestují};
 
   Vzorový graf se všemi zkoušenými listy: zeleně listy, které zůstaly (vrchol zafixovaný v množině), červeně
   čárkovaně listy zkoušené s odpovědí $\NE$ (do dalšího dotazu se nepřenesou), u listů pořadí dotazu ve smyčce.
@@ -1630,22 +1630,22 @@
 
       \foreach \dx in {0,4.9} {
         \begin{scope}[xshift=\dx*1.5cm]
-          \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
+          \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
           \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \end{scope}}
       % G_{a,b}: dotaz 2, NE
-      \draw[ebad] (1.2,3)--(0.8,3.75)--(1.6,3.75)--cycle (0.5,2)--(-0.25,2.45)--(-0.25,1.55)--cycle;
-      \draw[ebad] (2.8,2)--(3.4,3)--(3.6,2)--cycle;
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1,a'/0.8/3.75,a''/1.6/3.75,b'/-0.25/2.45,b''/-0.25/1.55}
+      \draw[ebad] (1.0,3)--(0.6,3.75)--(1.4,3.75)--cycle (0.5,2)--(-0.25,2.45)--(-0.25,1.55)--cycle;
+      \draw[ebad] (2.6,2)--(3.1,3)--(3.6,2)--cycle;
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1,a'/0.6/3.75,a''/1.4/3.75,b'/-0.25/2.45,b''/-0.25/1.55}
         \node[v] at (\x,\y) {$\n$};
       \node[font=\scriptsize,align=center] at (1.7,0.25) {$G_{\{a,b\}}$: $T_a$, $T_b$, $def$ jsou disjunktní\\ $\Rightarrow$ $\mathrm{fvs}=3>2$, \NE};
       % G_{a,d}: dotaz 4, ANO
       \begin{scope}[xshift=4.9*1.5cm]
-        \draw[esel] (1.2,3)--(0.8,3.75)--(1.6,3.75)--cycle (2.8,2)--(2.2,2.8)--(2.75,2.95)--cycle;
-        \foreach \n/\x/\y in {b/0.5/2,c/1.7/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \node[v] at (\x,\y) {$\n$};
-        \foreach \n/\x/\y in {a/1.2/3,d/2.8/2} \node[vsel] at (\x,\y) {$\n$};
-        \foreach \n/\x/\y in {a'/0.8/3.75,a''/1.6/3.75,d'/2.2/2.8,d''/2.75/2.95} \node[v,draw=acc!80!black,very thick] at (\x,\y) {$\n$};
-        \node[font=\scriptsize,align=center] at (1.9,0.25) {$G_{\{a,d\}}$: bez $a$, $d$ zbude cesta $c,b,g,h,f,e$\\ $\Rightarrow$ \ANO};
+        \draw[esel] (1.0,3)--(0.6,3.75)--(1.4,3.75)--cycle (2.6,2)--(1.9,2.85)--(2.5,3.05)--cycle;
+        \foreach \n/\x/\y in {b/0.5/2,c/1.5/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \node[v] at (\x,\y) {$\n$};
+        \foreach \n/\x/\y in {a/1.0/3,d/2.6/2} \node[vsel] at (\x,\y) {$\n$};
+        \foreach \n/\x/\y in {a'/0.6/3.75,a''/1.4/3.75,d'/1.9/2.85,d''/2.5/3.05} \node[v,draw=acc!80!black,very thick] at (\x,\y) {$\n$};
+        \node[font=\scriptsize,align=center] at (2.05,0.25) {$G_{\{a,d\}}$: bez $a$, $d$ zbude cesta $c,b,g,h,f,e$\\ $\Rightarrow$ \ANO};
       \end{scope}
 
   Dotazy 2 a 4 z příkladu, červeně tři disjunktní kružnice, zeleně vynucené vrcholy a jejich trojúhelníky.
@@ -1848,8 +1848,8 @@
       filename: 17b-self-redukce-11
       options: 'x=1.5cm,y=1.3cm'
 
-      \foreach \n/\x/\y in {a/1.2/3,b/0.5/2,c/1.7/2,d/2.8/2,e/3.4/3,f/3.6/2,g/1.1/1,h/2.7/1} \coordinate (\n) at (\x,\y);
-      \foreach \n/\x/\y in {a/1.2/3.8,b/-0.3/2,c/1.95/1.45,d/2.4/2.75,e/3.4/3.8,f/4.4/2,g/0.3/0.8} \coordinate (\n p) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \foreach \n/\x/\y in {a/1.0/3.8,b/-0.3/2,c/1.7/2.7,d/2.4/2.7,e/3.1/3.8,f/4.4/2,g/0.25/0.8} \coordinate (\n p) at (\x,\y);
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \foreach \n in {a,e} {
         \draw[ebad,line width=1pt] (\n)--(\n p);
@@ -1860,14 +1860,14 @@
       \draw[esel] (g)--(b)--(c)--(d)--(f);
       \foreach \n in {a,e,h} \node[v] at (\n) {$\n$};
       \foreach \n in {b,c,d,f,g} \node[vsel] at (\n) {$\n$};
-      \node[font=\scriptsize,text=rej] at (1.75,3.8) {1: \NE};
+      \node[font=\scriptsize,text=rej] at (0.45,3.8) {1: \NE};
       \node[font=\scriptsize,text=acc!80!black] at (-0.3,2.45) {2: \ANO};
-      \node[font=\scriptsize,text=acc!80!black] at (2.6,1.45) {3: \ANO};
-      \node[font=\scriptsize,text=acc!80!black] at (2.4,3.2) {4: \ANO};
-      \node[font=\scriptsize,text=rej] at (3.95,3.8) {5: \NE};
+      \node[font=\scriptsize,text=acc!80!black] at (1.6,3.15) {3: \ANO};
+      \node[font=\scriptsize,text=acc!80!black] at (2.5,3.15) {4: \ANO};
+      \node[font=\scriptsize,text=rej] at (3.65,3.8) {5: \NE};
       \node[font=\scriptsize,text=acc!80!black] at (4.4,2.45) {6: \ANO};
-      \node[font=\scriptsize,text=acc!80!black] at (0.3,0.35) {7: \ANO};
-      \node[note] at (2.7,0.45) {$h$ se netestuje};
+      \node[font=\scriptsize,text=acc!80!black] at (0.25,0.35) {7: \ANO};
+      \node[note] at (3.1,0.45) {$h$ se netestuje};
 
   Výsledný graf $G_F$ pro $F=\{b,c,d,f,g\}$ se zkoušenými listy (barvy jako u úlohy 2.7), u listů pořadí dotazu
   ve smyčce. "Všimni si:".emphasize zelené vrcholy pokrývají všechny hrany a jsou spojené zelenou cestou

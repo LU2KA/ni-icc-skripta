@@ -45,9 +45,9 @@ v oddílu .reference:ch-test-postup-np.
       filename: 17d-np-tezkost-10
       options: 'x=1.5cm,y=1.5cm'
 
-      \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-      \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-      \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+      \node[v] (a) at (1.0,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+      \node[v] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+      \node[v] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
       \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
       \node[font=\small] at (2.05,0.45) {vzorový graf $G$};
 
@@ -286,19 +286,19 @@ v oddílu .reference:ch-test-postup-np.
       options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vsel] (d) at (2.6,2) {$d$}; \node[vsel] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
         \draw[e] (a)--(c) (b)--(c) (c)--(d) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \draw[esel] (a)--(b) (d)--(e);
         \node[font=\small,align=center] at (2.05,0.2) {$G$: řídká množina velikosti 5,\\ nezávislá jen 3};
       \end{scope}
       \draw[flow] (4.0,2)--(4.8,2);
       \begin{scope}[xshift=8.3cm]
-        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
-        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+        \node[vbad] (a) at (1.0,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vbad] (d) at (2.6,2) {$d$}; \node[vbad] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
+        \foreach \x/\p in {a/{(0.45,3.45)},b/{(-0.25,2)},c/{(1.7,2.65)},d/{(2.4,2.65)},e/{(3.65,3.45)},f/{(4.35,2)},g/{(0.45,0.55)},h/{(3.65,0.55)}}
           \node[vsel] (\x1) at \p {$\x'$};
         \draw[e] (a)--(c) (b)--(c) (c)--(d) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \draw[esel] (a)--(a1) (b)--(b1) (c)--(c1) (d)--(d1) (e)--(e1) (f)--(f1) (g)--(g1) (h)--(h1);
@@ -699,19 +699,19 @@ v oddílu .reference:ch-test-postup-np.
       options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \node[v] (a) at (1.0,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[v] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
         \draw[e] (a)--(c) (b)--(c) (d)--(f);
         \draw[esel] (a)--(b) (b)--(g) (g)--(h) (h)--(f) (f)--(e) (e)--(d) (d)--(c);
         \node[font=\small,align=center] at (2.05,0.2) {$G$: hamiltonovská cesta\\ $a,b,g,h,f,e,d,c$};
       \end{scope}
       \draw[flow] (4.0,2)--(4.8,2);
       \begin{scope}[xshift=8.3cm]
-        \node[v] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[v] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
-        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+        \node[v] (a) at (1.0,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[v] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
+        \foreach \x/\p in {a/{(0.45,3.45)},b/{(-0.25,2)},c/{(1.7,2.65)},d/{(2.4,2.65)},e/{(3.65,3.45)},f/{(4.35,2)},g/{(0.45,0.55)},h/{(3.65,0.55)}}
           \node[v,fill=intc!15] (\x1) at \p {$\x'$};
         \draw[e] (a)--(c) (b)--(c) (d)--(f);
         \draw[esel] (a)--(b) (b)--(g) (g)--(h) (h)--(f) (f)--(e) (e)--(d) (d)--(c);
@@ -926,10 +926,10 @@ v oddílu .reference:ch-test-postup-np.
       \tikzset{gio/.style={typlit,minimum size=10mm,font=\footnotesize},
         gcut/.style={->,draw=rej,very thick,dashed}}
       \begin{scope}[x=1.5cm,y=1.5cm,yshift=-3.75cm]
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
         \draw[e] (a)--(b) (a)--(c) (b)--(c);
-        \draw[efaint,dashed] (c)--(2.15,2) (b)--(0.72,1.62);
-        \node[font=\small] at (1.2,1.2) {výřez $G$};
+        \draw[efaint,dashed] (c)--(1.95,2) (b)--(0.7,1.6);
+        \node[font=\small] at (1.0,1.2) {výřez $G$};
       \end{scope}
       \draw[flow] (3.4,0)--(4.4,0);
       \begin{scope}[xshift=7.6cm]
@@ -1041,18 +1041,18 @@ v oddílu .reference:ch-test-postup-np.
       options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vsel] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[vsel] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vsel] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[vsel] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
         \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \node[font=\small] at (2.05,0.3) {$G$: IS $\{a,d,g\}$, $k=3$};
       \end{scope}
       \draw[flow] (4.0,2)--(4.8,2);
       \begin{scope}[xshift=8.3cm]
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vsel] (d) at (2.8,2) {$d$}; \node[v] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[vsel] (g) at (1.1,1) {$g$}; \node[v] (h) at (2.7,1) {$h$};
-        \foreach \x/\p in {a/{(0.6,3.5)},b/{(-0.25,2)},c/{(1.8,1.45)},d/{(2.35,2.55)},e/{(3.95,3.45)},f/{(4.35,2)},g/{(0.5,0.5)},h/{(2.75,0.35)}}
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[v] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vsel] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[vsel] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
+        \foreach \x/\p in {a/{(0.45,3.45)},b/{(-0.25,2)},c/{(1.7,2.65)},d/{(2.4,2.65)},e/{(3.65,3.45)},f/{(4.35,2)},g/{(0.45,0.55)},h/{(3.65,0.55)}}
           \node[vsel] (\x1) at \p {$\x'$};
         \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \draw[e] (b)--(b1) (c)--(c1) (e)--(e1) (f)--(f1) (h)--(h1);
@@ -1390,20 +1390,20 @@ v oddílu .reference:ch-test-postup-np.
       options: 'x=1.5cm,y=1.5cm'
 
       \begin{scope}
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vsel] (d) at (2.6,2) {$d$}; \node[vsel] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
         \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \node[font=\small] at (2.05,0.3) {$G$: pokrytí $\{a,b,d,e,h\}$, $k=5$};
       \end{scope}
       \draw[flow] (4.0,2)--(4.8,2);
       \begin{scope}[xshift=8.3cm]
-        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vbad] (h) at (2.7,1) {$h$};
-        \foreach \x/\p/\q in {a/{(0.8,3.35)}/{(1.5,3.45)},b/{(0.0,2.3)}/{(0.0,1.7)},c/{(1.45,1.5)}/{(1.95,1.5)},
-          d/{(2.3,2.4)}/{(2.65,2.6)},e/{(3.1,3.45)}/{(3.8,3.4)},f/{(4.1,2.3)}/{(4.1,1.7)},
-          g/{(0.65,0.6)}/{(1.15,0.45)},h/{(2.45,0.5)}/{(2.95,0.5)}}
+        \node[vbad] (a) at (1.0,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vbad] (d) at (2.6,2) {$d$}; \node[vbad] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vbad] (h) at (3.1,1) {$h$};
+        \foreach \x/\p/\q in {a/{(0.65,3.4)}/{(1.35,3.4)},b/{(0.0,2.3)}/{(0.0,1.7)},c/{(1.25,1.5)}/{(1.75,1.5)},
+          d/{(2.35,1.5)}/{(2.85,1.5)},e/{(2.75,3.4)}/{(3.45,3.4)},f/{(4.1,2.3)}/{(4.1,1.7)},
+          g/{(0.7,0.55)}/{(1.3,0.55)},h/{(2.8,0.55)}/{(3.4,0.55)}}
           {\node[vs] (\x1) at \p {}; \node[vs] (\x2) at \q {};}
         \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \draw[efaint] (a)--(a1) (a)--(a2) (b)--(b1) (b)--(b2) (d)--(d1) (d)--(d2) (e)--(e1) (e)--(e2) (h)--(h1) (h)--(h2);
@@ -1549,19 +1549,19 @@ v oddílu .reference:ch-test-postup-np.
 
       \tikzset{vw/.style={circle,draw=black!80,fill=intc!45,thick,minimum size=3mm,inner sep=0pt}}
       \begin{scope}
-        \node[vsel] (a) at (1.2,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vsel] (d) at (2.8,2) {$d$}; \node[vsel] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vsel] (h) at (2.7,1) {$h$};
+        \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vsel] (d) at (2.6,2) {$d$}; \node[vsel] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
         \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \node[font=\small] at (2.05,0.3) {$G$: pokrytí $\{a,b,d,e,h\}$, $k=5$};
       \end{scope}
       \draw[flow] (4.0,2)--(4.8,2);
       \begin{scope}[xshift=8.3cm]
-        \node[vbad] (a) at (1.2,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.7,2) {$c$};
-        \node[vbad] (d) at (2.8,2) {$d$}; \node[vbad] (e) at (3.4,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
-        \node[v] (g) at (1.1,1) {$g$}; \node[vbad] (h) at (2.7,1) {$h$};
-        \foreach \u/\v/\p in {a/b/{(0.56,2.7)},a/c/{(1.76,2.66)},b/c/{(1.1,1.62)},c/d/{(2.25,2.38)},d/e/{(2.8,2.68)},
-          e/f/{(3.85,2.57)},d/f/{(3.25,2.33)},b/g/{(0.5,1.32)},g/h/{(1.9,0.62)},h/f/{(3.41,1.27)}}
+        \node[vbad] (a) at (1.0,3) {$a$}; \node[vbad] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+        \node[vbad] (d) at (2.6,2) {$d$}; \node[vbad] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+        \node[v] (g) at (1.0,1) {$g$}; \node[vbad] (h) at (3.1,1) {$h$};
+        \foreach \u/\v/\p in {a/b/{(0.45,2.65)},a/c/{(1.55,2.65)},b/c/{(1.0,1.62)},c/d/{(2.05,2.38)},d/e/{(2.55,2.65)},
+          e/f/{(3.65,2.65)},d/f/{(3.1,1.62)},b/g/{(0.45,1.35)},g/h/{(2.05,0.62)},h/f/{(3.65,1.35)}}
           {\node[vw] (w\u\v) at \p {}; \draw[efaint] (w\u\v)--(\u) (w\u\v)--(\v);}
         \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
         \draw[esel] (c)--(wac) (c)--(wbc) (c)--(wcd) (f)--(wdf) (f)--(wef) (f)--(whf) (g)--(wbg) (g)--(wgh);
