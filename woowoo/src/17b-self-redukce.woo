@@ -76,10 +76,12 @@
       polynomiální, takže celek je polynomiální vzhledem k volání orákula.
 
 
-  "Doporučené pořadí".notion (od nejlehčí): 2.1 (SAT, bez optima) $\to$ 2.3 (mazání hran) $\to$ 2.2 (binární
-  vyhledávání a mazání vrcholů) $\to$ 2.6 (binárně zapsaná čísla) $\to$ 2.4 (mazání čísel; v b) posun čísel o $M$)
-  $\to$ 2.5 (přidávání hran) $\to$ 2.8 $\to$ 2.7 $\to$ 2.9 (gadgety). Úloha 2 ukázkového testu ("klika"#ut-2)
-  je obtížností jako 2.2.
+  "Doporučené pořadí".notion (od nejlehčí): 2.1 (SAT, bez optima) $\to$ 2.10 (MAX-SAT: binární vyhledávání
+  a dosazování) $\to$ 2.3 (mazání hran) $\to$ 2.13 (hamiltonovská cesta stavěná od začátku) $\to$ 2.2 (binární
+  vyhledávání a mazání vrcholů) $\to$ 2.11 (vynucení jednoprvkovou množinou) $\to$ 2.6 (binárně zapsaná čísla)
+  $\to$ 2.12 (váhy na vrcholech) $\to$ 2.4 (mazání čísel; v b) posun čísel o $M$) $\to$ 2.14 (mazání hran
+  s optimem) $\to$ 2.5 (přidávání hran) $\to$ 2.8 $\to$ 2.7 $\to$ 2.9 (gadgety). Úloha 2 ukázkového testu
+  ("klika"#ut-2) je obtížností jako 2.2.
 
 
   "Za plné body".notion (postup .reference:ch-test-postup-self-redukce): hlavička „Redukce s orákulem: … $\to$ …“;
@@ -88,7 +90,7 @@
   k $n$ a polynomiální velikost dotazů.
 
 
-  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5 a 2.7 až 2.9 ukazujeme na stejném grafu $G$
+  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5, 2.7 až 2.9 a 2.12 až 2.14 ukazujeme na stejném grafu $G$
   s $n=8$ vrcholy a $m=10$ hranami: trojúhelníky $abc$ a $def$ spojené hranou $cd$ a cestou $b-g-h-f$. Vrcholy
   procházíme v abecedním pořadí, hrany v pořadí $ab,ac,bc,cd,de,df,ef,bg,gh,hf$.
 
@@ -163,6 +165,30 @@
       $5$
 
       jen $\{b,c,d,f,g\}$ a $\{b,c,d,f,h\}$
+
+    .row:
+
+      nejtěžší nezávislá množina (váhy z úlohy 2.12)
+
+      $13$
+
+      jediná: $\{b,f\}$
+
+    .row:
+
+      hamiltonovská cesta z $a$ do $e$
+
+      ~
+
+      jediná: $a,c,b,g,h,f,d,e$
+
+    .row:
+
+      pokrytí klikami $\theta(G)$
+
+      $3$
+
+      jediné: $\{a,b,c\},\{d,e,f\},\{g,h\}$
 
 
 .Subsection Kde to ve skriptech je
@@ -1872,3 +1898,847 @@
   Výsledný graf $G_F$ pro $F=\{b,c,d,f,g\}$ se zkoušenými listy (barvy jako u úlohy 2.7), u listů pořadí dotazu
   ve smyčce. "Všimni si:".emphasize zelené vrcholy pokrývají všechny hrany a jsou spojené zelenou cestou
   $g,b,c,d,f$; vrchol $h$ potřeba není, protože hrany $gh$ a $hf$ pokryjí $g$ a $f$.
+
+
+.Exercise:
+  title: 'Typová úloha 2.10 [6 bodů]'
+  label: typ-2-10
+
+  Máte k dispozici orákulum pro problém $\prob{MAX-SAT}$ ("úloha 6.3"#un-6-3): pro zadanou formuli $\psi$ v KNF,
+  jejíž každá klauzule má aspoň jeden literál, a číslo $k$ v jednom kroku odpoví, zda existuje ohodnocení, které
+  "splní aspoň $k$ klauzulí".notion. Formule $\varphi$ má proměnné $x_1,\dots,x_n$ a $m$ klauzulí.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Pomocí orákula spočtěte největší počet $\mathrm{OPT}$ klauzulí formule $\varphi$, které lze splnit současně.
+
+    .item:
+
+      Pomocí orákula "najděte".notion ohodnocení, které splní $\mathrm{OPT}$ klauzulí.
+
+  U obou částí odhadněte počet dotazů vzhledem k $n$ a $m$ a zdůvodněte, proč je výstup správný.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{MAX-SAT}$ – optimální ohodnocení $\to$ $\prob{MAX-SAT}$ – rozhodovací verze.
+  Jak: $\mathrm{OPT}$ binárním vyhledáváním přes práh $k$, pak proměnné po jedné dosazujeme do formule a práh
+  snižujeme o klauzule, které dosazení splnilo.
+
+
+  Značení: $O(\psi,k)$ je odpověď orákula. Formule smí být i prázdná (bez klauzulí); pak je odpověď $\ANO$, právě
+  když $k\le0$, a lze ji dát i bez orákula. Při $k\le0$ je odpověď $\ANO$ vždy.
+
+
+  "Dosazení.".notion Pro formuli $\psi$ a hodnotu $b\in\{0,1\}$ vznikne $\psi[x_i:=b]$ takto: klauzule s literálem,
+  který je při $x_i=b$ pravdivý, vyškrtneme (jsou splněné, jejich počet označíme $s$); z ostatních klauzulí smažeme
+  literál s proměnnou $x_i$ (je nepravdivý) a klauzuli, ze které nezbude nic, vyškrtneme také (už ji nic nesplní).
+  Vznikne formule v KNF bez $x_i$, jejíž každá klauzule má aspoň jeden literál, tedy instance téhož problému.
+
+
+  "Pozorování:".notion pro každé ohodnocení $a$ ostatních proměnných splní $a$ doplněné o $x_i=b$ právě
+  $s+(\text{počet klauzulí }\psi[x_i:=b]\text{ splněných }a)$ klauzulí formule $\psi$. Vyškrtnuté splněné klauzule
+  dávají $s$, vyškrtnuté prázdné nula a ostatní klauzule jsou splněné, právě když je splněná jejich zkrácená verze.
+  Tedy $\psi$ má ohodnocení s $x_i=b$ splňující aspoň $k$ klauzulí, právě když $O(\psi[x_i:=b],\,k-s)=\ANO$.
+
+
+  "a) Hodnota $\mathrm{OPT}$.".notion Odpověď je "monotónní".emphasize v $k$: ohodnocení, které splní aspoň $k$
+  klauzulí, splní i aspoň $k'\le k$ klauzulí. Dále $0\le\mathrm{OPT}\le m$. Binární vyhledávání na $[lo,hi]=[0,m]$
+  s invariantem $lo\le\mathrm{OPT}\le hi$: pro $mid=\lceil(lo+hi)/2\rceil$ se zeptej $O(\varphi,mid)$; při $\ANO$ je
+  $\mathrm{OPT}\ge mid$, polož $lo:=mid$, při $\NE$ je $\mathrm{OPT}<mid$, polož $hi:=mid-1$. Při $lo=hi$ skonči, to
+  je $\mathrm{OPT}$. Interval má $m+1$ hodnot: nejvýše $\lceil\log_2(m+1)\rceil$ dotazů.
+
+
+  "b) Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Spočti $\mathrm{OPT}$ podle a) a polož $\psi_0:=\varphi$, $k_0:=\mathrm{OPT}$.
+
+    .item:
+
+      Pro $i=1,\dots,n$: sestav $\psi_{i-1}[x_i:=1]$ (dosazení splnilo $s$ klauzulí) a zeptej se
+      $O(\psi_{i-1}[x_i:=1],\,k_{i-1}-s)$. Při $\ANO$ polož $x_i:=1$, $\psi_i:=\psi_{i-1}[x_i:=1]$ a $k_i:=k_{i-1}-s$.
+      Při $\NE$ polož bez dalšího dotazu $x_i:=0$, $\psi_i:=\psi_{i-1}[x_i:=0]$ a $k_i:=k_{i-1}-s'$, kde $s'$ je počet
+      klauzulí splněných dosazením $x_i=0$.
+
+    .item:
+
+      Vydej $(x_1,\dots,x_n)$.
+
+
+  "Invariant:".notion pro každé ohodnocení $a$ proměnných $x_{i+1},\dots,x_n$ splní zvolené $x_1,\dots,x_i$ spolu
+  s $a$ právě $(\mathrm{OPT}-k_i)+(\text{počet klauzulí }\psi_i\text{ splněných }a)$ klauzulí formule $\varphi$
+  a některé $a$ splní aspoň $k_i$ klauzulí $\psi_i$.
+
+  .itemize:
+
+    .item:
+
+      Na začátku platí: $\psi_0=\varphi$, $k_0=\mathrm{OPT}$ a optimální ohodnocení splní $\mathrm{OPT}$ klauzulí.
+
+    .item:
+
+      První část zachová každý krok podle pozorování: dosazení odečte od $k$ přesně tolik klauzulí, kolik jich
+      vyškrtlo jako splněné.
+
+    .item:
+
+      Krok $\ANO$: druhou část říká odpověď orákula.
+
+    .item:
+
+      Krok $\NE$: $\psi_{i-1}$ má ohodnocení splňující aspoň $k_{i-1}$ klauzulí, ale podle pozorování žádné s $x_i=1$.
+      Takové ohodnocení má tedy $x_i=0$ a podle pozorování splní aspoň $k_{i-1}-s'$ klauzulí $\psi_{i-1}[x_i:=0]$.
+
+
+  "Proč výstup splní $\mathrm{OPT}$ klauzulí.".notion Po $n$ krocích nezbude žádná proměnná. Formule $\psi_n$ je
+  proto prázdná (každá klauzule má aspoň jeden literál) a podle invariantu je $0\ge k_n$. Vydané ohodnocení tedy
+  splní $(\mathrm{OPT}-k_n)+0\ge\mathrm{OPT}$ klauzulí $\varphi$ a víc než $\mathrm{OPT}$ to být nemůže.
+
+
+  "Počet dotazů:".notion v b) nejvýše jeden na proměnnou (větev $\NE$ už se neptá), celkem s a) nejvýše
+  $\lceil\log_2(m+1)\rceil+n$. Dosazená formule není delší než $\varphi$ a práh je nejvýše $m$, takže dotazy jsou
+  polynomiálně velké.
+
+
+  "Proč ne jednotková klauzule jako v 2.1.".notion Přidaná klauzule $(x_i)$ se u $\prob{MAX-SAT}$ započítá mezi
+  splněné, a ohodnocení s $x_i=0$ ji prostě nesplní: s prahem $\mathrm{OPT}$ by orákulum na $\varphi\land(x_1)$
+  odpovědělo $\ANO$ vždy. Jednotkové klauzule fungují jen se zvýšeným prahem: po $i-1$ zafixovaných proměnných se
+  ptáme na formuli s $i$ jednotkovými klauzulemi a práh $\mathrm{OPT}+i$ (všechny jednotkové klauzule a k tomu
+  $\mathrm{OPT}$ klauzulí $\varphi$). Dosazení je přímočařejší.
+
+
+  "Příklad.".notion $\varphi=C_1\land\dots\land C_6$ s klauzulemi $C_1=(x_1\lor x_2)$, $C_2=(\lnot x_1\lor x_3)$,
+  $C_3=(\lnot x_2)$, $C_4=(\lnot x_3)$, $C_5=(x_1\lor x_3)$, $C_6=(x_2\lor\lnot x_3)$, tedy $n=3$, $m=6$. Všech šest
+  splnit nejde: $C_3$, $C_4$ vynutí $x_2=x_3=0$, pak $C_1$ vynutí $x_1=1$ a $C_2$ je nesplněná. a) Na $[0,6]$:
+  $O(\varphi,3)=\ANO$, $O(\varphi,5)=\ANO$, $O(\varphi,6)=\NE$, tedy $\mathrm{OPT}=5$ po 3 dotazech. b) Průběh:
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      dosazení
+
+      formule po dosazení
+
+      dotaz
+
+      výsledek
+
+    .row:
+
+      $x_1:=1$, $s=2$ ($C_1,C_5$)
+
+      $(x_3)\land(\lnot x_2)\land(\lnot x_3)\land(x_2\lor\lnot x_3)$
+
+      $k=5-2=3$: $\ANO$ ($x_2=x_3=0$)
+
+      $x_1:=1$, $k_1=3$
+
+    .row:
+
+      $x_2:=1$, $s=1$ ($C_6$)
+
+      $(x_3)\land(\lnot x_3)$ ($C_3$ vypadla jako prázdná)
+
+      $k=3-1=2$: $\NE$
+
+      $x_2:=0$, $s'=1$ ($C_3$), $k_2=2$
+
+    .row:
+
+      $x_3:=1$, $s=1$ ($C_2$)
+
+      prázdná ($C_4$, $C_6$ vypadly jako prázdné)
+
+      $k=2-1=1$: $\NE$
+
+      $x_3:=0$, $s'=2$ ($C_4,C_6$), $k_3=0$
+
+  Výstup $x=(1,0,0)$ splní všechny klauzule kromě $C_2$, tedy $5=\mathrm{OPT}$. Celkem $3+3=6$ dotazů; poslední je na
+  prázdnou formuli, ten lze zodpovědět i bez orákula. Jiné ohodnocení s pěti splněnými klauzulemi formule nemá
+  (ověřeno hrubou silou).
+
+
+.Exercise:
+  title: 'Typová úloha 2.11 [6 bodů]'
+  label: typ-2-11
+
+  Máte k dispozici orákulum pro problém $\prob{Hitting Set}$ (problém .reference:prob-hs): pro univerzum $U$, systém
+  jeho podmnožin $\mathcal S$ a číslo $k$ v jednom kroku odpoví, zda existuje $H\subseteq U$, $|H|\le k$, které
+  "protne každou množinu systému".notion. Je dáno univerzum $U$ s $n$ prvky a systém $\mathcal S=\{S_1,\dots,S_m\}$
+  neprázdných podmnožin $U$; $\mathrm{hs}(\mathcal S)$ je velikost nejmenší zasahující množiny.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Pomocí orákula spočtěte $\mathrm{hs}(\mathcal S)$.
+
+    .item:
+
+      Pomocí orákula "najděte".notion nejmenší zasahující množinu.
+
+  U obou částí odhadněte počet dotazů vzhledem k $n$ a zdůvodněte, proč je výstup správný.
+  "Nápověda: jakou množinu stačí přidat do systému, aby ji každá zasahující množina protla jen tehdy, když obsahuje prvek $x$?".emphasize
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Hitting Set}$ – nejmenší zasahující množina $\to$ $\prob{Hitting Set}$ –
+  rozhodovací verze. Jak: $\mathrm{hs}(\mathcal S)$ binárním vyhledáváním, pak prvky po jednom vynucujeme do
+  množiny přidanou jednoprvkovou množinou $\{x\}$ a orákulem hlídáme, že velikost $\mathrm{hs}(\mathcal S)$ pořád stačí.
+
+
+  Značení: $O(\mathcal T,k)$ je odpověď orákula pro systém $\mathcal T$ (univerzum je pořád $U$). Pro $F\subseteq U$
+  nechť $\mathcal S_F:=\mathcal S\cup\{\{x\}:x\in F\}$ a $\mathrm{hs}_F(\mathcal S)$ je nejmenší velikost zasahující
+  množiny systému $\mathcal S$, která obsahuje celé $F$.
+
+
+  "a) Hodnota $\mathrm{hs}(\mathcal S)$.".notion Odpověď je "monotónní".emphasize v $k$ (otázka zní „nejvýše $k$“).
+  Dále $0\le\mathrm{hs}(\mathcal S)\le n$: celé $U$ protne každou neprázdnou množinu. Binární vyhledávání na
+  $[lo,hi]=[0,n]$ s invariantem $lo\le\mathrm{hs}(\mathcal S)\le hi$: pro $mid=\lfloor(lo+hi)/2\rfloor$ se zeptej
+  $O(\mathcal S,mid)$; při $\ANO$ polož $hi:=mid$, při $\NE$ polož $lo:=mid+1$; při $lo=hi$ je to
+  $\mathrm{hs}(\mathcal S)$. Interval má $n+1$ hodnot: nejvýše $\lceil\log_2(n+1)\rceil$ dotazů.
+
+
+  "Lemma (odpověď na nápovědu):".notion $\mathrm{hs}(\mathcal S_F)=\mathrm{hs}_F(\mathcal S)$. Množina $H$ protne
+  $\{x\}$, právě když $x\in H$. Proto $H$ je zasahující množina systému $\mathcal S_F$, právě když je zasahující pro
+  $\mathcal S$ a obsahuje $F$. Obě strany jsou minima přes tytéž množiny $H$, takže se rovnají. Tedy
+  $O(\mathcal S_F,k)=\ANO$, právě když $\mathcal S$ má zasahující množinu velikosti nejvýše $k$ obsahující celé $F$.
+  Jednoprvková množina hraje roli jednotkové klauzule ("typová úloha 2.1"#typ-2-1) nebo přidaného listu
+  ("typová úloha 2.7"#typ-2-7).
+
+
+  "b) Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Spočti $g:=\mathrm{hs}(\mathcal S)$ podle a) a polož $F:=\emptyset$.
+
+    .item:
+
+      Pro každý prvek $x\in U$ (v pevném pořadí), dokud $|F|<g$: zeptej se $O(\mathcal S_{F\cup\{x\}},\,g)$. Při
+      $\ANO$ polož $F:=F\cup\{x\}$ (množina $\{x\}$ v systému zůstane), při $\NE$ nic neměň.
+
+    .item:
+
+      Vydej $F$.
+
+
+  "Invariant:".notion $\mathrm{hs}_F(\mathcal S)=g$, tj. některá nejmenší zasahující množina obsahuje $F$. Na začátku
+  platí ($F=\emptyset$). Krok $\ANO$: podle lemmatu je $\mathrm{hs}_{F\cup\{x\}}(\mathcal S)\le g$ a méně než
+  $\mathrm{hs}(\mathcal S)=g$ být nemůže. Krok $\NE$ nic nemění.
+
+
+  "Proč je výstup nejmenší zasahující množina.".notion Nechť $H$ je nejmenší zasahující množina s $F\subseteq H$
+  (invariant). Skončil-li cyklus při $|F|=g=|H|$, je $F=H$. Jinak se otestovaly všechny prvky; kdyby existoval
+  $x\in H\setminus F$, pak v okamžiku testu $x$ byla tehdejší $F'\subseteq F$, takže $F'\cup\{x\}\subseteq H$,
+  podle lemmatu $\mathrm{hs}(\mathcal S_{F'\cup\{x\}})\le|H|=g$ a orákulum by odpovědělo $\ANO$ – spor. Tedy
+  $H\subseteq F$, a proto $F=H$.
+
+
+  "Počet dotazů:".notion v b) nejvýše $n$ (jeden na prvek), celkem s a) nejvýše $\lceil\log_2(n+1)\rceil+n=O(n)$.
+  Každý dotazovaný systém má nejvýše $m+g\le m+n$ množin, takže dotazy jsou polynomiálně velké.
+
+
+  "Jinak (mazáním):".notion jako u vrcholového pokrytí ("typová úloha 2.2"#typ-2-2), které je speciálním případem:
+  $H\ni x$ je zasahující množina $\mathcal S$, právě když $H\setminus\{x\}$ je zasahující množina systému množin
+  "neobsahujících".emphasize $x$. Stačí se tedy ptát na tento menší systém s prahem $k-1$. Správná jsou obě řešení.
+
+
+  "Příklad.".notion $U=\{1,\dots,6\}$, $S_1=\{1,2\}$, $S_2=\{2,3,4\}$, $S_3=\{4,5\}$, $S_4=\{1,5,6\}$, $S_5=\{3,6\}$.
+  a) Na $[0,6]$: $O(\mathcal S,3)=\ANO$, $O(\mathcal S,1)=\NE$, $O(\mathcal S,2)=\NE$ (množiny $S_1$, $S_3$, $S_5$ jsou
+  disjunktní, každá potřebuje vlastní prvek), tedy $g=3$ po 3 dotazech. b) Prvky v pořadí $1,\dots,6$:
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      prvek $x$
+
+      $F$ před dotazem
+
+      odpověď
+
+      proč
+
+    .row:
+
+      $1$
+
+      $\emptyset$
+
+      $\ANO$
+
+      $\{1,3,4\}$ protne všechny množiny; $F:=\{1\}$
+
+    .row:
+
+      $2$
+
+      $\{1\}$
+
+      $\NE$
+
+      $\{1,2\}$ neprotne disjunktní $S_3$ a $S_5$, potřeba 4 prvky
+
+    .row:
+
+      $3$
+
+      $\{1\}$
+
+      $\ANO$
+
+      $\{1,3,4\}$; $F:=\{1,3\}$
+
+    .row:
+
+      $4$
+
+      $\{1,3\}$
+
+      $\ANO$
+
+      $F:=\{1,3,4\}$, $|F|=3=g$, konec
+
+  Výstup $\{1,3,4\}$ po $3+4=7$ dotazech. Nejmenších zasahujících množin má systém šest (ověřeno hrubou silou),
+  při jiném pořadí prvků tedy může vyjít jiná.
+
+
+.Exercise:
+  title: 'Typová úloha 2.12 [6 bodů]'
+  label: typ-2-12
+
+  Graf $G=(V,E)$ má na vrcholech kladné celočíselné váhy $w(v)$, zapsané binárně; váha množiny je součet vah jejích
+  vrcholů. Máte k dispozici orákulum, které pro zadaný graf s vahami a číslo $k$ v jednom kroku odpoví, zda graf má
+  "nezávislou množinu váhy alespoň $k$".notion (problém $\prob{Weighted IS}$). Značme $n=|V|$, $W=\sum_v w(v)$
+  a $L$ délku vstupu v bitech.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Pomocí orákula spočtěte největší váhu $\mathrm{OPT}$ nezávislé množiny. Počet dotazů odhadněte vzhledem k $W$
+      a $L$.
+
+    .item:
+
+      Pomocí orákula "najděte".notion nezávislou množinu váhy $\mathrm{OPT}$. Odhadněte počet dotazů vzhledem k $n$
+      a zdůvodněte, proč je výstup správný.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Weighted IS}$ – nejtěžší nezávislá množina $\to$ $\prob{Weighted IS}$ –
+  rozhodovací verze. Jak: $\mathrm{OPT}$ binárním vyhledáváním přes práh váhy na $[0,W]$, pak vrcholy po jednom
+  mažeme a orákulem hlídáme, že váha $\mathrm{OPT}$ zůstává dosažitelná.
+
+
+  Značení: $O(H,k)$ je odpověď orákula, $H-v$ vznikne smazáním $v$ i s jeho hranami (váhy ostatních vrcholů zůstanou).
+  Graf bez vrcholů má jen prázdnou množinu, odpověď je $\ANO$, právě když $k\le0$.
+
+
+  "a) Hodnota $\mathrm{OPT}$.".notion Odpověď je "monotónní".emphasize v $k$: množina váhy alespoň $k$ má váhu
+  alespoň každé $k'\le k$. Dále $0\le\mathrm{OPT}\le W$. Binární vyhledávání na $[lo,hi]=[0,W]$ s invariantem
+  $lo\le\mathrm{OPT}\le hi$: pro $mid=\lceil(lo+hi)/2\rceil$ se zeptej $O(G,mid)$; při $\ANO$ polož $lo:=mid$, při
+  $\NE$ polož $hi:=mid-1$; při $lo=hi$ je to $\mathrm{OPT}$. Interval má $W+1$ hodnot: nejvýše
+  $\lceil\log_2(W+1)\rceil$ dotazů. Stejně jako u batohu ("typová úloha 2.6"#typ-2-6) je
+  $\log_2(W+1)\le\sum_v\log_2(1+w(v))\le L$, takže dotazů je nejvýše $L$. Zkoušet $k=1,2,3,\dots$ by bylo až $W+1$
+  dotazů, a to je exponenciálně mnoho vzhledem k $L$ (jen pseudopolynomiální, definice .reference:def-pseudopoly).
+
+
+  "b) Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Spočti $\mathrm{OPT}$ podle a) a polož $H:=G$.
+
+    .item:
+
+      Pro každý vrchol $v\in V$ (v pevném pořadí): zeptej se $O(H-v,\,\mathrm{OPT})$. Při $\ANO$ polož $H:=H-v$
+      (vrchol není potřeba), při $\NE$ nech $v$ v $H$.
+
+    .item:
+
+      Vydej vrcholy grafu $H$.
+
+
+  "Invariant:".notion $H$ je indukovaný podgraf $G$ a má nezávislou množinu váhy alespoň $\mathrm{OPT}$. Na začátku
+  platí podle definice $\mathrm{OPT}$, krok $\ANO$ ho zachová podle odpovědi orákula, krok $\NE$ nic nemění.
+
+
+  "Proč zbylé vrcholy tvoří nejtěžší nezávislou množinu.".notion Podle invariantu má výsledné $H$ nezávislou množinu
+  $S$ váhy alespoň $\mathrm{OPT}$. Kdyby v $H$ zůstal vrchol $u\notin S$: v okamžiku jeho testu byl tehdejší graf
+  $H'$ nadgrafem $H$ (vrcholy se jen mažou), takže $S$ byla nezávislá i v $H'-u$ a orákulum by odpovědělo $\ANO$ –
+  vrchol by byl smazaný. Spor. Tedy $V(H)=S$. Množina $S$ je nezávislá v $G$ ($H$ je indukovaný podgraf), má váhu
+  alespoň $\mathrm{OPT}$ a víc mít nemůže; váha je tedy přesně $\mathrm{OPT}$.
+
+
+  "Počet dotazů:".notion v b) přesně $n$, celkem nejvýše $\lceil\log_2(W+1)\rceil+n\le L+n\le 2L$ (každý vrchol
+  zabírá na vstupu aspoň jeden bit). Každý dotaz je na podgraf $G$ se stejnými vahami a s prahem nejvýše $W$, je
+  tedy polynomiálně velký.
+
+
+  "Pozor:".notion mazání musí běžet s "přesným".emphasize $\mathrm{OPT}$, jinak by orákulum dovolilo smazat i vrchol
+  nutný pro optimum. A váhy nejde nahradit počtem vrcholů: nejtěžší nezávislá množina nemusí být největší
+  (příklad níže). Neváženou verzi řeší úloha .reference:un-8-9 jinak: vrchol vybere a smaže jeho sousedy.
+
+
+  "Příklad (vzorový graf).".notion Váhy $w(a)=2$, $w(b)=7$, $w(c)=3$, $w(d)=4$, $w(e)=2$, $w(f)=6$, $w(g)=3$, $w(h)=1$,
+  tedy $W=28$. Největší nezávislé množiny mají 3 vrcholy (z trojúhelníků $abc$, $def$ a z hrany $gh$ po jednom),
+  nejtěžší z nich je $\{b,d,h\}$ nebo $\{c,f,g\}$ s váhou $12$, ale dvojice $\{b,f\}$ má váhu $13$.
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      dotaz
+
+      odpověď
+
+      akce
+
+      proč
+
+    .row:
+
+      $O(G,14)$
+
+      $\NE$
+
+      $[0,28]\to[0,13]$
+
+      nejtěžší je $\{b,f\}$ s váhou 13
+
+    .row:
+
+      $O(G,7)$, $O(G,10)$, $O(G,12)$, $O(G,13)$
+
+      $\ANO$
+
+      $lo:=7,10,12,13$
+
+      $\mathrm{OPT}=13$ po 5 dotazech
+
+    .row:
+
+      $O(H-a,13)$
+
+      $\ANO$
+
+      $a$ smaž
+
+      $\{b,f\}$ zůstává
+
+    .row:
+
+      $O(H-b,13)$
+
+      $\NE$
+
+      $b$ ponech
+
+      bez $b$ nejvýše $12$ ($\{c,f,g\}$)
+
+    .row:
+
+      $O(H-c,13)$, $O(H-d,13)$, $O(H-e,13)$
+
+      $\ANO$
+
+      $c$, $d$, $e$ smaž
+
+      $\{b,f\}$ zůstává
+
+    .row:
+
+      $O(H-f,13)$
+
+      $\NE$
+
+      $f$ ponech
+
+      ze zbylých $b,g,h$ nejvýše $8$ ($\{b,h\}$)
+
+    .row:
+
+      $O(H-g,13)$, $O(H-h,13)$
+
+      $\ANO$
+
+      $g$, $h$ smaž
+
+      zbude jen $\{b,f\}$
+
+  Výstup $\{b,f\}$ s váhou $13$ po $5+8=13$ dotazech ($\lceil\log_2 29\rceil=5$).
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-12
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,c,d,e,g,h} \node[v,draw=black!35,dashed,text=black!45] at (\n) {$\n$};
+      \foreach \n in {b,f} \node[vsel] at (\n) {$\n$};
+      \foreach \n/\w/\dx/\dy in {a/2/0.38/0.1,b/7/-0.42/0,c/3/0.1/0.38,d/4/-0.1/0.38,e/2/-0.38/0.1,f/6/0.42/0,g/3/-0.42/0,h/1/0.42/0}
+        \node[font=\scriptsize\bfseries,text=defc!80!black] at ($(\n)+(\dx,\dy)$) {\w};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, vrchol zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {čárkovaně: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {čísla: váhy, $W=28$, $\mathrm{OPT}=13$};
+
+  Výsledek na vzorovém grafu s vahami (modře). "Všimni si:".emphasize trojice $\{b,d,h\}$ má víc vrcholů, ale menší
+  váhu; orákulum se ptá na váhu, takže $d$ a $h$ smazat dovolí.
+
+
+.Exercise:
+  title: 'Typová úloha 2.13 [6 bodů]'
+  label: typ-2-13
+
+  Máte k dispozici orákulum pro problém $\prob{UHP}$ (oddíl .reference:ch-cisla-dhp-uhp): pro zadaný neorientovaný
+  graf $H$ a dva různé vrcholy $s,t$ v jednom kroku odpoví, zda v $H$ existuje "hamiltonovská cesta z $s$ do $t$".notion
+  (cesta, která navštíví každý vrchol právě jednou). Je dán graf $G=(V,E)$, $n=|V|\ge2$, $m=|E|$, a různé vrcholy
+  $s,t$. Pomocí orákula "najděte".notion hamiltonovskou cestu z $s$ do $t$ (vydejte pořadí vrcholů), nebo oznamte,
+  že neexistuje. Cestu stavějte od $s$ po jednom vrcholu, hrany nemažte. Odhadněte počet dotazů vzhledem k $n$ a $m$
+  a zdůvodněte, proč je výstup správný.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{UHP}$ – nalezení cesty $\to$ $\prob{UHP}$ – rozhodovací verze. Jak: cestu
+  prodlužujeme od $s$; hotový začátek cesty smažeme a orákula se ptáme, zda ze zvoleného souseda vede hamiltonovská
+  cesta do $t$ ve zbytku grafu.
+
+
+  Značení: $O(H,u,t)$ je odpověď orákula, $G[R]$ je podgraf $G$ indukovaný na množině $R\subseteq V$.
+
+
+  "Tvrzení:".notion nechť $c,t\in R$, $c\ne t$, $|R|\ge3$. Každá hamiltonovská cesta $G[R]$ z $c$ do $t$ pokračuje
+  z $c$ do souseda $u\in R$ s $u\ne t$ (jinak by skončila po dvou vrcholech) a pro každého takového souseda $u$
+  platí: $G[R]$ má hamiltonovskou cestu z $c$ do $t$ s druhým vrcholem $u$, právě když $O(G[R\setminus\{c\}],u,t)=\ANO$.
+  Cesta $c,u,\dots,t$ bez prvního vrcholu je totiž hamiltonovská cesta z $u$ do $t$ v $G[R\setminus\{c\}]$
+  a naopak takovou cestu stačí zepředu doplnit o $c$ (hrana $cu$ existuje).
+
+
+  "Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(G,s,t)$. Při $\NE$ cesta neexistuje – konec.
+
+    .item:
+
+      Polož $P:=(s)$, $c:=s$, $R:=V$. Dokud $R\ne\{c,t\}$: nechť $u_1,\dots,u_r$ jsou sousedé $c$ v $R$ různí od $t$
+      (v pevném pořadí). Pro $j=1,\dots,r-1$ se ptej $O(G[R\setminus\{c\}],u_j,t)$; první $u_j$ s odpovědí $\ANO$ je
+      další vrchol. Odpověděl-li $\NE$ každý z $u_1,\dots,u_{r-1}$, je dalším vrcholem $u_r$
+      "bez dotazu".emphasize. Polož $R:=R\setminus\{c\}$, přidej další vrchol na konec $P$ a označ ho $c$.
+
+    .item:
+
+      Při $R=\{c,t\}$ přidej na konec $P$ vrchol $t$ a vydej $P$.
+
+
+  "Invariant:".notion $P$ je cesta z $s$ do $c$, její vrcholy kromě $c$ jsou přesně $V\setminus R$ a $G[R]$ má
+  hamiltonovskou cestu z $c$ do $t$. Na začátku platí podle prvního dotazu. Krok s odpovědí $\ANO$ ho zachová podle
+  tvrzení. Volba $u_r$ bez dotazu: podle invariantu a tvrzení má $G[R]$ hamiltonovskou cestu $c,u,\dots,t$
+  s $u\in\{u_1,\dots,u_r\}$, a protože $u_1,\dots,u_{r-1}$ dostaly $\NE$, je $u=u_r$. Speciálně je vždy $r\ge1$
+  a algoritmus se nezasekne.
+
+
+  "Konec.".notion Při $R=\{c,t\}$ je hamiltonovská cesta $G[R]$ z $c$ do $t$ jen hrana $ct$, ta tedy v $G$ je.
+  Cesta $P$ prodloužená o $t$ projde vrcholy $V\setminus R$, pak $c$ a $t$, tedy každý vrchol právě jednou, a končí
+  v $t$.
+
+
+  "Počet dotazů:".notion ve vrcholu $c$ nejvýše $r-1\le\deg(c)-1$ dotazů a každý vrchol je $c$ nejvýše jednou;
+  celkem nejvýše $1+\sum_v\deg(v)=1+2m=O(n^2)$. Každý dotaz je na indukovaný podgraf $G$, takže je polynomiálně
+  velký.
+
+
+  "Srovnání.".notion Mazání hran z "typové úlohy 2.3"#typ-2-3 funguje i tady ($1+m$ dotazů). Při stavění se
+  částečné řešení do dotazu zakóduje samo: začátek cesty smažeme a nový začátek předáme orákulu jako vrchol $s$.
+  U hamiltonovské kružnice takový vstup orákulum nemá, proto úloha .reference:un-11-9 b) potřebuje gadget.
+
+
+  "Příklad (vzorový graf).".notion $s=a$, $t=e$. Hamiltonovská cesta z $a$ do $e$ je jediná, $a,c,b,g,h,f,d,e$
+  (ověřeno hrubou silou). Sousedy bereme abecedně:
+
+  .table:
+    columns: 'llll'
+
+    .row:
+      head: true
+
+      vrchol $c$
+
+      kandidáti
+
+      dotaz
+
+      další vrchol
+
+    .row:
+
+      ~
+
+      ~
+
+      $O(G,a,e)=\ANO$
+
+      start $P=(a)$
+
+    .row:
+
+      $a$
+
+      $b,c$
+
+      $O(G-a,\,b,\,e)=\NE$
+
+      $c$ bez dotazu
+
+    .row:
+
+      $c$
+
+      $b,d$
+
+      $O(G-\{a,c\},\,b,\,e)=\ANO$ ($b,g,h,f,d,e$)
+
+      $b$
+
+    .row:
+
+      $b$, $g$, $h$
+
+      vždy jediný ($g$, $h$, $f$)
+
+      –
+
+      $g$, $h$, $f$ bez dotazu
+
+    .row:
+
+      $f$
+
+      $d$ ($e=t$ se nepočítá)
+
+      –
+
+      $d$ bez dotazu; $R=\{d,e\}$, přidej $e$
+
+  Proč $O(G-a,b,e)=\NE$: v $G-a$ má $c$ jen sousedy $b,d$ a $g$ jen sousedy $b,h$; oba jsou vnitřní vrcholy cesty,
+  takže by oba potřebovali hranu do $b$, ale počáteční vrchol $b$ má na cestě jediného souseda. Výsledek
+  $a,c,b,g,h,f,d,e$ po 3 dotazech; mazání hran by jich potřebovalo $1+10=11$.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-13
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {b/0.5/2,c/1.5/2,d/2.6/2,f/3.6/2,g/1.0/1,h/3.1/1} \node[v] (\n) at (\x,\y) {$\n$};
+      \foreach \n/\x/\y in {a/1.0/3,e/3.1/3} \node[vsel] (\n) at (\x,\y) {$\n$};
+      \draw[efaint] (b)--(c) (c)--(d) (e)--(f);
+      \draw[ebad] (a)--(b);
+      \foreach \u/\w in {a/c,c/b,b/g,g/h,h/f,f/d,d/e} \draw[esel,-{Stealth[length=2.6mm]}] (\u)--(\w);
+      \node[font=\scriptsize] at (0.55,3.0) {$s$};
+      \node[font=\scriptsize] at (3.55,3.0) {$t$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: $a\to b$, dotaz \NE};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: cesta $a,c,b,g,h,f,d,e$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {jen 3 dotazy, zbytek bez dotazu};
+
+  Cesta z příkladu. "Všimni si:".emphasize dotazy padnou jen tam, kde má aktuální konec cesty víc kandidátů
+  (u $a$ a u $c$); jinde je další vrchol určený.
+
+
+.Exercise:
+  title: 'Typová úloha 2.14 [6 bodů]'
+  label: typ-2-14
+
+  Máte k dispozici orákulum pro problém $\prob{Clique Cover}$ ("úloha 9.5"#un-9-5): pro zadaný graf $H$ a číslo $k$
+  v jednom kroku odpoví, zda lze vrcholy $H$ "rozdělit na nejvýše $k$ klik".notion (disjunktních množin, z nichž
+  každá je klika). Pro graf $G=(V,E)$ s $n\ge1$ vrcholy a $m$ hranami je $\theta(G)$ nejmenší počet klik, na které
+  lze $V$ rozdělit.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Pomocí orákula spočtěte $\theta(G)$.
+
+    .item:
+
+      Pomocí orákula "najděte".notion rozdělení $V$ na $\theta(G)$ klik.
+
+  U obou částí odhadněte počet dotazů vzhledem k $n$ a $m$ a zdůvodněte, proč je výstup správný.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Clique Cover}$ – nejmenší rozdělení na kliky $\to$ $\prob{Clique Cover}$ –
+  rozhodovací verze. Jak: $\theta(G)$ binárním vyhledáváním, pak hrany po jedné mažeme, dokud graf jde rozdělit na
+  $\theta(G)$ klik; kliky jsou nakonec komponenty souvislosti.
+
+
+  Značení: $O(H,k)$ je odpověď orákula, $H-e$ je graf $H$ bez hrany $e$ (vrcholy zůstávají).
+
+
+  "a) Hodnota $\theta(G)$.".notion Odpověď je "monotónní".emphasize v $k$ (otázka zní „nejvýše $k$“). Dále
+  $1\le\theta(G)\le n$: každý vrchol sám je klika. Binární vyhledávání na $[lo,hi]=[1,n]$ s invariantem
+  $lo\le\theta(G)\le hi$: pro $mid=\lfloor(lo+hi)/2\rfloor$ se zeptej $O(G,mid)$; při $\ANO$ polož $hi:=mid$, při $\NE$
+  polož $lo:=mid+1$; při $lo=hi$ je to $\theta(G)$. Nejvýše $\lceil\log_2 n\rceil$ dotazů.
+
+
+  "b) Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Spočti $g:=\theta(G)$ podle a) a polož $H:=G$.
+
+    .item:
+
+      Pro každou hranu $e\in E$ (v pevném pořadí): zeptej se $O(H-e,\,g)$. Při $\ANO$ polož $H:=H-e$, při $\NE$
+      nech $e$ v $H$.
+
+    .item:
+
+      Bez orákula: najdi komponenty souvislosti grafu $H$ a vydej je.
+
+
+  "Invariant:".notion $H$ má stejné vrcholy jako $G$, $E(H)\subseteq E(G)$ a $H$ lze rozdělit na nejvýše $g$ klik. Na
+  začátku platí podle a), krok $\ANO$ ho zachová podle odpovědi orákula, krok $\NE$ nic nemění.
+
+
+  "Proč komponenty $H$ jsou rozdělení na $g$ klik.".notion Podle invariantu lze výsledné $H$ rozdělit na kliky
+  $Q_1,\dots,Q_j$, $j\le g$. Kdyby v $H$ zůstala hrana $e$ mezi dvěma různými $Q_i$: v okamžiku testu $e$ byl
+  tehdejší graf $H'$ nadgrafem $H$ (hrany se jen mažou), takže $Q_1,\dots,Q_j$ byly klikami i v $H'-e$ ($e$ uvnitř
+  žádné z nich neleží) a orákulum by odpovědělo $\ANO$ – hrana by byla smazaná. Spor. Každá hrana $H$ tedy leží uvnitř
+  některé $Q_i$, a protože $Q_i$ jsou kliky (souvislé), jsou to přesně komponenty $H$. Jsou to kliky i v $G$
+  ($E(H)\subseteq E(G)$), takže jich je aspoň $\theta(G)=g$; zároveň $j\le g$. Komponent je tedy přesně $\theta(G)$.
+
+
+  "Počet dotazů:".notion v b) přesně $m$, celkem $\lceil\log_2 n\rceil+m=O(n^2)$. Každý dotaz je na podgraf $G$,
+  komponenty se najdou prohledáváním do šířky v polynomiálním čase.
+
+
+  "Pozor:".notion i tady musí být práh "přesně".emphasize $\theta(G)$. S větším prahem $k$ by orákulum dovolilo smazat
+  i hrany uvnitř optimálních klik a výsledkem by bylo jen nějaké rozdělení na nejvýše $k$ klik.
+
+
+  "Souvislost s barvením.".notion Rozdělení $G$ na kliky je obarvení doplňku $\overline G$ (úloha .reference:un-9-5),
+  takže $\theta(G)=\chi(\overline G)$. Smazat hranu $uv$ v $G$ je totéž co přidat hranu $uv$ do $\overline G$; tento
+  algoritmus je tedy přesně "typová úloha 2.5"#typ-2-5 spuštěná na doplňku.
+
+
+  "Příklad (vzorový graf).".notion a) Na $[1,8]$: $O(G,4)=\ANO$, $O(G,2)=\NE$ (vrcholy $a,e,g$ jsou po dvou
+  nesousední, každá klika obsahuje nejvýše jeden z nich), $O(G,3)=\ANO$, tedy $g=\theta(G)=3$ po 3 dotazech.
+  Rozdělení na 3 kliky je jediné, $\{a,b,c\},\{d,e,f\},\{g,h\}$ (ověřeno hrubou silou). b) Hrany v pořadí
+  $ab,ac,bc,cd,de,df,ef,bg,gh,hf$:
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      hrany
+
+      odpověď $O(H-e,3)$
+
+      proč
+
+    .row:
+
+      $ab,\ ac,\ bc$
+
+      $\NE$, zůstanou
+
+      bez hrany trojúhelníku $abc$ jsou potřeba 4 kliky
+
+    .row:
+
+      $cd$
+
+      $\ANO$, smazána
+
+      leží mezi klikami $\{a,b,c\}$ a $\{d,e,f\}$
+
+    .row:
+
+      $de,\ df,\ ef$
+
+      $\NE$, zůstanou
+
+      totéž pro trojúhelník $def$
+
+    .row:
+
+      $bg$
+
+      $\ANO$, smazána
+
+      mezi $\{a,b,c\}$ a $\{g,h\}$
+
+    .row:
+
+      $gh$
+
+      $\NE$, zůstane
+
+      bez $gh$ je $g$ izolovaný ($bg$ už je smazaná), 4 kliky
+
+    .row:
+
+      $hf$
+
+      $\ANO$, smazána
+
+      mezi $\{g,h\}$ a $\{d,e,f\}$
+
+  Zbude $H$ s komponentami $\{a,b,c\}$, $\{d,e,f\}$, $\{g,h\}$, celkem $3+10=13$ dotazů.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-14
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[esel] (a)--(b) (a)--(c) (b)--(c) (d)--(e) (d)--(f) (e)--(f) (g)--(h);
+      \draw[ebad] (c)--(d) (b)--(g) (h)--(f);
+      \foreach \n in {a,b,c} \node[v,fill=tT!40] at (\n) {$\n$};
+      \foreach \n in {d,e,f} \node[v,fill=tF!40] at (\n) {$\n$};
+      \foreach \n in {g,h} \node[v,fill=tB!40] at (\n) {$\n$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: smazáno (\ANO): $cd$, $bg$, $hf$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, hrana zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {komponenty $=$ kliky, $\theta(G)=3$};
+
+  Výsledek na vzorovém grafu. "Všimni si:".emphasize orákulum dovolí smazat právě hrany mezi klikami jediného
+  optimálního rozdělení; hrany uvnitř klik zůstanou a komponenty grafu $H$ jsou hledané kliky.

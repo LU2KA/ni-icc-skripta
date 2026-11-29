@@ -1365,6 +1365,17 @@
   makro: []
   text: ['[Pp]odposloupnost\w*']
 
+- id: pojem-weighted-is
+  title: 'Problém $\prob{Weighted IS}$ (vážená nezávislá množina)'
+  body: |
+    **Vstup:** graf $G=(V,E)$ s kladnými celočíselnými vahami $w(v)$ (binárně) a číslo $k$.
+
+    **Otázka:** má $G$ nezávislou množinu, jejíž součet vah je alespoň $k$?
+  odkaz: typ-2-12
+  prob: [Weighted IS]
+  makro: []
+  text: []
+
 - id: pojem-presmycka
   title: 'Přesmyčka'
   body: |
