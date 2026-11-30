@@ -1,0 +1,4650 @@
+.Section Typ 3: další testové úlohy
+  label: ch-typove-dalsi-3
+
+
+Další procvičovací úlohy typu 3 (formulace jako ILP nebo SAT) v podobě, v jaké přicházejí v testu: stejná délka, stejná bodová hodnota
+a řešení za plný počet bodů. Úvodní tahák, postup a starší řešené úlohy jsou v oddílu .reference:ch-typove-typ-3-formulace-jako-ilp-nebo-sat.
+Obtížnost úloh (lehká / střední / těžká, střední = úroveň ukázkového testu) a filtrování podle ní je na stránce
+Procvičování.
+
+
+.Warning:
+  title: 'Neoficiální úlohy'
+
+  Ani tyto úlohy nejsou oficiální zadání předmětu ani úlohy z minulých testů. Jsou sestavené podle stylu ukázkového
+  testu a každé řešení bylo ověřeno programem na malých vstupech.
+
+
+.Subsection Úlohy
+  label: ch-typove-dalsi-3-ulohy
+
+
+.Exercise:
+  title: 'Testová úloha 3.1 [6 bodů]'
+  label: tu-3-1
+
+  Katedra přiděluje paralelky cvičení vyučujícím. Je dána množina paralelek $C$ a množina vyučujících $U$.
+  Paralelka $c$ zabere $h_c\in\N$ hodin týdně. Vyučující $u$ smí učit jen paralelky z množiny $Q_u\subseteq C$
+  (předměty, kterým rozumí) a jeho úvazek dovoluje nejvýše $a_u\in\N$ hodin týdně. Dvojice paralelek z množiny
+  $K\subseteq\binom C2$ se časově překrývají, a proto je nesmí učit tentýž vyučující. Vyučující $u$ ohodnotil
+  paralelku $c$ číslem $p_{u,c}\in\{0,1,2,3\}$ (jak rád ji učí). Každou paralelku musí učit
+  "právě jeden".notion vyučující. Cílem je "maximalizovat součet ohodnocení".notion přidělených paralelek.
+
+
+  Např. vyučující s úvazkem $a_u=6$ může dostat tři dvouhodinové paralelky, jen když se žádné dvě z nich
+  nepřekrývají a všechny jsou v $Q_u$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|C|$, $|U|$ a $|K|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{u,c}\in\{0,1\}$ pro $u\in U$, $c\in C$: $x_{u,c}=1$, právě když paralelku $c$
+  učí vyučující $u$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{u\in U}\sum_{c\in C} p_{u,c}\,x_{u,c} \\
+    \text{(1)}\quad & \sum_{u\in U} x_{u,c} = 1 && \forall c\in C \\
+    \text{(2)}\quad & \sum_{c\in C} h_c\,x_{u,c} \le a_u && \forall u\in U \\
+    \text{(3)}\quad & x_{u,c} + x_{u,c'} \le 1 && \forall u\in U,\ \forall \{c,c'\}\in K \\
+    \text{(4)}\quad & x_{u,c} = 0 && \forall u\in U,\ \forall c\in C\setminus Q_u \\
+    \text{(5)}\quad & x_{u,c} \in\{0,1\} && \forall u\in U,\ \forall c\in C
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každou paralelku učí právě jeden vyučující;
+
+    .ditem:
+      bullet: '(2)'
+
+      úvazek: součet hodin přidělených paralelek je nejvýše $a_u$;
+
+    .ditem:
+      bullet: '(3)'
+
+      překryvy: z dvojice překrývajících se paralelek dostane vyučující nejvýše jednu (pro "každého".emphasize
+      vyučujícího zvlášť);
+
+    .ditem:
+      bullet: '(4)'
+
+      kvalifikace: paralelku mimo $Q_u$ vyučující $u$ neučí (proměnné lze také rovnou vynechat);
+
+    .ditem:
+      bullet: '(5)'
+
+      binárnost.
+
+
+  "Správnost.".notion Přidělení $f\colon C\to U$ splňující kvalifikaci, úvazky a překryvy odpovídají přesně
+  vektorům $x$ splňujícím (1)–(5): $x_{u,c}=1\iff f(c)=u$. Účelová funkce je pak součet $p_{f(c),c}$, optima se
+  tedy shodují. Neexistuje-li žádné přípustné přidělení (např. paralelka, kterou nikdo neumí), je program
+  nepřípustný.
+
+
+  "Velikost.".notion Proměnných $|U|\cdot|C|$. Omezení (1) $|C|$, (2) $|U|$, (3) $|U|\cdot|K|$, celkem
+  $|C|+|U|+|U||K|$, k tomu nejvýše $|U||C|$ fixací (4) a podmínky oboru. Vynecháme-li proměnné pro $c\notin Q_u$,
+  je proměnných jen $\sum_u|Q_u|$ a (4) odpadá. Např. pro $|C|=10$, $|U|=4$, $|K|=6$: $40$ proměnných a
+  $10+4+24=38$ omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.2 [6 bodů]'
+  label: tu-3-2
+
+  Sportovní hala rozděluje kurty mezi oddíly. Plánuje se období dnů $1,\dots,d$ (poslední a první den za sebou
+  nejsou). Každý den má večerní sloty $1,\dots,s$ a hala má $q$ kurtů, takže v jednom slotu trénuje nejvýše $q$
+  oddílů. Je dána množina oddílů $O$; oddíl $o$ potřebuje "právě $n_o$".notion tréninků, v jednom dni nejvýše
+  jeden a "nikdy ve dvou po sobě jdoucích dnech".notion (regenerace). Trenér oddílu $o$ může jen ve slotech
+  $A_o\subseteq\{1,\dots,d\}\times\{1,\dots,s\}$. Pozdní sloty jsou nepopulární: trénink ve slotu $t$ má
+  penalizaci $w_t\in\N$ (stejnou ve všech dnech). Cílem je "minimalizovat součet penalizací".notion.
+
+
+  Např. oddíl s $n_o=3$ v období $d=5$ dní musí trénovat ve dnech 1, 3 a 5.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|O|$, $d$ a $s$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{o,i,t}\in\{0,1\}$ pro $o\in O$, den $i\in\{1,\dots,d\}$ a slot
+  $t\in\{1,\dots,s\}$: $x_{o,i,t}=1$, právě když oddíl $o$ trénuje v den $i$ ve slotu $t$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{o\in O}\sum_{i=1}^{d}\sum_{t=1}^{s} w_t\,x_{o,i,t} \\
+    \text{(1)}\quad & \sum_{i=1}^{d}\sum_{t=1}^{s} x_{o,i,t} = n_o && \forall o\in O \\
+    \text{(2)}\quad & \sum_{o\in O} x_{o,i,t} \le q && \forall i,\ \forall t \\
+    \text{(3)}\quad & \sum_{t=1}^{s} x_{o,i,t} + \sum_{t=1}^{s} x_{o,i+1,t} \le 1 && \forall o\in O,\ \forall i\in\{1,\dots,d-1\} \\
+    \text{(4)}\quad & x_{o,i,t} = 0 && \forall o\in O,\ \forall (i,t)\notin A_o \\
+    \text{(5)}\quad & x_{o,i,t}\in\{0,1\} && \forall o,i,t
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      oddíl má přesně $n_o$ tréninků;
+
+    .ditem:
+      bullet: '(2)'
+
+      kapacita haly: ve slotu trénuje nejvýše $q$ oddílů;
+
+    .ditem:
+      bullet: '(3)'
+
+      ve dnech $i$ a $i+1$ má oddíl dohromady nejvýše jeden trénink: tím je zakázán trénink ve dvou po sobě
+      jdoucích dnech "i".emphasize dva tréninky v jednom dni (každý den leží v některé dvojici $i,i+1$, je-li
+      $d\ge2$; pro $d=1$ by se přidalo $\sum_t x_{o,1,t}\le1$);
+
+    .ditem:
+      bullet: '(4)'
+
+      dostupnost trenéra;
+
+    .ditem:
+      bullet: '(5)'
+
+      binárnost.
+
+
+  "Správnost.".notion Přípustné rozpisy odpovídají přesně binárním $x$ splňujícím (1)–(4) ($x_{o,i,t}=1$, právě
+  když $o$ trénuje v den $i$ ve slotu $t$) a účelová funkce je jejich součet penalizací. Optima se shodují.
+
+
+  "Velikost.".notion Proměnných $|O|\cdot d\cdot s$; omezení (1) $|O|$, (2) $d s$, (3) $|O|(d-1)$, celkem
+  $|O|+ds+|O|(d-1)$, k tomu fixace (4) a obor.
+
+
+  "Malá instance.".notion $d=5$, $s=2$ ($w_1=0$, $w_2=1$), $q=1$, oddíly $A$, $B$, $C$ s $n_A=3$, $n_B=n_C=2$,
+  všichni mohou kdykoli. Program má $30$ proměnných a $3+10+12=25$ omezení. Bezplatných slotů $t=1$ je jen
+  $5$, tréninků $7$, takže optimum je aspoň $2$; dosáhne ho např. $A$ ve dnech 1 (slot 2), 3, 5 (slot 1),
+  $B$ ve dnech 1, 4 (slot 1), $C$ ve dnech 2 (slot 1) a 4 (slot 2). Optimum $2$ potvrdil řešič i hrubá síla.
+
+
+.Exercise:
+  title: 'Testová úloha 3.3 [6 bodů]'
+  label: tu-3-3
+
+  Fakulta plánuje obhajoby závěrečných prací. Je dána množina obhajob $O$, množina členů komisí $U$ a množina dnů
+  $D$; každý den má sloty $1,\dots,s$ a fakulta má $r$ místností, takže v jednom slotu probíhá nejvýše $r$
+  obhajob. U obhajoby $o$ musí být všichni členové z množiny $R_o\subseteq U$ (vedoucí, oponent, předseda).
+  Člen $u$ je k dispozici jen ve slotech $A_u\subseteq D\times\{1,\dots,s\}$ a v jednom slotu může sedět nejvýše
+  u jedné obhajoby. Každá obhajoba se koná v "právě jednom".notion slotu. Členové dojíždějí, a proto je cílem
+  "minimalizovat součet počtů dní, kdy jednotliví členové musí přijít".notion (člen přijde v den $i$, má-li ten
+  den aspoň jednu obhajobu).
+
+
+  Např. mají-li obhajoby $o_1$ a $o_2$ stejného oponenta, nesmějí být ve stejném slotu ani v různých místnostech.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|O|$, $|U|$, $|D|$ a $s$).
+
+
+.Solution:
+
+  "Proměnné".notion (všechny binární):
+
+  .itemize:
+
+    .item:
+
+      $x_{o,i,t}\in\{0,1\}$ pro $o\in O$, $i\in D$, $t\in\{1,\dots,s\}$: $x_{o,i,t}=1$, právě když se obhajoba $o$
+      koná v den $i$ ve slotu $t$;
+
+    .item:
+
+      $y_{u,i}\in\{0,1\}$ pro $u\in U$, $i\in D$: $y_{u,i}=1$ znamená „člen $u$ přijde v den $i$“.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{u\in U}\sum_{i\in D} y_{u,i} \\
+    \text{(1)}\quad & \sum_{i\in D}\sum_{t=1}^{s} x_{o,i,t} = 1 && \forall o\in O \\
+    \text{(2)}\quad & \sum_{o\in O} x_{o,i,t} \le r && \forall i\in D,\ \forall t \\
+    \text{(3)}\quad & \sum_{o\in O:\ u\in R_o} x_{o,i,t} \le y_{u,i} && \forall u\in U,\ \forall i\in D,\ \forall t \\
+    \text{(4)}\quad & x_{o,i,t} = 0 && \forall o,\ \forall (i,t)\notin \textstyle\bigcap_{u\in R_o} A_u \\
+    \text{(5)}\quad & x_{o,i,t},\ y_{u,i}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každá obhajoba má právě jeden slot;
+
+    .ditem:
+      bullet: '(2)'
+
+      místnosti: ve slotu nejvýše $r$ obhajob;
+
+    .ditem:
+      bullet: '(3)'
+
+      dvě věci najednou: člen sedí ve slotu nejvýše u jedné obhajoby (pravá strana je nejvýše $1$) a má-li v den $i$
+      nějakou obhajobu, musí být $y_{u,i}=1$ (vazba $x$–$y$, jako sloučené omezení (2') v úloze .reference:ut-3);
+
+    .ditem:
+      bullet: '(4)'
+
+      obhajoba je jen ve slotu, kdy mohou "všichni".emphasize její členové;
+
+    .ditem:
+      bullet: '(5)'
+
+      binárnost.
+
+
+  "Správnost.".notion Přípustné rozvrhy odpovídají přesně vektorům $x$ splňujícím (1), (2), (4) a „každý člen
+  nejvýše jednou ve slotu“. Omezení (3) vynutí $y_{u,i}=1$ pro každý den, kdy člen musí přijít; v ostatních dnech
+  smí být $y_{u,i}$ i $1$, ale minimalizace zvolí $0$. Optimum je tedy přesně nejmenší součet dní příjezdu.
+
+
+  "Velikost.".notion Proměnných $|O||D|s+|U||D|$; omezení (1) $|O|$, (2) $|D|s$, (3) $|U||D|s$, celkem
+  $|O|+|D|s+|U||D|s$, plus fixace (4) a obor. Např. $|O|=12$, $|U|=8$, $|D|=2$, $s=6$: $160$ proměnných
+  a $12+12+96=120$ omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.4 [6 bodů]'
+  label: tu-3-4
+
+  Lakovna má $m$ stejných linek $I=\{1,\dots,m\}$ a má zpracovat zakázky $J$. Zakázka $j$ trvá $p_j\in\N$ hodin
+  a má barvu $b(j)\in B$. Než linka začne lakovat barvou $b$, musí se jednou seřídit, což trvá $s_b\in\N$ hodin;
+  zakázky téže barvy na jedné lince proto lakuje hned po sobě a seřízení na barvu $b$ potřebuje jen jednou.
+  Každá zakázka se zpracuje celá na "právě jedné".notion lince. Linka tedy pracuje součet dob svých zakázek plus
+  seřízení na barvy, které na ní jsou. Všechny linky začínají v čase $0$. Cílem je
+  "minimalizovat čas, kdy skončí poslední linka".notion.
+
+
+  Např. pro $m=2$, barvu $A$ se seřízením $1$ a zakázkami $6,5,4$ a barvu $B$ se seřízením $3$ a zakázkami $2,2$
+  dává rozdělení „každá barva na jedné lince“ konec $\max(1+15,\ 3+4)=16$, optimum je ale $12$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|J|$, $|B|$ a $m$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $x_{j,i}\in\{0,1\}$ pro $j\in J$, $i\in I$: $x_{j,i}=1$, právě když zakázka $j$ jde na linku $i$;
+
+    .item:
+
+      $y_{b,i}\in\{0,1\}$ pro $b\in B$, $i\in I$: $y_{b,i}=1$ znamená „linka $i$ se seřizuje na barvu $b$“;
+
+    .item:
+
+      $T\ge0$: horní mez na konec každé linky (v optimu konec poslední linky).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & T \\
+    \text{(1)}\quad & \sum_{i\in I} x_{j,i} = 1 && \forall j\in J \\
+    \text{(2)}\quad & x_{j,i} \le y_{b(j),i} && \forall j\in J,\ \forall i\in I \\
+    \text{(3)}\quad & T \ge \sum_{j\in J} p_j\,x_{j,i} + \sum_{b\in B} s_b\,y_{b,i} && \forall i\in I \\
+    \text{(4)}\quad & x_{j,i},\ y_{b,i}\in\{0,1\},\ T\ge0
+
+
+  "Co která skupina zajišťuje.".notion (1) každá zakázka na právě jedné lince; (2) vazba: lakuje-li linka
+  zakázku barvy $b$, musí se na $b$ seřídit; (3) $T$ je aspoň doba práce každé linky (zakázky plus seřízení) –
+  trik „minimalizace maxima“ (oddíl .reference:ch-resice-ilp-maximum-absolutni-hodnota-bud-anebo); (4) obor.
+
+
+  "Správnost.".notion ($\Rightarrow$) Rozdělení zakázek s koncem $L$: položíme $x$ podle rozdělení,
+  $y_{b,i}=1$ právě pro barvy použité na lince $i$ a $T=L$; vše platí. ($\Leftarrow$) V přípustném řešení dává
+  $x$ rozdělení zakázek; skutečná doba linky $i$ (seřízení jen na použité barvy) je nejvýše pravá strana (3),
+  protože podle (2) je $y_{b,i}=1$ pro každou použitou barvu a zbytečné $y_{b,i}=1$ jen přičítá. Konec rozdělení je
+  tedy nejvýše $T$ a minimum programu je přesně optimum úlohy.
+
+
+  "Velikost.".notion Proměnných $m|J|+m|B|+1$; omezení $|J|+m|J|+m$ (plus obor). Omezení (2) lze sloučit na
+  $\sum_{j:\,b(j)=b}x_{j,i}\le |J|\,y_{b,i}$ pro každé $b,i$ ($m|B|$ omezení, slabší LP relaxace).
+
+
+  "Instance ze zadání.".notion $15$ proměnných a $17$ omezení. Na obou linkách se dohromady pracuje aspoň
+  $6+5+4+2+2+1+3=23$ hodin, takže $T\ge 11{,}5$, a protože doby jsou celé, $T\ge12$. Rozdělení na obrázku dosáhne
+  $12$; je to jediné optimum (až na prohození linek), ověřeno hrubou silou přes všech $2^5$ rozdělení.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-01
+      options: 'x=0.62cm,y=0.75cm'
+
+      \tikzset{jb/.style={draw=black!70,minimum height=5.5mm,inner sep=0pt,font=\scriptsize,anchor=west}}
+      \node[font=\scriptsize,anchor=east] at (-0.2,1) {linka 1};
+      \node[font=\scriptsize,anchor=east] at (-0.2,0) {linka 2};
+      \foreach \s/\p/\c/\t/\y in {0/1/black!15/s/1,1/6/defc!25/{$A\,6$}/1,7/5/defc!25/{$A\,5$}/1,
+        0/1/black!15/s/0,1/4/defc!25/{$A\,4$}/0,5/3/black!15/s/0,8/2/exc!25/{$B\,2$}/0,10/2/exc!25/{$B\,2$}/0}
+        \node[jb,fill=\c,minimum width=\p*0.62cm] at (\s,\y) {\t};
+      \draw[black!50] (0,-0.6)--(13,-0.6);
+      \foreach \t in {0,2,...,12} {\draw[black!50] (\t,-0.6)--(\t,-0.7); \node[font=\scriptsize] at (\t,-0.95) {$\t$};}
+      \draw[rej,thick,dashed] (12,-0.6)--(12,1.5) node[above,font=\scriptsize] {$T=12$};
+
+  Optimální rozdělení: šedě seřízení („s“), barva $A$ je rozdělená na obě linky. "Všimni si:".emphasize rozdělit
+  barvu stojí jedno seřízení navíc ($1$ hodina), ale vyrovná zátěž linek.
+
+
+.Exercise:
+  title: 'Testová úloha 3.5 [6 bodů]'
+  label: tu-3-5
+
+  Svaz obsazuje rozhodčí na zápasy. Rozpis je pevný: je dána množina zápasů $Z$, zápas $z$ se hraje v kole
+  $k(z)\in\{1,\dots,\ell\}$ a hrají ho kluby z dvojice $H_z$. Je dána množina rozhodčích $R$; rozhodčí $r$ je
+  členem klubu $\kappa(r)$ a rozhodčí z množiny $L\subseteq R$ mají licenci A. Nasazení rozhodčího $r$ na zápas
+  $z$ stojí cestovné $e_{r,z}\in\N$. Požadavky:
+
+  .itemize:
+
+    .item:
+
+      každý zápas řídí "právě tři".notion rozhodčí, z nich aspoň jeden s licencí A;
+
+    .item:
+
+      rozhodčí neřídí zápas svého klubu a v jednom kole řídí nejvýše jeden zápas;
+
+    .item:
+
+      kdo je vůbec nasazen, řídí "aspoň dva a nejvýše $q$".notion zápasů (na jediný zápas se nasazovat nevyplatí).
+
+
+  Cílem je "minimalizovat celkové cestovné".notion.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|Z|$, $|R|$ a $\ell$).
+
+
+.Solution:
+
+  "Proměnné".notion (všechny binární):
+
+  .itemize:
+
+    .item:
+
+      $x_{r,z}\in\{0,1\}$ pro $r\in R$, $z\in Z$: $x_{r,z}=1$, právě když rozhodčí $r$ řídí zápas $z$;
+
+    .item:
+
+      $y_r\in\{0,1\}$ pro $r\in R$: $y_r=1$ znamená „rozhodčí $r$ je nasazen“ (vypínač).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{r\in R}\sum_{z\in Z} e_{r,z}\,x_{r,z} \\
+    \text{(1)}\quad & \sum_{r\in R} x_{r,z} = 3 && \forall z\in Z \\
+    \text{(2)}\quad & \sum_{r\in L} x_{r,z} \ge 1 && \forall z\in Z \\
+    \text{(3)}\quad & \sum_{z\in Z:\ k(z)=j} x_{r,z} \le 1 && \forall r\in R,\ \forall j\in\{1,\dots,\ell\} \\
+    \text{(4)}\quad & x_{r,z} = 0 && \forall r,z \text{ s } \kappa(r)\in H_z \\
+    \text{(5)}\quad & 2\,y_r \le \sum_{z\in Z} x_{r,z} \le q\,y_r && \forall r\in R \\
+    \text{(6)}\quad & x_{r,z},\ y_r\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      tři rozhodčí na zápas;
+
+    .ditem:
+      bullet: '(2)'
+
+      aspoň jeden z nich má licenci A;
+
+    .ditem:
+      bullet: '(3)'
+
+      v jednom kole nejvýše jeden zápas rozhodčího;
+
+    .ditem:
+      bullet: '(4)'
+
+      nestrannost: rozhodčí neřídí zápas svého klubu;
+
+    .ditem:
+      bullet: '(5)'
+
+      „buď nic, nebo $2$ až $q$“: při $y_r=0$ je počet zápasů $0$, při $y_r=1$ mezi $2$ a $q$ (stejný vzor jako
+      otevření projektu v úloze .reference:typ-3-2);
+
+    .ditem:
+      bullet: '(6)'
+
+      binárnost.
+
+
+  "Správnost.".notion Přípustné obsazení odpovídá $x$ ($x_{r,z}=1$, právě když $r$ řídí $z$) spolu
+  s $y_r=1$ právě pro nasazené rozhodčí; (1)–(5) jsou přesně požadavky ze zadání. Naopak z každého přípustného
+  řešení programu je $x$ přípustné obsazení: podle (5) má každý rozhodčí $0$ nebo $2$ až $q$ zápasů. Účelová
+  funkce je cestovné, optima se shodují. Proměnná $y_r$ v účelové funkci není, je to jen vypínač.
+
+
+  "Velikost.".notion Proměnných $|R||Z|+|R|$; omezení (1) $|Z|$, (2) $|Z|$, (3) $|R|\ell$, (5) $2|R|$, celkem
+  $2|Z|+|R|\ell+2|R|$, plus nejvýše $|R||Z|$ fixací (4) a obor. Např. $|Z|=10$, $\ell=5$, $|R|=12$: $132$
+  proměnných a $20+60+24=104$ omezení.
+
+
+  "Typická chyba:".notion psát jen $\sum_z x_{r,z}\ge2$ – to by nutilo nasadit "všechny".emphasize rozhodčí.
+
+
+.Exercise:
+  title: 'Testová úloha 3.6 [6 bodů]'
+  label: tu-3-6
+
+  Fakulta rozvrhuje blokové přednášky. Je dána množina předmětů $P$, místností $M$ a dnů $D$; každý den má sloty
+  $1,\dots,s$ ($s\ge2$). Předmět $p$ má jednu přednášku, která zabere "dva po sobě jdoucí sloty".notion téhož
+  dne ve stejné místnosti, má $n_p$ zapsaných studentů a vyučujícího $v_p\in V$. Místnost $m$ má kapacitu $c_m$;
+  přednáška se smí konat jen v místnosti s $c_m\ge n_p$. V místnosti probíhá v každém slotu nejvýše jedna
+  přednáška a vyučující nepřednáší dvakrát současně. Cílem je
+  "minimalizovat celkový počet prázdných míst".notion $\sum_p (c_{m(p)}-n_p)$, kde $m(p)$ je místnost přednášky
+  předmětu $p$.
+
+
+  Např. při $s=4$ může blok běžet ve slotech $1$–$2$, $2$–$3$ nebo $3$–$4$; bloky $1$–$2$ a $2$–$3$ ve stejné
+  místnosti se překrývají ve slotu $2$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|P|$, $|M|$, $|D|$, $|V|$ a $s$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{p,m,i,t}\in\{0,1\}$ pro $p\in P$, $m\in M$, $i\in D$ a "začátek".emphasize
+  $t\in\{1,\dots,s-1\}$: $x_{p,m,i,t}=1$, právě když přednáška $p$ je v místnosti $m$ v den $i$ ve slotech $t$
+  a $t+1$.
+
+
+  Blok běží ve slotu $\tau$, právě když začal v $\tau-1$ nebo v $\tau$. Označme
+  $b_{p,m,i,\tau}=x_{p,m,i,\tau-1}+x_{p,m,i,\tau}$ (člen s neexistujícím začátkem $0$ nebo $s$ vynecháme); je
+  to lineární výraz, ne nová proměnná.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{p,m,i,t} (c_m-n_p)\,x_{p,m,i,t} \\
+    \text{(1)}\quad & \sum_{m\in M}\sum_{i\in D}\sum_{t=1}^{s-1} x_{p,m,i,t} = 1 && \forall p\in P \\
+    \text{(2)}\quad & \sum_{p\in P} b_{p,m,i,\tau} \le 1 && \forall m\in M,\ \forall i\in D,\ \forall \tau\in\{1,\dots,s\} \\
+    \text{(3)}\quad & \sum_{p:\ v_p=v}\ \sum_{m\in M} b_{p,m,i,\tau} \le 1 && \forall v\in V,\ \forall i\in D,\ \forall \tau \\
+    \text{(4)}\quad & x_{p,m,i,t} = 0 && \forall p,m \text{ s } c_m<n_p,\ \forall i,t \\
+    \text{(5)}\quad & x_{p,m,i,t}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion (1) každý předmět má právě jeden blok; (2) v místnosti běží v každém
+  slotu nejvýše jeden blok (zakazuje i částečný překryv, např. bloky $1$–$2$ a $2$–$3$ dávají ve slotu $2$
+  součet $2$); (3) vyučující má v každém slotu nejvýše jeden běžící blok; (4) kapacita místnosti; (5) binárnost.
+
+
+  "Správnost.".notion Přípustný rozvrh určuje pro každý předmět trojici (místnost, den, první slot), tedy jedinou
+  jedničku v $x$; výraz $b$ je $1$ přesně ve slotech, kdy blok běží, takže (2) a (3) jsou přesně podmínky zadání.
+  Naopak z každého přípustného $x$ přečteme rozvrh. Účelová funkce sčítá $c_{m(p)}-n_p$, optima se shodují.
+
+
+  "Velikost.".notion Proměnných $|P||M||D|(s-1)$; omezení $|P|+|M||D|s+|V||D|s$ (plus fixace (4) a obor).
+
+
+  "Malá instance.".notion Jeden den, $s=4$, místnosti $V$ ($100$ míst) a $M$ ($40$ míst); předměty $P_1$
+  ($90$ studentů), $P_2$ ($35$) s vyučujícím $u_1$ a $P_3$ ($30$), $P_4$ ($60$) s vyučujícím $u_2$. Program má
+  $24$ proměnných a $4+8+8=20$ omezení. $P_1$ a $P_4$ musí do $V$ (prázdných $10+40$), $P_2$, $P_3$ nejlépe do $M$
+  ($5+10$), takže optimum je aspoň $65$; rozvrh na obrázku ho dosáhne (řešič i hrubá síla: $65$).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-02
+      options: 'x=1.6cm,y=0.85cm'
+
+      \tikzset{bl/.style={draw=black!70,minimum height=6mm,minimum width=3.1cm,inner sep=0pt,font=\scriptsize,anchor=west}}
+      \foreach \t in {1,...,4} \node[font=\scriptsize] at (\t-0.5,2.0) {slot \t};
+      \foreach \x in {0,...,4} \draw[black!25] (\x,-0.45)--(\x,1.6);
+      \node[font=\scriptsize,anchor=east] at (-0.1,1) {$V$ (100)};
+      \node[font=\scriptsize,anchor=east] at (-0.1,0) {$M$ (40)};
+      \node[bl,fill=defc!25] at (0.03,1) {$P_1$: 90, $u_1$};
+      \node[bl,fill=exc!25] at (2.03,1) {$P_4$: 60, $u_2$};
+      \node[bl,fill=exc!25] at (0.03,0) {$P_3$: 30, $u_2$};
+      \node[bl,fill=defc!25] at (2.03,0) {$P_2$: 35, $u_1$};
+
+  Optimální rozvrh (modře $u_1$, zeleně $u_2$). "Všimni si:".emphasize $P_2$ nesmí do $M$ ve slotech $1$–$2$,
+  protože tam už $u_1$ přednáší $P_1$ – to hlídá omezení (3).
+
+
+.Exercise:
+  title: 'Testová úloha 3.7 [6 bodů]'
+  label: tu-3-7
+
+  Nemocnice plánuje operace na příští týden. Je dána množina čekajících operací $O$, operačních sálů $S$ a dnů
+  $D$ a množina chirurgů $C$. Operace $o$ trvá $p_o$ minut a provede ji chirurg $h(o)\in C$; chirurg $h$ operuje
+  jen ve dnech $D_h\subseteq D$ a za den nejvýše $Q$ minut. Sál se v daný den buď otevře (stojí $f$ Kč za
+  personál) a má k dispozici $H$ minut, nebo zůstane zavřený. Operace se buď naplánuje do "právě jednoho".notion
+  otevřeného sálu a dne, nebo se odloží na další týden za pokutu $w_o$ Kč; akutní operace z množiny $A\subseteq O$
+  odložit nelze. Pořadí operací během dne neřešíme. Cílem je
+  "minimalizovat součet nákladů na otevřené sály a pokut".notion.
+
+
+  Např. při $H=240$ se do jednoho otevřeného sálu za den vejdou dvě dvouhodinové operace, ale ne tři.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|O|$, $|S|$, $|D|$ a $|C|$).
+
+
+.Solution:
+
+  "Proměnné".notion (všechny binární):
+
+  .itemize:
+
+    .item:
+
+      $x_{o,j,i}\in\{0,1\}$ pro $o\in O$, $j\in S$, $i\in D$: $x_{o,j,i}=1$, právě když operace $o$ proběhne v sále
+      $j$ v den $i$;
+
+    .item:
+
+      $y_{j,i}\in\{0,1\}$ pro $j\in S$, $i\in D$: $y_{j,i}=1$ znamená „sál $j$ je v den $i$ otevřený“.
+
+
+  Výraz $1-\sum_{j,i}x_{o,j,i}$ je $1$, právě když se operace $o$ odloží.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & f\sum_{j\in S}\sum_{i\in D} y_{j,i} + \sum_{o\in O} w_o\Bigl(1-\sum_{j\in S}\sum_{i\in D} x_{o,j,i}\Bigr) \\
+    \text{(1)}\quad & \sum_{j\in S}\sum_{i\in D} x_{o,j,i} \le 1 && \forall o\in O\setminus A \\
+    \text{(2)}\quad & \sum_{j\in S}\sum_{i\in D} x_{o,j,i} = 1 && \forall o\in A \\
+    \text{(3)}\quad & \sum_{o\in O} p_o\,x_{o,j,i} \le H\,y_{j,i} && \forall j\in S,\ \forall i\in D \\
+    \text{(4)}\quad & \sum_{o:\ h(o)=h}\ \sum_{j\in S} p_o\,x_{o,j,i} \le Q && \forall h\in C,\ \forall i\in D \\
+    \text{(5)}\quad & x_{o,j,i} = 0 && \forall o,\ \forall j,\ \forall i\notin D_{h(o)} \\
+    \text{(6)}\quad & x_{o,j,i},\ y_{j,i}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      běžná operace se provede nejvýše jednou (nebo se odloží);
+
+    .ditem:
+      bullet: '(2)'
+
+      akutní operace se provede právě jednou;
+
+    .ditem:
+      bullet: '(3)'
+
+      kapacita sálu a vazba: zavřený sál ($y_{j,i}=0$) nemá žádnou operaci, otevřený nejvýše $H$ minut; má-li sál
+      operaci, zaplatí se $f$;
+
+    .ditem:
+      bullet: '(4)'
+
+      chirurg operuje za den nejvýše $Q$ minut (ve všech sálech dohromady);
+
+    .ditem:
+      bullet: '(5)'
+
+      chirurg operuje jen ve dnech, kdy je k dispozici;
+
+    .ditem:
+      bullet: '(6)'
+
+      binárnost.
+
+
+  Konstanta $\sum_o w_o$ v účelové funkci nevadí (optimální řešení nemění). Lze ji obejít i proměnnou
+  $z_o$ „odloženo“ s $z_o+\sum_{j,i}x_{o,j,i}=1$ a účelem $f\sum y+\sum_o w_oz_o$.
+
+
+  "Správnost.".notion Plán (operace $\to$ sál a den, nebo odložit) splňující zadání dává $x$ a $y_{j,i}=1$ právě
+  pro použité sály; (1)–(5) platí a účelová funkce je jeho cena. Naopak z přípustného $x$ přečteme plán, (3)
+  zaručí zaplacení každého použitého sálu; otevřít nepoužitý sál je jen dražší, takže to optimum neudělá.
+  Optima se shodují.
+
+
+  "Velikost.".notion Proměnných $|O||S||D|+|S||D|$; omezení (1)+(2) $|O|$, (3) $|S||D|$, (4) $|C||D|$, celkem
+  $|O|+|S||D|+|C||D|$, plus fixace (5) a obor. Např. $|O|=20$, $|S|=3$, $|D|=5$, $|C|=4$: $315$ proměnných
+  a $20+15+20=55$ omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.8 [6 bodů]'
+  label: tu-3-8
+
+  Servisní firma má $K$ stejných čet a nabídky zakázek $J$ na dny $1,\dots,H$. Zakázka $j$ trvá $p_j$ celých po
+  sobě jdoucích dní, smí začít nejdřív v den $r_j$ a musí skončit nejpozději v den $d_j$ (platí
+  $r_j+p_j-1\le d_j\le H$). Přijatá zakázka přinese zisk $w_j\in\N$, odmítnutá nic. Zakázku dělá celou jedna četa
+  bez přerušení a četa dělá najednou jednu zakázku. Zakázky z množiny $J_A\subseteq J$ potřebují autojeřáb a firma
+  má jen jeden. Cílem je "maximalizovat zisk".notion z přijatých zakázek.
+
+
+  Formulujte úlohu jako ILP s binárními proměnnými „zakázka $j$ začíná v den $t$“. Uveďte proměnné a jejich význam,
+  všechna omezení (u každé skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet
+  proměnných a omezení vzhledem k $|J|$ a $H$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{j,t}\in\{0,1\}$ pro $j\in J$ a $t\in T_j=\{r_j,\dots,d_j-p_j+1\}$:
+  $x_{j,t}=1$, právě když zakázka $j$ začíná v den $t$ (běží ve dnech $t,\dots,t+p_j-1$). Rozsah $T_j$ sám zaručí
+  časové okno.
+
+
+  Zakázka $j$ běží v den $\tau$, právě když začala v některém $t\in T_j$ s $\tau-p_j+1\le t\le\tau$; označme
+  $b_{j,\tau}=\sum_{t\in T_j,\ \tau-p_j+1\le t\le \tau} x_{j,t}$ (lineární výraz, jako v úloze .reference:typ-3-8).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{j\in J} w_j\sum_{t\in T_j} x_{j,t} \\
+    \text{(1)}\quad & \sum_{t\in T_j} x_{j,t} \le 1 && \forall j\in J \\
+    \text{(2)}\quad & \sum_{j\in J} b_{j,\tau} \le K && \forall \tau\in\{1,\dots,H\} \\
+    \text{(3)}\quad & \sum_{j\in J_A} b_{j,\tau} \le 1 && \forall \tau\in\{1,\dots,H\} \\
+    \text{(4)}\quad & x_{j,t}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion (1) zakázka začne nejvýše jednou (nula = odmítnuta); (2) v žádném dni
+  neběží víc zakázek, než je čet; (3) jeřáb je v každém dni nejvýše u jedné zakázky; (4) binárnost.
+
+
+  "Proč stačí (2).".notion Model čety nepřiděluje. Běží-li každý den nejvýše $K$ zakázek, přidělíme čety
+  hladově podle dne začátku: když zakázka začíná, běží (včetně ní) nejvýše $K$ zakázek, takže některá četa je
+  volná. Naopak každý rozvrh s $K$ četami splňuje (2).
+
+
+  "Správnost.".notion Přijaté zakázky se začátky dávají $x$ splňující (1)–(3) a podle předchozího odstavce
+  i každé přípustné $x$ je proveditelný plán. Účelová funkce je zisk přijatých zakázek; optima se shodují.
+
+
+  "Velikost.".notion Proměnných $\sum_j|T_j|\le|J|\cdot H$; omezení $|J|+2H$. Model je časově indexovaný, tedy
+  pseudopolynomiální v $H$.
+
+
+  "Malá instance.".notion $H=6$, $K=2$; zakázky ($p_j$, okno $[r_j,d_j]$, zisk): $A$ $(2,[1,3],4)$,
+  $B$ $(3,[1,4],5)$, $C$ $(2,[2,4],3)$, $D$ $(1,[3,3],2)$, $E$ $(2,[4,6],4)$, $F$ $(3,[3,6],6)$; jeřáb potřebují
+  $A,C,E$. Program má $11$ proměnných a $6+12=18$ omezení. Všechny zakázky dohromady trvají $13>2\cdot6$ dní, takže
+  aspoň jednu je třeba odmítnout; odmítnutí nejlevnější $D$ stačí, "optimum je $22$".notion (řešič i hrubá síla).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-03
+      options: 'x=0.9cm,y=0.6cm'
+
+      \foreach \d in {1,...,6} \node[font=\scriptsize] at (\d-0.5,6.7) {\d};
+      \node[font=\scriptsize,anchor=east] at (-0.2,6.7) {den};
+      \foreach \j/\r/\dd/\s/\p/\c/\y in {A/1/3/1/2/defc/6,B/1/4/1/3/exc/5,C/2/4/3/2/defc/4,D/3/3/0/0/none/3,E/4/6/5/2/defc/2,F/3/6/4/3/exc/1} {
+        \node[font=\scriptsize,anchor=east] at (-0.2,\y) {$\j$};
+        \fill[black!8] (\r-1,\y-0.35) rectangle (\dd,\y+0.35);
+        \draw[black!35] (\r-1,\y-0.35) rectangle (\dd,\y+0.35);
+        \ifnum\p>0 \draw[fill=\c!35,draw=\c!80!black] (\s-1+0.05,\y-0.25) rectangle (\s-1+\p-0.05,\y+0.25); \fi}
+      \node[font=\scriptsize,anchor=west,text=rej] at (3.1,3) {odmítnuta};
+      \node[font=\scriptsize,anchor=west] at (6.2,6) {jeřáb};
+      \node[font=\scriptsize,anchor=west] at (6.2,4) {jeřáb};
+      \node[font=\scriptsize,anchor=west] at (6.2,2) {jeřáb};
+
+  Šedě okna $[r_j,d_j]$, barevně zvolené běhy (modře četa s jeřábem, zeleně druhá četa). "Všimni si:".emphasize
+  $A,C,E$ obsadí jeřáb na všech šest dní, druhá četa stihne $B$ a $F$, na $D$ už v den 3 nezbývá nikdo.
+
+
+.Exercise:
+  title: 'Testová úloha 3.9 [6 bodů]'
+  label: tu-3-9
+
+  Dílna vyrábí $n$ zakázek $J$ na lince $m$ strojů $1,\dots,m$. Každá zakázka projde stroji v pořadí
+  $1,2,\dots,m$, na stroji $i$ trvá $p_{j,i}\in\N$ a na stroj $i+1$ smí až po dokončení na stroji $i$. Stroj
+  zpracovává najednou nejvýše jednu zakázku a bez přerušení. Zakázky jedou jako po pásu:
+  "všechny stroje je zpracují ve stejném pořadí".notion. Vše začíná v čase $0$. Cílem je
+  "minimalizovat čas dokončení poslední zakázky na stroji $m$".notion.
+
+
+  Např. pro $m=2$ a zakázky $A=(3,2)$, $B=(1,4)$, $C=(2,3)$ (doby na strojích 1 a 2) skončí pořadí $A,B,C$
+  v čase $12$, pořadí $B,C,A$ v čase $10$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $n$ a $m$).
+
+
+.Solution:
+
+  "Myšlenka.".notion Neindexujeme časy zakázkami, ale "pozicemi".emphasize v pořadí: o pořadí rozhodují binární
+  proměnné, časy patří $k$-té zakázce v pořadí. Pak není potřeba velké $M$.
+
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $x_{j,k}\in\{0,1\}$ pro $j\in J$, $k\in\{1,\dots,n\}$: $x_{j,k}=1$, právě když je zakázka $j$ v pořadí $k$-tá;
+
+    .item:
+
+      $C_{k,i}\ge0$ (reálné) pro $k\in\{1,\dots,n\}$, $i\in\{1,\dots,m\}$: čas dokončení $k$-té zakázky na stroji $i$.
+
+
+  Výraz $\sum_{j}p_{j,i}\,x_{j,k}$ je doba $k$-té zakázky na stroji $i$ (díky (2) je v součtu jediný nenulový
+  člen). Klademe $C_{k,0}=0$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & C_{n,m} \\
+    \text{(1)}\quad & \sum_{k=1}^{n} x_{j,k} = 1 && \forall j\in J \\
+    \text{(2)}\quad & \sum_{j\in J} x_{j,k} = 1 && \forall k \\
+    \text{(3)}\quad & C_{k,i} \ge C_{k,i-1} + \sum_{j\in J} p_{j,i}\,x_{j,k} && \forall k,\ \forall i \\
+    \text{(4)}\quad & C_{k,i} \ge C_{k-1,i} + \sum_{j\in J} p_{j,i}\,x_{j,k} && \forall k\ge2,\ \forall i \\
+    \text{(5)}\quad & x_{j,k}\in\{0,1\},\ C_{k,i}\ge0
+
+
+  "Co která skupina zajišťuje.".notion (1) a (2): $x$ je permutace (každá zakázka má jednu pozici, každá pozice
+  jednu zakázku); (3) $k$-tá zakázka začne na stroji $i$ až po dokončení na stroji $i-1$; (4) stroj $i$ začne
+  $k$-tou zakázku až po dokončení $(k-1)$-té; (5) obor.
+
+
+  "Správnost.".notion ($\Rightarrow$) Pro pořadí $\pi$ položme $x$ podle $\pi$ a $C_{k,i}$ rovné skutečným časům
+  rozvrhu, kde vše začíná co nejdřív: $C_{k,i}=\max(C_{k,i-1},C_{k-1,i})+p_{\pi(k),i}$; splňuje (3) a (4).
+  ($\Leftarrow$) Z přípustného řešení vezmeme pořadí z $x$ a $k$-tou zakázku pustíme na stroj $i$ v čase
+  $C_{k,i}-p_{\pi(k),i}$; podle (3) a (4) se nic nepřekrývá a pořadí strojů je dodrženo. Řetěz (4) dává
+  $C_{n,m}\ge C_{k,m}$ pro všechna $k$, takže $C_{n,m}$ je aspoň konec rozvrhu. Minimum je proto přesně optimum.
+
+
+  "Velikost.".notion Proměnných $n^2+nm$ ($n^2$ binárních); omezení $2n+nm+(n-1)m$ (plus obor).
+
+
+  "Instance ze zadání.".notion $15$ proměnných a $6+6+4=16$ omezení; optimum $10$ (hrubá síla přes všech $6$
+  pořadí: $A,B,C$ a $A,C,B$ dávají $12$, $C,\cdot,\cdot$ dává $11$, $B,A,C$ a $B,C,A$ dávají $10$).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-04
+      options: 'x=0.75cm,y=0.75cm'
+
+      \tikzset{jb/.style={draw=black!70,minimum height=5.5mm,inner sep=0pt,font=\scriptsize,anchor=west}}
+      \node[font=\scriptsize,anchor=east] at (-0.2,1) {stroj 1};
+      \node[font=\scriptsize,anchor=east] at (-0.2,0) {stroj 2};
+      \foreach \s/\p/\c/\t/\y in {0/1/defc/B/1,1/2/exc/C/1,3/3/warnc/A/1,1/4/defc/B/0,5/3/exc/C/0,8/2/warnc/A/0}
+        \node[jb,fill=\c!30,minimum width=\p*0.75cm] at (\s,\y) {$\t$};
+      \draw[black!50] (0,-0.6)--(10.5,-0.6);
+      \foreach \t in {0,...,10} {\draw[black!50] (\t,-0.6)--(\t,-0.7); \node[font=\scriptsize] at (\t,-0.95) {$\t$};}
+      \draw[rej,thick,dashed] (10,-0.6)--(10,1.5) node[above,font=\scriptsize] {$C_{3,2}=10$};
+
+  Pořadí $B,C,A$. "Všimni si:".emphasize $C_{2,2}=\max(C_{2,1},C_{1,2})+3=\max(3,5)+3=8$ – zde je aktivní omezení (4)
+  (stroj 2 je obsazený zakázkou $B$), u $C_{3,2}=\max(6,8)+2$ také.
+  "(Nad rámec přednášky:)".emphasize pro $m=2$ najde optimum Johnsonovo pravidlo v polynomiálním čase, pro $m\ge3$
+  je úloha NP-těžká.
+
+
+.Exercise:
+  title: 'Testová úloha 3.10 [6 bodů]'
+  label: tu-3-10
+
+  Dopravce obsazuje řidiči autobusové spoje jednoho dne. Je dána množina spojů $J$; spoj $j$ jede od času $a_j$
+  do $b_j$ (v minutách, $a_j<b_j$) a doba řízení je $d_j=b_j-a_j$. Je dána množina návazností
+  $N\subseteq J\times J$: $(i,j)\in N$ znamená, že řidič po spoji $i$ stihne jako další jet spoj $j$ (vždy
+  $b_i<a_j$). Každý spoj jede právě jeden řidič; řidič jede posloupnost spojů $j_1,j_2,\dots$ s
+  $(j_\ell,j_{\ell+1})\in N$ a jeho "celková doba řízení".notion $\sum_\ell d_{j_\ell}$ nesmí překročit $W$.
+  Cílem je "minimalizovat počet řidičů".notion.
+
+
+  Např. spoje $1$: 6:00–7:00, $2$: 6:30–8:00, $3$: 7:30–9:00, $4$: 8:30–10:00, $5$: 9:30–11:00, kde další spoj musí
+  odjíždět aspoň 15 minut po příjezdu, tj. $N=\{(1,3),(1,4),(1,5),(2,4),(2,5),(3,5)\}$. Pro $W=4$ h stačí dva
+  řidiči (spoje $1,3,5$ a $2,4$), pro $W=3$ h jsou potřeba tři.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje; použijete-li velké $M$, uveďte jeho hodnotu a proč stačí), účelovou
+  funkci a velikost programu (počet proměnných a omezení vzhledem k $|J|$ a $|N|$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $z_{i,j}\in\{0,1\}$ pro $(i,j)\in N$: $z_{i,j}=1$, právě když týž řidič jede spoj $j$ hned po spoji $i$;
+
+    .item:
+
+      $s_j\in\{0,1\}$ pro $j\in J$: $s_j=1$, právě když spojem $j$ řidič začíná (nový řidič);
+
+    .item:
+
+      $T_j$ (reálné) pro $j\in J$: doba řízení řidiče spoje $j$ od začátku směny až po konec spoje $j$ včetně.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{j\in J} s_j \\
+    \text{(1)}\quad & s_j + \sum_{i:\ (i,j)\in N} z_{i,j} = 1 && \forall j\in J \\
+    \text{(2)}\quad & \sum_{k:\ (j,k)\in N} z_{j,k} \le 1 && \forall j\in J \\
+    \text{(3)}\quad & T_j \ge T_i + d_j - W\,(1-z_{i,j}) && \forall (i,j)\in N \\
+    \text{(4)}\quad & d_j \le T_j \le W && \forall j\in J \\
+    \text{(5)}\quad & z_{i,j},\ s_j\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      spoj má právě jednoho předchůdce u svého řidiče, nebo jím řidič začíná;
+
+    .ditem:
+      bullet: '(2)'
+
+      po spoji jede řidič nejvýše jeden další spoj;
+
+    .ditem:
+      bullet: '(3)'
+
+      při $z_{i,j}=1$ se doba řízení sčítá: $T_j\ge T_i+d_j$. Při $z_{i,j}=0$ zní $T_j\ge T_i+d_j-W$, a protože
+      $T_i\le W$, je pravá strana nejvýše $d_j$ – omezení nic nového neříká. "Velké $M=W$ proto stačí.".notion;
+
+    .ditem:
+      bullet: '(4)'
+
+      $T_j$ je aspoň doba samotného spoje a limit $W$ platí pro každý spoj, tedy i pro poslední spoj řidiče;
+
+    .ditem:
+      bullet: '(5)'
+
+      binárnost.
+
+
+  "Správnost.".notion Podle (1) a (2) tvoří hrany se $z_{i,j}=1$ disjunktní cesty a každý spoj leží na právě
+  jedné; cyklus vzniknout nemůže, protože podél návazností časy rostou ($b_i<a_j$). Každá cesta začíná právě
+  jedním spojem se $s_j=1$, takže $\sum_j s_j$ je počet řidičů. ($\Rightarrow$) Z přípustného obsazení položíme $z$
+  podle posloupností řidičů, $s_j=1$ u prvních spojů a $T_j$ rovné součtu $d$ od začátku směny po $j$; vše platí.
+  ($\Leftarrow$) Podle (3) je podél cesty $T_{j_\ell}\ge d_{j_1}+\dots+d_{j_\ell}$ a podle (4) je to nejvýše $W$,
+  takže každý řidič dodrží limit. Optima se shodují.
+
+
+  "Velikost.".notion Proměnných $|N|+2|J|$ ($|N|+|J|$ binárních, $|J|$ reálných); omezení (1) $|J|$, (2) $|J|$,
+  (3) $|N|$, celkem $2|J|+|N|$, plus meze (4) a obor. Pro příklad ze zadání $16$ proměnných a $16$ omezení.
+
+
+  "Příklad ze zadání.".notion Celková doba řízení je $60+4\cdot90=420$ minut. Při $W=180$ dva řidiči nestačí
+  ($420>2\cdot180$) a tři ano: $1,3$ ($150$), $2,5$ ($180$), $4$ ($90$). Při $W=240$ stačí $1,3,5$ ($240$) a $2,4$
+  ($180$); jeden řidič nestačí, protože spoje $1$ a $2$ se překrývají. Optima $3$ a $2$ potvrdil řešič i hrubá síla.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-05
+      options: 'x=1.5cm,y=0.55cm'
+
+      \tikzset{jb/.style={draw=black!70,minimum height=4mm,inner sep=0pt,font=\scriptsize,anchor=west}}
+      \foreach \h in {6,...,11} {\draw[black!20] (\h-6,-0.6)--(\h-6,6.6); \node[font=\scriptsize] at (\h-6,-1.0) {\h:00};}
+      \node[font=\scriptsize,anchor=west] at (-1.1,6.3) {$W=4$ h};
+      \node[font=\scriptsize,anchor=west] at (-1.1,3.3) {$W=3$ h};
+      \foreach \a/\d/\t/\c/\y in {0/1/1/defc/5.5,1.5/1.5/3/defc/5.5,3.5/1.5/5/defc/5.5,0.5/1.5/2/exc/4.5,2.5/1.5/4/exc/4.5,
+        0/1/1/defc/2.5,1.5/1.5/3/defc/2.5,0.5/1.5/2/exc/1.5,3.5/1.5/5/exc/1.5,2.5/1.5/4/warnc/0.5}
+        \node[jb,fill=\c!30,minimum width=\d*1.5cm] at (\a,\y) {\t};
+      \foreach \y/\r in {5.5/1,4.5/2,2.5/1,1.5/2,0.5/3} \node[font=\scriptsize,anchor=east] at (-0.1,\y) {řidič \r};
+
+  Obsazení spojů pro $W=4$ h (nahoře, $2$ řidiči) a $W=3$ h (dole, $3$ řidiči); číslo v pruhu je číslo spoje.
+  "(Nad rámec přednášky:)".emphasize bez limitu $W$ je úloha pokrytí acyklického grafu cestami a řeší se
+  v polynomiálním čase párováním. S limitem $W$ je NP-těžká: když na sebe navazují všechny spoje, je to
+  $\prob{Bin Packing}$ (spoje jsou předměty velikosti $d_j$, řidiči koše kapacity $W$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.11 [6 bodů]'
+  label: tu-3-11
+
+  Přístav nakládá kontejnery $K$ na lodě $L$. Kontejner $k$ váží $w_k\in\N$ tun, loď $l$ unese nejvýše
+  $W_l\in\N$ tun. Naložit kontejner $k$ na loď $l$ stojí $c_{k,l}\in\N$ (podle trasy lodi a překládky
+  v cílovém přístavu). Každý kontejner musí odplout "právě jednou".notion lodí. Kontejnery z množiny
+  $N\subseteq K$ jsou nebezpečné a na jedné lodi jich smí být "nejvýše $q$".notion. Cílem je
+  "minimalizovat celkovou cenu nakládky".notion.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|K|$ a $|L|$).
+
+
+.Solution:
+
+  "Proměnné.".notion $x_{k,l}\in\{0,1\}$ pro $k\in K$, $l\in L$: $x_{k,l}=1$, právě když kontejner $k$ odpluje
+  lodí $l$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{k\in K}\sum_{l\in L} c_{k,l}\,x_{k,l} \\
+    \text{(1)}\quad & \sum_{l\in L} x_{k,l} = 1 && \forall k\in K \\
+    \text{(2)}\quad & \sum_{k\in K} w_k\,x_{k,l} \le W_l && \forall l\in L \\
+    \text{(3)}\quad & \sum_{k\in N} x_{k,l} \le q && \forall l\in L \\
+    \text{(4)}\quad & x_{k,l}\in\{0,1\} && \forall k\in K,\ l\in L
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každý kontejner je na právě jedné lodi (rovnost, ne $\ge1$: kontejner nelze naložit dvakrát);
+
+    .ditem:
+      bullet: '(2)'
+
+      nosnost: součet hmotností kontejnerů na lodi $l$ je nejvýše $W_l$;
+
+    .ditem:
+      bullet: '(3)'
+
+      na lodi $l$ je nejvýše $q$ nebezpečných kontejnerů (sčítáme jen přes $N$);
+
+    .ditem:
+      bullet: '(4)'
+
+      obor proměnných.
+
+
+  "Správnost.".notion Rozdělení $f\colon K\to L$ splňující nosnosti a limit $q$ odpovídá právě vektoru
+  s $x_{k,l}=1\iff f(k)=l$, který splní (1)–(4), a naopak z každého přípustného $x$ přečteme takové $f$
+  (podle (1) je to zobrazení). Díky (1) je účelová funkce přesně cena nakládky, optima se tedy shodují.
+  Nevejdou-li se kontejnery na lodě, je program nepřípustný.
+
+
+  "Velikost.".notion $|K|\cdot|L|$ proměnných a $|K|+2|L|$ omezení (bez podmínek oboru).
+
+
+  "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou přes všech $2^5$ rozdělení)".emphasize: lodě
+  $A$ ($W_A=11$) a $B$ ($W_B=10$), nebezpečné $N=\{1,2\}$, $q=1$.
+
+  .table:
+    columns: 'lccccc'
+
+    .row:
+      head: true
+
+      kontejner $k$
+
+      $1$
+
+      $2$
+
+      $3$
+
+      $4$
+
+      $5$
+
+    .row:
+
+      $w_k$
+
+      $6$
+
+      $5$
+
+      $4$
+
+      $3$
+
+      $2$
+
+    .row:
+
+      $c_{k,A}$
+
+      $2$
+
+      $1$
+
+      $3$
+
+      $2$
+
+      $4$
+
+    .row:
+
+      $c_{k,B}$
+
+      $4$
+
+      $3$
+
+      $1$
+
+      $2$
+
+      $1$
+
+  Program má $10$ proměnných a $5+4=9$ omezení. Bez omezení (3) by bylo optimum $7$: na $A$ kontejnery $1,2$
+  ($11$ t), na $B$ ostatní. Oba nebezpečné kontejnery by ale byly na jedné lodi; s $q=1$ je optimum $11$:
+  na $A$ kontejnery $1,3$ ($10$ t, cena $5$), na $B$ kontejnery $2,4,5$ ($10$ t, cena $6$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.12 [6 bodů]'
+  label: tu-3-12
+
+  Truhlárna plánuje týdenní výrobu. Vyrábí výrobky $J$ v celých kusech; kus výrobku $j$ přinese zisk
+  $p_j\in\N$ a spotřebuje $a_{i,j}\in\N$ jednotek zdroje $i\in I$ (dřevo, hodiny práce, …). Zdroje $i$ je
+  k dispozici $b_i\in\N$ jednotek a každý výrobek spotřebuje aspoň jeden zdroj ($a_{i,j}\ge1$ pro nějaké $i$).
+  Kvůli seřízení strojů platí: vyrábí-li se výrobek $j$, musí se ho vyrobit "aspoň $\ell_j\ge1$ kusů".notion
+  (minimální dávka), a za týden lze vyrábět "nejvýše $k$ různých výrobků".notion. Cílem je
+  "maximalizovat zisk".notion.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje; použijete-li konstantu „velké $M$“, uveďte její hodnotu a proč stačí),
+  účelovou funkci a velikost programu (vzhledem k $|J|$ a $|I|$).
+
+
+.Solution:
+
+  "Konstanta.".notion $U_j=\min_{i:\,a_{i,j}\ge1}\lfloor b_i/a_{i,j}\rfloor$ je nejvíc kusů výrobku $j$, které
+  zdroje vůbec dovolí (každý přípustný plán má $x_j\le U_j$, protože jinak by zdroj $i$ s $a_{i,j}\ge1$ nestačil).
+
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $x_j\in\mathbb Z_{\ge0}$ pro $j\in J$: počet vyrobených kusů výrobku $j$;
+
+    .item:
+
+      $y_j\in\{0,1\}$ pro $j\in J$: $y_j=1$, právě když se výrobek $j$ vyrábí.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{j\in J} p_j\,x_j \\
+    \text{(1)}\quad & \sum_{j\in J} a_{i,j}\,x_j \le b_i && \forall i\in I \\
+    \text{(2)}\quad & x_j \le U_j\,y_j && \forall j\in J \\
+    \text{(3)}\quad & x_j \ge \ell_j\,y_j && \forall j\in J \\
+    \text{(4)}\quad & \sum_{j\in J} y_j \le k \\
+    \text{(5)}\quad & x_j\in\mathbb Z_{\ge0},\ y_j\in\{0,1\} && \forall j\in J
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      spotřeba každého zdroje nepřekročí zásobu;
+
+    .ditem:
+      bullet: '(2)'
+
+      velké $M=U_j$: nevyrábí-li se ($y_j=0$), je $x_j=0$; při $y_j=1$ nic nezakazuje, protože $x_j\le U_j$ platí
+      v každém plánu splňujícím (1);
+
+    .ditem:
+      bullet: '(3)'
+
+      minimální dávka: při $y_j=1$ je $x_j\ge\ell_j$. Spolu s (2) je $x_j\in\{0\}\cup\{\ell_j,\dots,U_j\}$
+      a $y_j=1\iff x_j\ge1$ (díky $\ell_j\ge1$);
+
+    .ditem:
+      bullet: '(4)'
+
+      nejvýše $k$ různých výrobků (díky (2), (3) je $\sum_j y_j$ přesně jejich počet);
+
+    .ditem:
+      bullet: '(5)'
+
+      celé kusy a binární indikátory.
+
+
+  "Správnost.".notion Plán splňující zadání s $y_j=[x_j>0]$ splní (1)–(5) se stejným ziskem. Naopak každé
+  přípustné řešení je podle (1)–(4) plán, který dodržuje zdroje, dávky i limit $k$. Optima se shodují.
+
+
+  "Velikost.".notion $2|J|$ proměnných, $|I|+2|J|+1$ omezení (bez podmínek oboru).
+
+
+  "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou)".emphasize: stůl, židle, police se ziskem
+  $7$, $8$, $5$; dřevo $5,3,2$ jednotek na kus ($b=36$), práce $1,4,4$ hodiny na kus ($b=24$); dávky
+  $\ell=(5,2,2)$, $k=2$. Pak $U=(7,6,6)$ a optimum je $59$: $5$ stolů a $3$ židle (dřevo $34$, práce $17$).
+  Bez minimálních dávek by bylo lepší $4$ stoly a $5$ židlí (zisk $68$), čtyři stoly jsou ale pod dávkou
+  $\ell=5$. Při $k=3$ je optimum $61$ ($5$ stolů, $2$ židle, $2$ police), při $k=1$ jen $49$ ($7$ stolů).
+
+
+.Exercise:
+  title: 'Testová úloha 3.13 [6 bodů]'
+  label: tu-3-13
+
+  Distributor otevírá regionální sklady. Je dána množina zákazníků $Z$ a množina možných lokalit $L$.
+  Otevření skladu v lokalitě $l$ stojí $f_l\in\N$ a sklad má kapacitu $Q_l\in\N$ kusů týdně. Zákazník $z$
+  odebírá $d_z\ge1$ kusů týdně a "celou dodávku dostává z jediného skladu".notion; zásobování zákazníka $z$ ze skladu
+  $l$ stojí $c_{z,l}\in\N$ týdně. Zákazník smí být obsluhován jen ze skladu ve vzdálenosti nejvýše $R$
+  (vzdálenosti $\delta_{z,l}$ jsou dány). Otevřít lze "nejvýše $k$".notion skladů. Cílem je minimalizovat
+  součet cen za otevření skladů a za zásobování.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|Z|$ a $|L|$).
+
+
+.Solution:
+
+  "Přípustné dvojice.".notion $A=\{(z,l)\in Z\times L:\delta_{z,l}\le R\}$ a $A(z)=\{l:(z,l)\in A\}$. Proměnné
+  přiřazení zavedeme jen pro dvojice z $A$, tím je podmínka dosahu splněna automaticky (ekvivalentně: všechny
+  dvojice a omezení $x_{z,l}=0$ pro $(z,l)\notin A$).
+
+
+  "Proměnné".notion (binární):
+
+  .itemize:
+
+    .item:
+
+      $y_l\in\{0,1\}$ pro $l\in L$: $y_l=1$, právě když se sklad v $l$ otevře;
+
+    .item:
+
+      $x_{z,l}\in\{0,1\}$ pro $(z,l)\in A$: $x_{z,l}=1$, právě když je zákazník $z$ zásobován ze skladu $l$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{l\in L} f_l\,y_l + \sum_{(z,l)\in A} c_{z,l}\,x_{z,l} \\
+    \text{(1)}\quad & \sum_{l\in A(z)} x_{z,l} = 1 && \forall z\in Z \\
+    \text{(2)}\quad & \sum_{z:\,(z,l)\in A} d_z\,x_{z,l} \le Q_l\,y_l && \forall l\in L \\
+    \text{(3)}\quad & \sum_{l\in L} y_l \le k \\
+    \text{(4)}\quad & x_{z,l},\ y_l\in\{0,1\}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každý zákazník má právě jeden sklad v dosahu (jediný zdroj; je-li $A(z)=\emptyset$, program je nepřípustný,
+      stejně jako úloha);
+
+    .ditem:
+      bullet: '(2)'
+
+      kapacita a zároveň propojení: zavřený sklad ($y_l=0$) nikoho nezásobuje, protože $d_z\ge1$; otevřený
+      odbaví nejvýše $Q_l$ kusů;
+
+    .ditem:
+      bullet: '(3)'
+
+      nejvýše $k$ otevřených skladů;
+
+    .ditem:
+      bullet: '(4)'
+
+      binární proměnné; jediný zdroj je právě v tom, že $x_{z,l}$ není podíl, ale $0/1$.
+
+
+  "Správnost.".notion Přípustné řešení úlohy (otevřené sklady $O$, $|O|\le k$, přiřazení $g(z)\in O$ v dosahu,
+  kapacity dodrženy) dá $y_l=[l\in O]$, $x_{z,l}=[g(z)=l]$ se stejnou cenou. Naopak z přípustného řešení programu
+  přečteme $O=\{l:y_l=1\}$ a $g(z)$ podle (1); podle (2) je $g(z)\in O$ a kapacita sedí. Cena je stejná, optima
+  se shodují (otevřený sklad bez zákazníků optimum nezvolí, pokud $f_l>0$).
+
+
+  "Velikost.".notion $|L|+|A|\le|L|+|Z|\cdot|L|$ proměnných, $|Z|+|L|+1$ omezení.
+
+
+  "Poznámka (nad rámec zadání).".notion Přidáme-li $x_{z,l}\le y_l$ pro $(z,l)\in A$, celočíselná řešení se
+  nezmění, ale LP relaxace je těsnější (silná vs. slabá formulace, oddíl
+  .reference:ch-resice-ilp-sklady-silna-vs-slaba). Oproti modelu skladů z oddílu
+  .reference:ch-resice-ilp-umisteni-skladu tu přibyla kapacita, jediný zdroj, dosah a limit $k$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.14 [6 bodů]'
+  label: tu-3-14
+
+  Rozvozová firma plánuje zítřejší výjezdy. Je dána množina zásilek $Z$ a množina vozů $V$. Zásilka $z$ váží
+  $w_z\ge1$ kg a má objem $o_z$; vůz $v$ uveze nejvýše $W_v$ kg a objem $O_v$ a jeho výjezd stojí $f_v$ (platí se
+  jen za vozy, které vyjedou). Zásilky z množiny $C\subseteq Z$ jsou chlazené a smějí jet "jen chlazeným vozem".notion
+  z množiny $V_C\subseteq V$. Dvojice zásilek z množiny $S\subseteq\binom{Z}{2}$ jdou stejnému příjemci
+  a musí jet "stejným vozem".notion. Každá zásilka jede právě jedním vozem. Cílem je minimalizovat celkovou cenu
+  výjezdů.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|Z|$, $|V|$, $|C|$
+  a $|S|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární):
+
+  .itemize:
+
+    .item:
+
+      $x_{z,v}\in\{0,1\}$ pro $z\in Z$, $v\in V$: $x_{z,v}=1$, právě když zásilka $z$ jede vozem $v$;
+
+    .item:
+
+      $y_v\in\{0,1\}$ pro $v\in V$: $y_v=1$, právě když vůz $v$ vyjede.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{v\in V} f_v\,y_v \\
+    \text{(1)}\quad & \sum_{v\in V} x_{z,v} = 1 && \forall z\in Z \\
+    \text{(2)}\quad & \sum_{z\in Z} w_z\,x_{z,v} \le W_v\,y_v && \forall v\in V \\
+    \text{(3)}\quad & \sum_{z\in Z} o_z\,x_{z,v} \le O_v\,y_v && \forall v\in V \\
+    \text{(4)}\quad & x_{z,v} = 0 && \forall z\in C,\ v\in V\setminus V_C \\
+    \text{(5)}\quad & x_{z,v} = x_{z',v} && \forall \{z,z'\}\in S,\ v\in V \\
+    \text{(6)}\quad & x_{z,v},\ y_v\in\{0,1\}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každá zásilka jede právě jedním vozem;
+
+    .ditem:
+      bullet: '(2), (3)'
+
+      nosnost a objem vozu; pravá strana $W_vy_v$ zároveň propojuje: vůz, který nevyjede, neveze nic (každá zásilka
+      má $w_z\ge1$; stačí to v jednom z omezení), a za vůz s nákladem se zaplatí $f_v$;
+
+    .ditem:
+      bullet: '(4)'
+
+      chlazená zásilka nesmí do nechlazeného vozu;
+
+    .ditem:
+      bullet: '(5)'
+
+      zásilky jednoho příjemce mají stejný vůz: pro vůz $v$ jsou obě v něm, nebo ani jedna; s (1) to dává
+      totéž přiřazení;
+
+    .ditem:
+      bullet: '(6)'
+
+      obor proměnných.
+
+
+  "Správnost.".notion Každé přípustné rozdělení zásilek do vozů s $y_v=1$ přesně u použitých vozů splní (1)–(6)
+  a hodnota je jeho cena. Naopak z přípustného řešení programu přečteme rozdělení, které dodrží všechny podmínky;
+  cena programu je aspoň cena použitých vozů a v optimu nepoužitý vůz $y_v=1$ nemá (zbytečně by se platilo
+  $f_v$). Optima se shodují.
+
+
+  "Velikost.".notion $|V|\,(|Z|+1)$ proměnných; omezení $|Z|+2|V|+|C|\cdot|V\setminus V_C|+|S|\cdot|V|$, tedy
+  $O(|V|(|Z|+|S|))$. Omezení (4) lze také vynechat a proměnné $x_{z,v}$ pro $z\in C$, $v\notin V_C$ vůbec nezavést.
+
+
+.Exercise:
+  title: 'Testová úloha 3.15 [6 bodů]'
+  label: tu-3-15
+
+  Papírna řeže mateřské role šířky $W$ na užší role $m$ typů. Typ $i$ má šířku $s_i$ a objednávka zní
+  "aspoň".emphasize na $d_i\in\N$ kusů ($d_i\ge1$ pro některé $i$). Technolog připravil seznam vzorů $P$: vzor $p$
+  znamená, že se z jedné mateřské role nařeže $a_{i,p}\in\N$ rolí typu $i$ ($\sum_i a_{i,p}s_i\le W$, každý vzor
+  obsahuje aspoň jednu roli). Každá rozřezaná mateřská role stojí $c\ge1$. Každý vzor, který se použije aspoň
+  jednou, vyžaduje jedno "přestavení nožů".notion za cenu $s$ a za směnu lze stihnout nejvýše $K$ přestavení.
+  Cílem je minimalizovat celkovou cenu (role a přestavení).
+
+
+  Například pro $W=100$, šířky $45,30,20$, objednávku $5,9,6$, $c=10$ a $s=15$ stojí nejlevnější plán $100$:
+  dvakrát vzor $30+30+20+20$ a pětkrát vzor $45+30+20$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje; použijete-li konstantu „velké $M$“, uveďte její hodnotu a proč stačí),
+  účelovou funkci a velikost programu (vzhledem k $m$ a $|P|$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $x_p\in\mathbb Z_{\ge0}$ pro $p\in P$: kolik mateřských rolí se rozřeže vzorem $p$;
+
+    .item:
+
+      $y_p\in\{0,1\}$ pro $p\in P$: $y_p=1$, právě když se vzor $p$ použije (zaplatí se přestavení).
+
+
+  "Účelová funkce a omezení".notion ($D=\max_i d_i$):
+
+  .align:
+
+    \min\ & c\sum_{p\in P} x_p + s\sum_{p\in P} y_p \\
+    \text{(1)}\quad & \sum_{p\in P} a_{i,p}\,x_p \ge d_i && \forall i=1,\dots,m \\
+    \text{(2)}\quad & x_p \le D\,y_p && \forall p\in P \\
+    \text{(3)}\quad & \sum_{p\in P} y_p \le K \\
+    \text{(4)}\quad & x_p\in\mathbb Z_{\ge0},\ y_p\in\{0,1\} && \forall p\in P
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      objednávka typu $i$ je splněna (nadbytek je dovolen);
+
+    .ditem:
+      bullet: '(2)'
+
+      propojení: nepoužitý vzor ($y_p=0$) nesmí řezat; použitý vzor zaplatí přestavení $s$;
+
+    .ditem:
+      bullet: '(3)'
+
+      nejvýše $K$ přestavení, tj. nejvýše $K$ různých vzorů;
+
+    .ditem:
+      bullet: '(4)'
+
+      celé počty rolí, binární indikátory.
+
+
+  "Proč stačí $M=D$.".notion Mez $x_p\le D$ sice neplatí pro každý přípustný plán, ale pro každý optimální: kdyby
+  $x_p>D$, pak každý typ $i$ s $a_{i,p}\ge1$ dostane už ze vzoru $p$ aspoň $x_p-1\ge D\ge d_i$ kusů i po ubrání jedné
+  role. Plán s $x_p-1$ je tedy přípustný a o $c\ge1$ levnější. Mez proto optimum nezmění. (Funguje i jakékoli větší
+  $M$, např. $\sum_i d_i$.)
+
+
+  "Správnost.".notion Plán (kolikrát který vzor) se stejnou cenou odpovídá řešení s $y_p=[x_p>0]$; (3) je pak
+  přesně limit přestavení. Naopak z přípustného řešení programu přečteme plán, který objednávku splní a použije
+  nejvýše $K$ vzorů, a cena programu je aspoň jeho cena (rovnost v optimu, kde zbytečné $y_p=1$ není).
+
+
+  "Velikost.".notion $2|P|$ proměnných, $m+|P|+1$ omezení.
+
+
+  "Příklad ze zadání".notion "(ověřeno hrubou silou)".emphasize: maximálních vzorů pro šířky $45,30,20$ je sedm.
+  Celková šířka objednávky je $5\cdot45+9\cdot30+6\cdot20=615$, takže potřebujeme aspoň $7$ rolí. Jediný vzor
+  nestačí na $7$ rolí; nejlepší jednovzorový plán je $9\times(45{+}30{+}20)$ za $9\cdot10+15=105$. Plán
+  na obrázku má $7$ rolí a $2$ vzory, tedy $70+30=100$, a to je optimum (pro $K\ge2$). Bez přestavení ($s=0$) by
+  stačilo také $7$ rolí, ale s třemi vzory.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-20
+      options: 'x=0.06cm,y=0.6cm'
+
+      % vzor 1: 30+30+20+20 (2x), vzor 2: 45+30+20 (+5 odpad) (5x)
+      \foreach \x/\w/\c/\t in {0/30/defc!25/30,30/30/defc!25/30,60/20/acc!30/20,80/20/acc!30/20}
+        \draw[fill=\c] (\x,0) rectangle ++(\w,1) node[midway,font=\small] {$\t$};
+      \foreach \x/\w/\c/\t in {0/45/warnc!25/45,45/30/defc!25/30,75/20/acc!30/20}
+        \draw[fill=\c] (\x,-1.6) rectangle ++(\w,1) node[midway,font=\small] {$\t$};
+      \draw[pattern=north east lines,pattern color=black!40] (95,-1.6) rectangle (100,-0.6);
+      \node[anchor=west,font=\small] at (103,0.5) {$\times 2$};
+      \node[anchor=west,font=\small] at (103,-1.1) {$\times 5$};
+      \node[anchor=east,font=\small] at (-3,0.5) {vzor $p_1$};
+      \node[anchor=east,font=\small] at (-3,-1.1) {vzor $p_2$};
+      \draw[|-|,black!60] (0,-2.2) -- node[below,font=\scriptsize] {$W=100$} (100,-2.2);
+
+  Dva použité vzory: $2+5=7$ rolí dá $5$ kusů šířky $45$, $2\cdot2+5=9$ kusů šířky $30$ a $2\cdot2+5=9\ge6$ kusů
+  šířky $20$. "Všimni si:".emphasize přestavení nutí šetřit vzory, i když nějaká role zůstane navíc.
+
+
+.Exercise:
+  title: 'Testová úloha 3.16 [6 bodů]'
+  label: tu-3-16
+
+  Po povodni je silniční síť dána orientovaným grafem $G=(V,A)$. Z humanitárního skladu $s\in V$ se mají vozit
+  zásoby do města $t\in V$. Úsek $a\in A$ zvládne nejvýše $u_a\in\N$ kamionů za den. Úseky z množiny $D\subseteq A$
+  jsou poškozené a "neprůjezdné".notion; oprava úseku $a\in D$ stojí $r_a\in\N$ a na opravy je rozpočet $B$.
+  V ostatních křižovatkách se kamiony nehromadí (kolik jich přijede, tolik odjede). Cílem je zvolit opravy
+  a trasy tak, aby do $t$ denně dorazilo "co nejvíce kamionů".notion.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|V|$, $|A|$ a $|D|$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $f_a\in\mathbb Z_{\ge0}$ pro $a\in A$: počet kamionů za den po úseku $a$ (tok);
+
+    .item:
+
+      $z_a\in\{0,1\}$ pro $a\in D$: $z_a=1$, právě když se poškozený úsek $a$ opraví.
+
+
+  Značení: $\delta^+(v)$ jsou úseky z $v$ ven, $\delta^-(v)$ úseky do $v$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{a\in\delta^+(s)} f_a - \sum_{a\in\delta^-(s)} f_a \\
+    \text{(1)}\quad & \sum_{a\in\delta^-(v)} f_a = \sum_{a\in\delta^+(v)} f_a && \forall v\in V\setminus\{s,t\} \\
+    \text{(2)}\quad & f_a \le u_a && \forall a\in A\setminus D \\
+    \text{(3)}\quad & f_a \le u_a\,z_a && \forall a\in D \\
+    \text{(4)}\quad & \sum_{a\in D} r_a\,z_a \le B \\
+    \text{(5)}\quad & f_a\in\mathbb Z_{\ge0},\ z_a\in\{0,1\}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      zachování toku: v křižovatce se kamiony nehromadí ani neberou odnikud;
+
+    .ditem:
+      bullet: '(2)'
+
+      kapacita nepoškozeného úseku;
+
+    .ditem:
+      bullet: '(3)'
+
+      propojení s opravou: neopravený úsek ($z_a=0$) je neprůjezdný, opravený má kapacitu $u_a$;
+
+    .ditem:
+      bullet: '(4)'
+
+      opravy se vejdou do rozpočtu;
+
+    .ditem:
+      bullet: '(5)'
+
+      celé počty kamionů, binární rozhodnutí o opravě.
+
+
+  "Účelová funkce".notion je čistý odtok ze skladu $s$; podle (1) se rovná čistému přítoku do $t$, tedy počtu
+  kamionů, které denně dorazí.
+
+
+  "Správnost.".notion Volba oprav v rozpočtu spolu s celočíselným tokem na průjezdných úsecích dá přípustné řešení
+  se stejnou hodnotou a naopak: z $z$ přečteme opravy (rozpočet podle (4)) a $f$ je podle (1)–(3) tok, který jezdí
+  jen po průjezdných úsecích. Optima se shodují.
+
+
+  "Velikost.".notion $|A|+|D|$ proměnných; $(|V|-2)+|A|+1$ omezení ((2) a (3) dohromady $|A|$).
+
+
+  "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou přes všechny volby oprav)".emphasize: čísla
+  u úseků jsou kapacity, čárkované úseky jsou poškozené s cenou opravy $r$, rozpočet $B=5$.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-21
+      options: 'x=1.6cm,y=1.2cm'
+
+      \node[vsel] (s) at (0,0) {$s$};
+      \node[v] (a) at (1.5,1) {$a$};
+      \node[v] (b) at (1.5,-1) {$b$};
+      \node[v] (c) at (3,0) {$c$};
+      \node[vsel] (t) at (4.5,0) {$t$};
+      \draw[->,e] (s) -- node[wt,above left] {$5$} (a);
+      \draw[->,e] (a) -- node[wt,right] {$2$} (b);
+      \draw[->,e] (a) -- node[wt,above] {$3$} (c);
+      \draw[->,e] (b) -- node[wt,above] {$3$} (c);
+      \draw[->,e] (c) -- node[wt,above] {$4$} (t);
+      \draw[->,ebad] (s) -- node[wt,below left] {$4$, $r{=}3$} (b);
+      \draw[->,ebad] (a) to[bend left=35] node[wt,above right] {$3$, $r{=}4$} (t);
+      \draw[->,ebad] (b) to[bend right=35] node[wt,below right] {$3$, $r{=}2$} (t);
+
+  Bez oprav dorazí $4$ kamiony (vše vede přes úsek $c\to t$ s kapacitou $4$). S rozpočtem $B=5$ je nejlepší
+  opravit $s\to b$ a $b\to t$ ($3+2=5$): pak dorazí $7$ kamionů, např. $s\to b\to t$ ($3$) a $s\to a\to c\to t$
+  ($3$), $s\to b\to c\to t$ ($1$). Víc nejde: do $t$ vedou průjezdné úseky $c\to t$ a $b\to t$ s kapacitou
+  $4+3=7$. Oprava $a\to t$ ($r=4$) by se s žádnou další do rozpočtu nevešla a dá jen $5$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.17 [6 bodů]'
+  label: tu-3-17
+
+  Firma rozhoduje, které díly vyrobí sama a které koupí. Položky $I=F\cup K$ jsou finální výrobky $F$ a díly $K$.
+  "Kusovník".notion říká, že na výrobu jednoho kusu položky $j$ se spotřebuje $n_{j,i}\in\N$ kusů položky $i$
+  (kusovník je bez cyklů). Z výrobku $j\in F$ se má dodat $d_j$ kusů. Kus položky $i$ lze vyrobit za $c_i$
+  a zabere $h_i\ge1$ hodin dílny; díl $i\in K$ lze také koupit hotový za $b_i$ za kus, finální výrobek koupit
+  nelze. Dílna má $H$ hodin. Vyrábí-li se položka $i$ (aspoň jeden kus), zaplatí se jednou přípravek za $g_i$.
+  Vyrobí a koupí se přesně tolik kusů, kolik se spotřebuje nebo dodá. Cílem je minimalizovat celkové náklady.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje; použijete-li konstantu „velké $M$“, uveďte její hodnotu a proč stačí),
+  účelovou funkci a velikost programu (vzhledem k $|I|$).
+
+
+.Solution:
+
+  "Proměnné".notion (pro $d_i:=0$ u dílů $i\in K$):
+
+  .itemize:
+
+    .item:
+
+      $x_i\in\mathbb Z_{\ge0}$ pro $i\in I$: počet vyrobených kusů položky $i$;
+
+    .item:
+
+      $z_i\in\mathbb Z_{\ge0}$ pro $i\in K$: počet koupených kusů dílu $i$;
+
+    .item:
+
+      $y_i\in\{0,1\}$ pro $i\in I$: $y_i=1$, právě když se položka $i$ vyrábí (platí se přípravek).
+
+
+  "Účelová funkce a omezení".notion ($M_i=\lfloor H/h_i\rfloor$):
+
+  .align:
+
+    \min\ & \sum_{i\in I}\bigl(c_i\,x_i+g_i\,y_i\bigr) + \sum_{i\in K} b_i\,z_i \\
+    \text{(1)}\quad & x_i = d_i + \sum_{j\in I} n_{j,i}\,x_j && \forall i\in F \\
+    \text{(2)}\quad & x_i + z_i = \sum_{j\in I} n_{j,i}\,x_j && \forall i\in K \\
+    \text{(3)}\quad & \sum_{i\in I} h_i\,x_i \le H \\
+    \text{(4)}\quad & x_i \le M_i\,y_i && \forall i\in I \\
+    \text{(5)}\quad & x_i,\ z_i\in\mathbb Z_{\ge0},\ y_i\in\{0,1\}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      finální výrobek se jen vyrábí: vyrobí se dodávka $d_i$ a co spotřebují vyšší výrobky (je-li $i$ i dílem
+      jiného výrobku);
+
+    .ditem:
+      bullet: '(2)'
+
+      bilance dílu: vyrobené a koupené kusy pokryjí přesně spotřebu podle kusovníku (vyrobených kusů $x_j$
+      nadřazených položek);
+
+    .ditem:
+      bullet: '(3)'
+
+      kapacita dílny;
+
+    .ditem:
+      bullet: '(4)'
+
+      velké $M$: nevyrábí-li se ($y_i=0$), je $x_i=0$; při $y_i=1$ nic nezakazuje, protože podle (3) a $h_i\ge1$
+      je v každém přípustném plánu $x_i\le H/h_i$;
+
+    .ditem:
+      bullet: '(5)'
+
+      celé kusy a binární indikátory.
+
+
+  "Správnost.".notion Plán (kolik se čeho vyrobí a koupí) splňující zadání s $y_i=[x_i>0]$ splní (1)–(5) a hodnota
+  účelové funkce jsou jeho náklady. Naopak přípustné řešení je plán, který dodá $d_j$, pokryje kusovník a vejde se
+  do $H$ hodin; v optimu je $y_i=1$ jen u vyráběných položek (jinak zbytečně $g_i$). Optima se shodují. Rovnosti
+  jsou lineární, protože $n_{j,i}$ jsou konstanty a $x_j$ proměnné.
+
+
+  "Velikost.".notion $2|I|+|K|\le3|I|$ proměnných, $|I|+1+|I|=2|I|+1$ omezení.
+
+
+  "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou)".emphasize: koloběžka $\mathrm{Ko}$ ($d=5$)
+  se skládá z rámu $\mathrm{R}$ a dvou kol $\mathrm{O}$, kolo ze dvou ložisek $\mathrm{L}$.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-22
+      options: 'x=1.6cm,y=1.1cm'
+
+      \node[blokd] (K) at (0,0) {koloběžka\\ $c{=}10,\ h{=}2$};
+      \node[blok] (R) at (-1.4,-1.6) {rám\\ $c{=}30,\ b{=}45$\\ $h{=}3,\ g{=}40$};
+      \node[blok] (O) at (1.4,-1.6) {kolo\\ $c{=}8,\ b{=}20$\\ $h{=}1,\ g{=}30$};
+      \node[blok] (L) at (1.4,-3.4) {ložisko\\ $c{=}2,\ b{=}4$\\ $h{=}1,\ g{=}25$};
+      \draw[flow] (R) -- node[wt,left] {$1\times$} (K);
+      \draw[flow] (O) -- node[wt,right] {$2\times$} (K);
+      \draw[flow] (L) -- node[wt,right] {$2\times$} (O);
+
+  Při $H=30$ je optimum $440$: vyrobit $5$ koloběžek ($10$ h, $50$) a $5$ rámů ($15$ h, $150+40$), koupit
+  $10$ kol ($200$). Vyrobit i kola ($10$ h, $80+30$, ložiska koupit za $80$) by ušetřilo $10$, ale potřebovalo
+  $35$ hodin; při $H=40$ je proto optimum $430$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.18 [6 bodů]'
+  label: tu-3-18
+
+  Firma plánuje investice na roky $1,\dots,T$ s počátečním kapitálem $K_0$. Projekt $j\in J$ trvá $L_j$ let;
+  je-li zahájen v roce $s$, má v roce $s+\tau$ ($\tau=0,\dots,L_j-1$) peněžní tok $a_{j,\tau}\in\mathbb Z$
+  (záporný je výdaj, kladný příjem). Každý projekt lze zahájit nejvýše jednou, nejdříve v roce $e_j$, a musí
+  skončit nejpozději v roce $T$. Co se v roce neutratí, přechází do dalšího roku (bez úroku); zůstatek na konci
+  žádného roku nesmí být záporný. Pro dvojice $(j,j')\in P$ smí být projekt $j'$ zahájen, jen když byl zahájen
+  i projekt $j$, a to až "po jeho skončení".notion. Cílem je "maximalizovat zůstatek na konci roku $T$".notion.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|J|$, $T$ a $|P|$).
+
+
+.Solution:
+
+  "Proměnné.".notion Pro projekt $j$ je $S_j=\{e_j,\dots,T-L_j+1\}$ množina možných roků zahájení.
+
+  .itemize:
+
+    .item:
+
+      $x_{j,s}\in\{0,1\}$ pro $j\in J$, $s\in S_j$: $x_{j,s}=1$, právě když projekt $j$ začne v roce $s$;
+
+    .item:
+
+      $m_t\ge0$ pro $t=1,\dots,T$: zůstatek na konci roku $t$ (konstanta $m_0:=K_0$).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & m_T \\
+    \text{(1)}\quad & \sum_{s\in S_j} x_{j,s} \le 1 && \forall j\in J \\
+    \text{(2)}\quad & m_t = m_{t-1} + \sum_{j\in J}\ \sum_{\substack{s\in S_j\\ 0\le t-s<L_j}} a_{j,t-s}\,x_{j,s} && \forall t=1,\dots,T \\
+    \text{(3)}\quad & x_{j',s'} \le \sum_{s\in S_j,\ s+L_j\le s'} x_{j,s} && \forall (j,j')\in P,\ s'\in S_{j'} \\
+    \text{(4)}\quad & x_{j,s}\in\{0,1\},\ m_t\ge0
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      projekt se zahájí nejvýše jednou; obor $S_j$ zajistí „nejdříve $e_j$“ a „skončí do $T$“;
+
+    .ditem:
+      bullet: '(2)'
+
+      bilance roku $t$: zůstatek z minulého roku plus toky všech projektů běžících v roce $t$ (projekt
+      zahájený v $s$ je v roce $t$ ve svém $(t-s)$-tém roce);
+
+    .ditem:
+      bullet: '(3)'
+
+      návaznost: začne-li $j'$ v roce $s'$, musí $j$ začít v některém roce $s$, kdy skončí ($s+L_j-1$) před $s'$;
+      podle (1) je pravá strana $0$ nebo $1$;
+
+    .ditem:
+      bullet: '(4)'
+
+      binární rozhodnutí; $m_t\ge0$ je zákaz záporného zůstatku.
+
+
+  "Správnost.".notion Plán (rok zahájení nebo „nezahájit“ pro každý projekt) splňující zadání dá $x_{j,s}=1$ právě
+  pro zvolené roky a $m_t$ spočtené podle (2) jsou skutečné zůstatky, tedy $\ge0$. Naopak z přípustného $x$
+  přečteme plán; (2) určí zůstatky jednoznačně, (4) zaručí, že nejsou záporné, (3) návaznost. Hodnota $m_T$ je
+  v obou směrech stejná.
+
+
+  "Velikost.".notion Nejvýše $|J|\cdot T+T$ proměnných; omezení $|J|+T+\sum_{(j,j')\in P}|S_{j'}|\le|J|+T+|P|\cdot T$.
+  Model je polynomiální v $T$ (horizont je zadán výčtem roků).
+
+
+  "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou)".emphasize: $T=4$, $K_0=8$, tři dvouleté projekty
+  s $e_j=1$ a toky $A:(-9,10)$, $B:(-7,9)$, $C:(-7,13)$. Bez návazností je optimum $17$: $B$ v roce 1, $A$ v roce 2,
+  $C$ v roce 3, zůstatky $1,1,4,17$. S $P=\{(A,C)\}$ je optimum $11$: $A$ nemůže začít v roce 1 ($9>8$), skončí
+  nejdříve v roce 3 a $C$ by musel začít v roce 4 a nestihl by skončit.
+
+
+.Exercise:
+  title: 'Testová úloha 3.19 [6 bodů]'
+  label: tu-3-19
+
+  Výrobce má továrny $F$; továrna $f$ vyrobí nejvýše $P_f$ kusů. Zboží jde z továren přes regionální sklady
+  k zákazníkům $Z$ (přímo z továrny k zákazníkovi nelze). Zákazník $z$ potřebuje $d_z\ge1$ kusů a dostává je
+  "celé z jediného skladu".notion. Sklad lze postavit v lokalitách $W$, a to v jedné z velikostí $\Sigma$ (např.
+  malý, velký): sklad velikosti $\sigma$ přepraví nejvýše $Q_\sigma$ kusů, postavit ho v lokalitě $w$ stojí
+  $g_{w,\sigma}$ a v jedné lokalitě je nejvýše jeden sklad. Doprava kusu z továrny $f$ do skladu $w$ stojí
+  $c_{f,w}$, ze skladu $w$ k zákazníkovi $z$ stojí $c'_{w,z}$. Cílem je minimalizovat náklady na stavbu
+  a dopravu.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|F|$, $|W|$, $|Z|$
+  a $|\Sigma|$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $y_{w,\sigma}\in\{0,1\}$: v lokalitě $w$ stojí sklad velikosti $\sigma$;
+
+    .item:
+
+      $x_{w,z}\in\{0,1\}$: zákazník $z$ je zásobován ze skladu $w$;
+
+    .item:
+
+      $u_{f,w}\in\mathbb Z_{\ge0}$: počet kusů převezených z továrny $f$ do skladu $w$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{w,\sigma} g_{w,\sigma}\,y_{w,\sigma} + \sum_{f,w} c_{f,w}\,u_{f,w} + \sum_{w,z} c'_{w,z}\,d_z\,x_{w,z} \\
+    \text{(1)}\quad & \sum_{\sigma\in\Sigma} y_{w,\sigma} \le 1 && \forall w\in W \\
+    \text{(2)}\quad & \sum_{w\in W} u_{f,w} \le P_f && \forall f\in F \\
+    \text{(3)}\quad & \sum_{w\in W} x_{w,z} = 1 && \forall z\in Z \\
+    \text{(4)}\quad & \sum_{f\in F} u_{f,w} = \sum_{z\in Z} d_z\,x_{w,z} && \forall w\in W \\
+    \text{(5)}\quad & \sum_{z\in Z} d_z\,x_{w,z} \le \sum_{\sigma\in\Sigma} Q_\sigma\,y_{w,\sigma} && \forall w\in W \\
+    \text{(6)}\quad & y_{w,\sigma},\ x_{w,z}\in\{0,1\},\ u_{f,w}\in\mathbb Z_{\ge0}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      v lokalitě nejvýše jeden sklad jedné velikosti;
+
+    .ditem:
+      bullet: '(2)'
+
+      kapacita továrny;
+
+    .ditem:
+      bullet: '(3)'
+
+      každý zákazník má právě jeden sklad;
+
+    .ditem:
+      bullet: '(4)'
+
+      bilance skladu: co do skladu přiveze, to se rozveze jeho zákazníkům (nic se nehromadí);
+
+    .ditem:
+      bullet: '(5)'
+
+      průchodnost a propojení: díky (1) je pravá strana $Q_\sigma$ postaveného skladu, nebo $0$, když sklad
+      nestojí; pak (protože $d_z\ge1$) k němu není přiřazen nikdo a podle (4) do něj nic nejede;
+
+    .ditem:
+      bullet: '(6)'
+
+      obory; jediný zdroj je binárnost $x_{w,z}$, množství ze skladu k $z$ je pak $d_zx_{w,z}$.
+
+
+  "Účelová funkce".notion: stavba, doprava z továren a doprava k zákazníkům ($d_z$ kusů po ceně $c'_{w,z}$,
+  pokud $x_{w,z}=1$).
+
+
+  "Správnost.".notion Řešení úlohy (velikosti skladů, přiřazení zákazníků, převozy z továren) splní (1)–(6) se
+  stejnou cenou. Naopak z přípustného řešení přečteme sklady podle $y$, přiřazení podle (3) a převozy $u$; (4) a (5)
+  zaručí, že přiřazený sklad stojí, má dost průchodnosti a dostane přesně potřebné zboží, (2) kapacity továren.
+  Optima se shodují (zbytečně postavený sklad optimum nezvolí, je-li $g_{w,\sigma}>0$).
+
+
+  "Velikost.".notion $|W|\,|\Sigma|+|W|\,|Z|+|F|\,|W|$ proměnných; omezení $|W|+|F|+|Z|+|W|+|W|=3|W|+|F|+|Z|$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.20 [6 bodů]'
+  label: tu-3-20
+
+  Dopravce navrhuje síť pravidelných linek. Je dán orientovaný graf $G=(V,A)$ možných linek. Zřízení linky
+  $a\in A$ stojí $g_a$ (fixně za týden), linka převeze nejvýše $u_a$ palet týdně a převoz jedné palety po ní stojí
+  $c_a$. Dále je dáno $K$ zakázek: zakázka $k=1,\dots,K$ potřebuje týdně převézt $q_k\in\N$ palet z vrcholu $s_k$
+  do vrcholu $t_k\ne s_k$. Zakázku lze rozdělit na více tras a palety různých zakázek "sdílejí".emphasize
+  kapacitu linek. Po nezřízené lince nejede nic. Cílem je minimalizovat cenu zřízení linek a převozu.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (vzhledem k $|V|$, $|A|$ a $K$).
+
+
+.Solution:
+
+  "Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $y_a\in\{0,1\}$ pro $a\in A$: linka $a$ se zřídí;
+
+    .item:
+
+      $f^k_a\in\mathbb Z_{\ge0}$ pro $k=1,\dots,K$, $a\in A$: kolik palet zakázky $k$ jede po lince $a$ (jeden tok
+      pro každou zakázku, „komoditu“).
+
+
+  "Účelová funkce a omezení".notion ($b^k_v=q_k$ pro $v=s_k$, $b^k_v=-q_k$ pro $v=t_k$, jinak $0$):
+
+  .align:
+
+    \min\ & \sum_{a\in A} g_a\,y_a + \sum_{k=1}^{K}\sum_{a\in A} c_a\,f^k_a \\
+    \text{(1)}\quad & \sum_{a\in\delta^+(v)} f^k_a - \sum_{a\in\delta^-(v)} f^k_a = b^k_v && \forall k,\ \forall v\in V \\
+    \text{(2)}\quad & \sum_{k=1}^{K} f^k_a \le u_a\,y_a && \forall a\in A \\
+    \text{(3)}\quad & f^k_a\in\mathbb Z_{\ge0},\ y_a\in\{0,1\}
+
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      zachování toku zvlášť pro každou zakázku: z $s_k$ odjede o $q_k$ palet víc, než přijede, do $t_k$ přijede
+      o $q_k$ víc, jinde se nic neztratí ani nepřibude. Palety zakázek se nesmějí „prohodit“, proto tok pro každou
+      zakázku zvlášť;
+
+    .ditem:
+      bullet: '(2)'
+
+      sdílená kapacita linky a propojení: po nezřízené lince ($y_a=0$) nejede nic, zřízená převeze dohromady
+      nejvýše $u_a$;
+
+    .ditem:
+      bullet: '(3)'
+
+      celé palety, binární zřízení.
+
+
+  "Správnost.".notion Návrh sítě s rozdělením zakázek na trasy dá $y_a=1$ u zřízených linek a $f^k_a$ jako počet
+  palet zakázky $k$ na $a$; splní (1)–(3) se stejnou cenou. Naopak z přípustného řešení přečteme zřízené linky
+  a pro každou zakázku tok velikosti $q_k$ z $s_k$ do $t_k$, který se rozloží na trasy (případné cykly v toku jen
+  zvyšují cenu, v optimu je při $c_a\ge0$ lze odebrat). Optima se shodují.
+
+
+  "Velikost.".notion $|A|+K|A|=(K+1)|A|$ proměnných; omezení $K|V|+|A|$ (jedno omezení (1) pro každou zakázku je
+  závislé na ostatních a lze ho vynechat).
+
+
+  "Poznámka (nad rámec zadání).".notion Omezení $f^k_a\le q_k\,y_a$ ($K|A|$ dalších) celočíselná řešení nezmění,
+  ale LP relaxaci výrazně zpřísní: bez nich stačí v relaxaci $y_a=\sum_kf^k_a/u_a$, tedy jen zlomek fixní ceny
+  (srovnej silnou a slabou formulaci skladů v oddílu .reference:ch-resice-ilp-sklady-silna-vs-slaba).
+
+
+  "Malá instance".notion "(ověřeno hrubou silou přes všech $2^6$ množin linek)".emphasize: všechny linky mají
+  $u_a=4$ a $c_a=1$, fixní ceny jsou u hran. Zakázky: $a\to c$ ($3$ palety), $b\to d$ ($2$), $a\to d$ ($1$).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-23
+      options: 'x=1.5cm,y=1.1cm'
+
+      \node[v] (a) at (0,1) {$a$};
+      \node[v] (b) at (0,-1) {$b$};
+      \node[vsel] (h) at (1.8,0) {$h$};
+      \node[v] (c) at (3.6,1) {$c$};
+      \node[v] (d) at (3.6,-1) {$d$};
+      \draw[->,esel] (a) -- node[wt,above] {$4$} (h);
+      \draw[->,esel] (b) -- node[wt,below] {$4$} (h);
+      \draw[->,esel] (h) -- node[wt,above] {$4$} (c);
+      \draw[->,esel] (h) -- node[wt,below] {$4$} (d);
+      \draw[->,e,dashed] (a) to[bend left=30] node[wt,above] {$8$} (c);
+      \draw[->,e,dashed] (b) to[bend right=30] node[wt,below] {$8$} (d);
+
+  Optimum je $28$: zřídit čtyři linky přes překladiště $h$ (fixně $16$), všechny palety jedou dvě linky
+  ($6\cdot2=12$); po $a\to h$ jedou $4$ palety, kapacita je vyčerpaná. Kdyby nebyla zakázka $a\to d$, vyplatily by
+  se přímé linky $a\to c$, $b\to d$ (čárkovaně): $16+5=21$. "Všimni si:".emphasize fixní cenu linky přes $h$
+  sdílejí různé zakázky, a proto se vyplatí až od určitého objemu.
+
+
+.Exercise:
+  title: 'Testová úloha 3.21 [6 bodů]'
+  label: tu-3-21
+
+  Pořadatelé turnaje plánují exhibiční zápasy. Je dána množina hráčů $V$ a množina možných zápasů
+  $E\subseteq\binom V2$ (zakázané dvojice v $E$ prostě nejsou). Zápas $e\in E$ přinese divákům užitek $a_e\in\N$.
+  Hráč $v$ se kvůli sílám smí zúčastnit nejvýše $b_v\in\N$ zápasů. Zápasy z množiny $P\subseteq E$ jsou povinné
+  (smluvní závazky) a musejí se odehrát. Cílem je "maximalizovat součet užitků".notion odehraných zápasů.
+
+
+  Např. pro $V=\{A,B,C,D\}$, všechny dvojice v $E$, $b_A=b_D=2$, $b_B=b_C=1$, užitky $a_{AB}=5$, $a_{AC}=4$, $a_{AD}=3$, $a_{BC}=2$, $a_{BD}=6$, $a_{CD}=4$ a
+  $P=\{\{A,B\}\}$: hráč $B$ už
+  svůj jediný zápas odehraje s $A$ a nesmí hrát $B$–$D$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$, $|E|$ a $|P|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_e\in\{0,1\}$ pro $e\in E$: $x_e=1$, právě když se zápas $e$ odehraje.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{e\in E} a_e\,x_e \\
+    \text{(1)}\quad & \sum_{e\in E,\ v\in e} x_e \le b_v && \forall v\in V \\
+    \text{(2)}\quad & x_e = 1 && \forall e\in P \\
+    \text{(3)}\quad & x_e\in\{0,1\} && \forall e\in E
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      kapacita hráčů: z odehraných zápasů, které hráče $v$ obsahují, je nejvýše $b_v$;
+
+    .ditem:
+      bullet: '(2)'
+
+      povinné zápasy se hrají (proměnnou lze také rovnou nahradit jedničkou);
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Množiny zápasů $S\subseteq E$ s $P\subseteq S$ a nejvýše $b_v$ zápasy na hráče odpovídají
+  přesně vektorům $x$ splňujícím (1)–(3), kde $x_e=1\iff e\in S$. Účelová funkce je $\sum_{e\in S}a_e$.
+
+
+  "Velikost.".notion Proměnných $|E|$, omezení (1) $|V|$ a (2) $|P|$, celkem $|V|+|P|$ omezení. Např. pro čtyři hráče
+  a šest dvojic: $6$ proměnných a $4+1=5$ omezení. Optimum je
+  $12$ (zápasy $AB,AD,CD$); bez povinného zápasu by optimum bylo $13$ ($AC,AD,BD$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.22 [6 bodů]'
+  label: tu-3-22
+
+  Klub chce z $n$ členů sítě vybrat pracovní skupinu, která bude co nejtěsněji propojená. Je dán neorientovaný graf
+  $G=(V,E)$ (hrana = členové se znají) a číslo $k\in\N$, $k\le|V|$. Hledáme množinu $S\subseteq V$ s
+  "právě $k$ vrcholy".notion, která "maximalizuje počet hran".notion grafu $G$ ležících celé uvnitř $S$.
+
+
+  Např. pro graf na obrázku a $k=4$ je nejlepší $S=\{a,b,c,d\}$, v němž leží $4$ hrany ($ab,ac,bc,cd$).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-40
+      options: 'x=1.3cm,y=1.1cm'
+
+      \draw[e] (1.0,3)--(0.5,2) (1.0,3)--(1.5,2) (0.5,2)--(1.5,2) (1.5,2)--(2.6,2) (2.6,2)--(3.1,3) (2.6,2)--(3.6,2)
+        (3.1,3)--(3.6,2) (0.5,2)--(1.0,1) (1.0,1)--(3.1,1) (3.1,1)--(3.6,2);
+      \draw[esel] (1.0,3)--(0.5,2) (1.0,3)--(1.5,2) (0.5,2)--(1.5,2) (1.5,2)--(2.6,2);
+      \foreach \n/\x/\y in {e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \node[v] at (\x,\y) {$\n$};
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2} \node[vsel] at (\x,\y) {$\n$};
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$ a $|E|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_v\in\{0,1\}$ pro $v\in V$: $x_v=1$, právě když $v\in S$; $y_e\in\{0,1\}$ pro $e\in E$:
+  $y_e=1$ znamená „hrana $e$ leží uvnitř $S$“ (v optimu přesně tehdy, viz níže).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{e\in E} y_e \\
+    \text{(1)}\quad & \sum_{v\in V} x_v = k \\
+    \text{(2)}\quad & y_{uv} \le x_u,\quad y_{uv}\le x_v && \forall \{u,v\}\in E \\
+    \text{(3)}\quad & x_v,\,y_e\in\{0,1\} && \forall v\in V,\ \forall e\in E
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      vybereme právě $k$ vrcholů;
+
+    .ditem:
+      bullet: '(2)'
+
+      hranu lze započítat ($y_e=1$) jen tehdy, jsou-li vybrané oba její konce;
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Pro dané $S$ je nejlepší volba $y_e=1$ přesně pro hrany s oběma konci v $S$: (2) jinou
+  jedničku nedovolí a maximalizace žádnou povolenou jedničku nevynechá. Hodnota je tedy počet hran uvnitř $S$ a optimum
+  je hledaná hodnota. Nerovnosti (2) stačí jen v jednom směru, protože $y_e$ chceme nahoru.
+
+
+  "Velikost.".notion Proměnných $|V|+|E|$, omezení $1+2|E|$. Pro graf z obrázku: $8+10=18$ proměnných a $1+20=21$
+  omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.23 [6 bodů]'
+  label: tu-3-23
+
+  Římský generál rozmisťuje legie po městech sítě silnic. Je dán neorientovaný graf $G=(V,E)$. Každé město
+  dostane $0$, $1$ nebo $2$ legie. Město se "0 legiemi".notion musí mít souseda se $2$ legiemi (ten
+  přispěchá na pomoc). Cílem je "minimalizovat celkový počet legií".notion.
+
+
+  Např. pro graf na obrázku stačí $4$ legie: $2$ legie v $b$ a $2$ v $f$; $b$ pokryje $a,c,g$ a $f$ pokryje $d,e,h$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-41
+      options: 'x=1.3cm,y=1.1cm'
+
+      \draw[e] (1.0,3)--(0.5,2) (1.0,3)--(1.5,2) (0.5,2)--(1.5,2) (1.5,2)--(2.6,2) (2.6,2)--(3.1,3) (2.6,2)--(3.6,2)
+        (3.1,3)--(3.6,2) (0.5,2)--(1.0,1) (1.0,1)--(3.1,1) (3.1,1)--(3.6,2);
+      \foreach \n/\x/\y in {a/1.0/3,c/1.5/2,d/2.6/2,e/3.1/3,g/1.0/1,h/3.1/1} \node[v] at (\x,\y) {$\n$};
+      \foreach \n/\x/\y in {b/0.5/2,f/3.6/2} \node[vsel] at (\x,\y) {$\n$};
+      \foreach \n/\x/\y in {b/0.5/2,f/3.6/2} \node[font=\scriptsize,anchor=south east] at (\x-0.25,\y+0.1) {$2$};
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$ a $|E|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_v\in\{0,1\}$: město $v$ má právě $1$ legii; $y_v\in\{0,1\}$: město $v$ má právě $2$
+  legie. Obě nuly znamenají $0$ legií, obě jedničky nejsou dovolené (viz (1)).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{v\in V} \bigl(x_v + 2y_v\bigr) \\
+    \text{(1)}\quad & x_v + y_v \le 1 && \forall v\in V \\
+    \text{(2)}\quad & x_v + y_v + \sum_{u\in N(v)} y_u \ge 1 && \forall v\in V \\
+    \text{(3)}\quad & x_v,\,y_v\in\{0,1\} && \forall v\in V
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      město má $0$, $1$ nebo $2$ legie, ne dvě hodnoty zároveň;
+
+    .ditem:
+      bullet: '(2)'
+
+      město $v$ je v pořádku, má-li samo aspoň jednu legii, nebo má souseda $u$ s $y_u=1$ (dvěma legiemi);
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Přiřazení $f\colon V\to\{0,1,2\}$ odpovídá vektoru $(x,y)$ s $x_v=[f(v)=1]$, $y_v=[f(v)=2]$.
+  Podmínka (2) pro $v$ s $f(v)=0$ říká, že některý soused má $f=2$, a pro $f(v)\ge1$ je splněna sama. Cena
+  $\sum f(v)=\sum(x_v+2y_v)$ je účelová funkce.
+
+
+  "Velikost.".notion Proměnných $2|V|$, omezení $2|V|$ (po $|V|$ z (1) a (2)); počet hran se projeví jen v počtu členů
+  sum (2). Pro graf z obrázku: $16$ proměnných a $16$ omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.24 [6 bodů]'
+  label: tu-3-24
+
+  Operátor staví v síti dobíjecí stanice. Je dán neorientovaný graf $G=(V,E)$: vrcholy jsou místa, hrany
+  jsou silnice. Stanice v místě $v$ stojí $c_v\in\N$ a obslouží nejvýše $k_v\in\N_0$ silnic, které z $v$
+  vedou. Každá silnice musí být obsloužena "stanicí v jednom ze svých konců".notion (a každá obsloužená
+  silnice počítá do kapacity jen jedné stanice). Cílem je "minimalizovat celkovou cenu".notion postavených stanic.
+
+
+  Např. hvězda se středem $s$, $k_s=2$, čtyřmi listy s $k=1$ a všemi cenami $1$: střed obslouží dvě silnice, zbylé
+  dvě musejí obsloužit jejich listy. Cena je $3$ (kdyby měl střed $k_s=4$, stačila by $1$).
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$ a $|E|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_v\in\{0,1\}$: v místě $v$ stojí stanice; $z_{e,v}\in\{0,1\}$ pro $e\in E$, $v\in e$:
+  silnici $e$ obsluhuje stanice v $v$ (celkem $2|E|$ proměnných).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{v\in V} c_v\,x_v \\
+    \text{(1)}\quad & z_{e,u} + z_{e,v} = 1 && \forall e=\{u,v\}\in E \\
+    \text{(2)}\quad & \sum_{e\ni v} z_{e,v} \le k_v\,x_v && \forall v\in V \\
+    \text{(3)}\quad & x_v,\,z_{e,v}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každá silnice je obsloužena právě jedním ze svých dvou konců;
+
+    .ditem:
+      bullet: '(2)'
+
+      kapacita: stanice v $v$ obslouží nejvýše $k_v$ silnic, a když $x_v=0$, neobslouží žádnou (pravá strana je $0$);
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Je-li dána množina stanic $X$ a přiřazení silnic stanicím s respektováním kapacit, položíme
+  $x_v=[v\in X]$ a $z_{e,v}=1$, když $e$ obsluhuje $v$; (1) a (2) platí. Naopak z řešení vyčteme přiřazení. Zvláštní
+  nerovnost $z_{e,v}\le x_v$ není potřeba, plyne z (2) (pro $x_v=0$ je pravá strana $0$ a $z\ge0$). Samotné pokrytí
+  $x_u+x_v\ge1$ by nestačilo, protože nehlídá kapacity.
+
+
+  "Velikost.".notion Proměnných $|V|+2|E|$, omezení $|E|+|V|$. Pro hvězdu s $4$ listy: $5+8=13$ proměnných a
+  $4+5=9$ omezení.
+
+
+.Exercise:
+  title: 'Testová úloha 3.25 [6 bodů]'
+  label: tu-3-25
+
+  Kurýr jede ze skladu $s$ do cíle $t$ po silnicích orientovaného grafu $G=(V,A)$. Každý úsek $a\in A$ má cenu
+  $c_a\in\N_0$ (mýto) a dobu jízdy $\tau_a\in\N_0$ (v hodinách). Kurýr musí dorazit nejpozději za $T$ hodin.
+  Cílem je "nejlevnější cesta z $s$ do $t$".notion, jejíž "celková doba jízdy je nejvýše $T$".notion.
+
+
+  Např. pro graf na obrázku ($c,\tau$ u hran) a $T=8$ je nejlevnější cesta $s,a,b,t$ s cenou $5$ a dobou $8$; pro
+  $T=7$ zbude jen $s,b,t$ s cenou $7$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-42
+      options: 'x=1.9cm,y=1.3cm'
+
+      \node[v] (s) at (0,1) {$s$};
+      \node[v] (a) at (1.5,2) {$a$};
+      \node[v] (b) at (1.5,0) {$b$};
+      \node[v] (t) at (3,1) {$t$};
+      \draw[->,thick,black!75] (s)--node[wt,above left]{$1,5$}(a);
+      \draw[->,thick,black!75] (a)--node[wt,above right]{$1,5$}(t);
+      \draw[->,thick,black!75] (s)--node[wt,below left]{$4,2$}(b);
+      \draw[->,thick,black!75] (b)--node[wt,below right]{$3,2$}(t);
+      \draw[->,thick,black!75] (a)--node[wt,right]{$1,1$}(b);
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$ a $|A|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_a\in\{0,1\}$ pro $a\in A$: $x_a=1$, právě když kurýr úsek $a$ použije.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{a\in A} c_a\,x_a \\
+    \text{(1)}\quad & \sum_{a\in\delta^+(v)} x_a - \sum_{a\in\delta^-(v)} x_a = b_v && \forall v\in V \\
+    \text{(2)}\quad & \sum_{a\in A} \tau_a\,x_a \le T \\
+    \text{(3)}\quad & x_a\in\{0,1\} && \forall a\in A
+
+  kde $b_s=1$, $b_t=-1$ a $b_v=0$ pro ostatní $v$ ($\delta^+(v)$, $\delta^-(v)$ jsou odchozí a příchozí úseky).
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      zachování toku: ze $s$ vyjede o jeden úsek víc, než do něj přijede, do $t$ naopak, jinde se tok zachovává;
+      jednotkový tok z $s$ do $t$ je cesta;
+
+    .ditem:
+      bullet: '(2)'
+
+      časový limit: součet dob použitých úseků je nejvýše $T$;
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Cesta z $s$ do $t$ s dobou $\le T$ dává řešení (jedničky na jejích úsecích). Naopak řešení
+  (1) se rozpadne na cestu $s\to t$ a případné cykly. Cykly mají nezáporné ceny i doby, po jejich vyhození cena ani doba
+  nevzroste. Optimum tedy dává nejlevnější cestu. Neexistuje-li cesta s dobou $\le T$, je program nepřípustný.
+
+
+  "Velikost.".notion Proměnných $|A|$, omezení $|V|+1$. Pro graf z obrázku: $5$ proměnných a $4+1=5$ omezení.
+  Průběh podle $T$:
+
+  .table:
+    columns: 'lcl'
+
+    .row:
+      head: true
+
+      $T$
+
+      cena
+
+      cesta
+
+    .row:
+
+      $3$
+
+      –
+
+      nepřípustné (nejrychlejší $s,b,t$ trvá $4$)
+
+    .row:
+
+      $4$ až $7$
+
+      $7$
+
+      $s,b,t$
+
+    .row:
+
+      $8$, $9$
+
+      $5$
+
+      $s,a,b,t$
+
+    .row:
+
+      $\ge10$
+
+      $2$
+
+      $s,a,t$
+
+
+.Exercise:
+  title: 'Testová úloha 3.26 [6 bodů]'
+  label: tu-3-26
+
+  Je dán neorientovaný graf $G=(V,E)$ a číslo $k\in\N$ (barvy jsou čísla $1,\dots,k$). Hledáme
+  "vlastní obarvení".notion $f\colon V\to\{1,\dots,k\}$ (sousední vrcholy mají různá čísla), které
+  "minimalizuje součet barev".notion $\sum_{v\in V}f(v)$. Nejde tedy o nejmenší počet barev, ale o nejmenší součet čísel.
+
+
+  Např. cesta $u$–$v$–$w$ s $k=3$: obarvení $(1,2,1)$ má součet $4$ a použije dvě barvy. Obarvení $(2,1,2)$ má součet
+  $5$. Pro graf na obrázku a $k=3$ je optimum $15$ (obrázek).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-43
+      options: 'x=1.3cm,y=1.1cm'
+
+      \draw[e] (1.0,3)--(0.5,2) (1.0,3)--(1.5,2) (0.5,2)--(1.5,2) (1.5,2)--(2.6,2) (2.6,2)--(3.1,3) (2.6,2)--(3.6,2)
+        (3.1,3)--(3.6,2) (0.5,2)--(1.0,1) (1.0,1)--(3.1,1) (3.1,1)--(3.6,2);
+      \foreach \n/\x/\y/\c in {a/1.0/3/1,b/0.5/2/2,c/1.5/2/3,d/2.6/2/1,e/3.1/3/2,f/3.6/2/3,g/1.0/1/1,h/3.1/1/2} {
+        \node[v] at (\x,\y) {$\n$};
+        \node[font=\scriptsize\bfseries,text=defc!80!black] at (\x+0.28,\y+0.28) {$\c$};}
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$, $|E|$ a $k$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{v,c}\in\{0,1\}$ pro $v\in V$, $c\in\{1,\dots,k\}$: $x_{v,c}=1$, právě když $f(v)=c$.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{v\in V}\sum_{c=1}^{k} c\cdot x_{v,c} \\
+    \text{(1)}\quad & \sum_{c=1}^{k} x_{v,c} = 1 && \forall v\in V \\
+    \text{(2)}\quad & x_{u,c} + x_{v,c} \le 1 && \forall \{u,v\}\in E,\ \forall c\in\{1,\dots,k\} \\
+    \text{(3)}\quad & x_{v,c}\in\{0,1\} && \forall v\in V,\ \forall c
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      každý vrchol má právě jednu barvu;
+
+    .ditem:
+      bullet: '(2)'
+
+      sousední vrcholy nemají stejnou barvu $c$ (pro každou barvu zvlášť);
+
+    .ditem:
+      bullet: '(3)'
+
+      binárnost.
+
+
+  "Správnost.".notion Obarvení $f$ odpovídá vektoru $x_{v,c}=[f(v)=c]$ a vlastnost (2) je přesně vlastnost
+  obarvení. Barva $c$ přispívá do účelové funkce váhou $c$, takže $\sum_{v,c}c\,x_{v,c}=\sum_vf(v)$. Počet
+  použitých barev se neminimalizuje, rozhoduje součet čísel. Stačí brát $k=\Delta(G)+1$ (každý vrchol v optimu dostane nejmenší barvu nepoužitou u sousedů, tedy nejvýše $\deg v+1$).
+
+
+  "Velikost.".notion Proměnných $|V|\,k$, omezení $|V|+|E|\,k$. Pro graf z obrázku ($8$ vrcholů, $10$ hran, $k=3$):
+  $24$ proměnných a $8+30=38$ omezení. Pro $k=2$ by program byl nepřípustný (graf obsahuje trojúhelník $abc$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.27 [6 bodů]'
+  label: tu-3-27
+
+  Studenti $A$ a mentoři $B$ ($|A|=|B|=n$) si navzájem seřadili všechny protějšky: $r_A(a,b)\in\{1,\dots,n\}$ je
+  pořadí mentora $b$ v žebříčku studenta $a$ (1 = nejlepší) a $r_B(b,a)$ pořadí studenta $a$ v žebříčku mentora $b$.
+  "Párování".notion přiřadí každému studentovi právě jednoho mentora (a naopak). Je "stabilní".notion, pokud
+  neexistuje dvojice $(a,b)$, která není spárována, ale oba by si vzájemně přáli se spárovat (student $a$ má raději
+  $b$ než svého mentora a mentor $b$ má raději $a$ než svého studenta). Cílem je najít stabilní párování, které
+  "minimalizuje součet pořadí".notion $\sum_{(a,b)\in\mu}\bigl(r_A(a,b)+r_B(b,a)\bigr)$ (spravedlivé).
+
+
+  Např. $n=3$: student $a_1$ má pořadí $b_2,b_3,b_1$; $a_2$: $b_1,b_3,b_2$; $a_3$: $b_3,b_2,b_1$. Mentor $b_1$ má
+  pořadí $a_2,a_3,a_1$; $b_2$: $a_3,a_2,a_1$; $b_3$: $a_1,a_3,a_2$.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje; stabilitu zapište lineární nerovností), účelovou funkci a velikost programu
+  (počet proměnných a omezení vzhledem k $n$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_{a,b}\in\{0,1\}$ pro $a\in A$, $b\in B$: $x_{a,b}=1$, právě když jsou $a$ a $b$ spárováni.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{a\in A}\sum_{b\in B}\bigl(r_A(a,b)+r_B(b,a)\bigr)\,x_{a,b} \\
+    \text{(1)}\quad & \sum_{b\in B} x_{a,b} = 1 && \forall a\in A \\
+    \text{(2)}\quad & \sum_{a\in A} x_{a,b} = 1 && \forall b\in B \\
+    \text{(3)}\quad & x_{a,b} + \sum_{b':\,r_A(a,b')<r_A(a,b)} x_{a,b'} + \sum_{a':\,r_B(b,a')<r_B(b,a)} x_{a',b} \ge 1 && \forall a\in A,\ \forall b\in B \\
+    \text{(4)}\quad & x_{a,b}\in\{0,1\}
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1), (2)'
+
+      párování: každý student a každý mentor je v právě jedné dvojici;
+
+    .ditem:
+      bullet: '(3)'
+
+      stabilita dvojice $(a,b)$: buď jsou spárováni ($x_{a,b}=1$), nebo má $a$ lepšího mentora než $b$
+      (druhá suma), nebo má $b$ lepšího studenta než $a$ (třetí suma). Jinak by byla $(a,b)$ blokující dvojicí;
+
+    .ditem:
+      bullet: '(4)'
+
+      binárnost.
+
+
+  "Správnost.".notion Součet v (3) je nejvýše $1$ a je $\ge1$ právě tehdy, když platí aspoň jedna ze tří možností,
+  tj. když $(a,b)$ není blokující. Přípustná řešení jsou tedy přesně stabilní párování a účelová funkce je jejich
+  součet pořadí. Stabilní párování existuje vždy (Gale–Shapley), program je tedy vždy přípustný.
+
+
+  "Velikost.".notion Proměnných $n^2$, omezení $2n+n^2$. Pro $n=3$: $9$ proměnných a $15$ omezení. Příklad má dvě
+  stabilní párování: $\{a_1b_3,a_2b_1,a_3b_2\}$ se součtem $8$ a $\{a_1b_2,a_2b_1,a_3b_3\}$ se součtem $9$. Optimum je $8$.
+  Např. pro $(a_2,b_3)$ dává (3) $x_{a_2,b_3}+x_{a_2,b_1}+x_{a_1,b_3}+x_{a_3,b_3}\ge1$ (student $a_2$ má lepšího mentora $b_1$, mentor $b_3$ má lepší studenty $a_1,a_3$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.28 [6 bodů]'
+  label: tu-3-28
+
+  Firma sestavuje projektový tým z uchazečů $U$. Uchazeč $u$ stojí $c_u\in\N$, přinese užitek $p_u\in\N$ a má
+  množinu dovedností $D_u\subseteq S$. Pro každou dovednost $s\in S$ musí v týmu být aspoň $r_s\in\N_0$ lidí,
+  kteří ji mají. Tým má rozpočet $B$ a nejvýše $H$ členů. Dvojice $K\subseteq\binom U2$ se nesnese, a proto nesmí
+  být spolu v týmu. Juniorům $J\subseteq U$ musí být v týmu někdo z jejich mentorů: junior $j$ může být přijat, jen když
+  je v týmu aspoň jeden z $M_j\subseteq U\setminus J$. Cílem je "maximalizovat součet užitků".notion týmu.
+
+
+  Např. $S=\{\text{backend},\text{frontend},\text{test}\}$ s $r=(2,1,1)$: tým bez dvou lidí s dovedností backend
+  není přípustný, a tým s juniorem Evou bez jejího mentora také ne.
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|U|$, $|S|$, $|K|$ a $|J|$).
+
+
+.Solution:
+
+  "Proměnné".notion (binární): $x_u\in\{0,1\}$ pro $u\in U$: $x_u=1$, právě když je uchazeč $u$ v týmu.
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \max\ & \sum_{u\in U} p_u\,x_u \\
+    \text{(1)}\quad & \sum_{u\in U} c_u\,x_u \le B \\
+    \text{(2)}\quad & \sum_{u\in U} x_u \le H \\
+    \text{(3)}\quad & \sum_{u:\ s\in D_u} x_u \ge r_s && \forall s\in S \\
+    \text{(4)}\quad & x_u + x_v \le 1 && \forall \{u,v\}\in K \\
+    \text{(5)}\quad & x_j \le \sum_{m\in M_j} x_m && \forall j\in J \\
+    \text{(6)}\quad & x_u\in\{0,1\} && \forall u\in U
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1), (2)'
+
+      rozpočet a velikost týmu;
+
+    .ditem:
+      bullet: '(3)'
+
+      pokrytí dovedností: dovednost $s$ má aspoň $r_s$ členů;
+
+    .ditem:
+      bullet: '(4)'
+
+      z nesnášenlivé dvojice je v týmu nejvýše jeden;
+
+    .ditem:
+      bullet: '(5)'
+
+      je-li junior v týmu ($x_j=1$), musí být pravá strana $\ge1$, tedy aspoň jeden mentor; pro $x_j=0$ je (5)
+      splněna vždy;
+
+    .ditem:
+      bullet: '(6)'
+
+      binárnost.
+
+
+  "Správnost.".notion Tým $T\subseteq U$ odpovídá $x_u=[u\in T]$; každá podmínka zadání je právě jedním
+  omezením (1)–(5). Účelová funkce je $\sum_{u\in T}p_u$.
+
+
+  "Velikost.".notion Proměnných $|U|$, omezení $2+|S|+|K|+|J|$. Příklad: Ada (5, 9, backend), Bob (4, 6, backend a test),
+  Cyril (3, 5, frontend), Dana (4, 7, frontend a test), Eva (2, 4, backend; junior, mentoři Ada, Bob), Filip (2, 3,
+  test; junior, mentor Dana), uvedeno jako (cena, užitek, dovednosti); $B=13$, $H=4$, $K=\{\{\text{Ada},\text{Dana}\}\}$.
+  Optimum je $22$: tým Bob, Cyril, Dana, Eva s cenou $4+3+4+2=13$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.29 [6 bodů]'
+  label: tu-3-29
+
+  Ve stolním turnaji hrál každý s každým. Pro $V$ (hráči, $n=|V|$) je dána množina výsledků $A\subseteq V\times V$:
+  $(u,v)\in A$ znamená, že $u$ porazil $v$, přičemž výsledek má váhu $w_a\in\N$ (jak významný byl). Chceme sestavit žebříček, tj. pořadí hráčů $\pi$ (každý hráč má jedinečnou pozici). Výsledek $(u,v)$ je
+  "překvapivý".notion, když je v pořadí $u$ až za $v$ (poražený je v žebříčku výš než vítěz). Cílem je
+  "minimalizovat součet vah překvapivých výsledků".notion.
+
+
+  Např. $A$: $A\to B$ (váha $3$), $B\to C$ ($2$), $C\to A$ ($1$), $A\to D$ ($2$), $D\to B$ ($1$), $C\to D$ ($2$), kde
+  šipka míří od vítěze k poraženému. Pořadí $C,A,D,B$ má jediný překvapivý zápas $B\to C$ s váhou $2$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-44
+      options: 'x=1.6cm,y=1.0cm'
+
+      \foreach \n/\x in {C/0,A/1,D/2,B/3} \node[v] (\n) at (\x,0) {$\n$};
+      \foreach \u/\v/\l in {C/A/1,A/D/2,D/B/1} \draw[->,thick,black!75] (\u) -- node[wt,above]{$\l$} (\v);
+      \draw[->,thick,black!75] (C) to[bend left=55] node[wt,above]{$2$} (D);
+      \draw[->,thick,black!75] (A) to[bend left=55] node[wt,above]{$3$} (B);
+      \draw[->,rej,thick,dashed] (B) to[bend left=45] node[wt,below]{$2$} (C);
+
+
+  Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $n$ a $m=|A|$). Můžete použít "velké $M$".notion; uveďte, jak ho zvolit.
+
+
+.Solution:
+
+  "Proměnné".notion: $p_v\in\{1,\dots,n\}$ celočíselná pozice hráče $v$ v pořadí; $y_a\in\{0,1\}$ pro $a\in A$:
+  $y_a=1$ znamená „výsledek $a$ smíme v pořadí porušit“ (v optimu přesně překvapivé výsledky).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{a\in A} w_a\,y_a \\
+    \text{(1)}\quad & p_v - p_u + M\,y_{(u,v)} \ge 1 && \forall (u,v)\in A \\
+    \text{(2)}\quad & 1\le p_v\le n,\ p_v\in\mathbb Z && \forall v\in V \\
+    \text{(3)}\quad & y_a\in\{0,1\} && \forall a\in A,\qquad M=n
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      pro $y_{(u,v)}=0$ musí být $p_v\ge p_u+1$, tedy $u$ je v pořadí před $v$; pro $y_{(u,v)}=1$ je nerovnost
+      splněna vždy (zrušena), protože $p_v-p_u\ge1-n$ a stačí $M=n$;
+
+    .ditem:
+      bullet: '(2), (3)'
+
+      obor proměnných.
+
+
+  "Správnost.".notion Pořadí $\pi$ dá $p_v=\pi(v)$, $y_a=1$ pro překvapivé zápasy; (1) platí. Naopak z řešení
+  (1)–(3) ponecháme zápasy s $y_a=0$: tvoří acyklický graf (po nich $p$ roste), a hodnota je váha vyhozených hran.
+  Seřazením podle $p$ (a libovolně při shodě) vznikne pořadí, ve kterém jsou překvapivé nejvýše zápasy s $y_a=1$.
+  Optimum je tedy minimální váha hran, jejichž odstraněním vznikne acyklický graf (Feedback Arc Set).
+  Menší $M$ by nefungovalo, např. $M=1$ dá v příkladu optimum $11$ místo $2$.
+
+
+  "Velikost.".notion Proměnných $n+m$, omezení $m$ (a meze). Pro příklad: $4+6=10$ proměnných a $6$ omezení. Optimum je $2$,
+  např. $p_C=1,p_A=2,p_D=3,p_B=4$, $y_{(B,C)}=1$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.30 [6 bodů]'
+  label: tu-3-30
+
+  Je dán neorientovaný graf $G=(V,E)$ s cenami hran $c_e\in\N$, množina terminálů $T\subseteq V$ a kořen $r\in T$.
+  Hledáme "Steinerův strom".notion: množinu hran $F\subseteq E$ s "nejmenší celkovou cenou".notion, která
+  "spojuje všechny terminály".notion (každé dva terminály leží v jedné komponentě grafu $(V,F)$). Může používat
+  i ostatní vrcholy.
+
+
+  Navrhněte formulaci pomocí jednokomoditního toku z kořene: z $r$ vyšlete do každého terminálu jednotku toku.
+
+
+  Např. čtyři terminály $r,t_1,t_2,t_3$ na kružnici s hranami ceny $3$ a vrchol $s$ uprostřed spojený s každým
+  z nich hranou ceny $2$: nejlevnější je hvězda přes $s$ s cenou $8$, ne tři hrany kružnice (cena $9$).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-45
+      options: 'x=1.5cm,y=1.3cm'
+
+      \node[vsel] (r) at (0,2) {$r$};
+      \node[vsel] (t1) at (2,2) {$t_1$};
+      \node[vsel] (t2) at (2,0) {$t_2$};
+      \node[vsel] (t3) at (0,0) {$t_3$};
+      \node[v] (s) at (1,1) {$s$};
+      \draw[e] (r)--node[wt,above]{$3$}(t1) (t1)--node[wt,right]{$3$}(t2) (t2)--node[wt,below]{$3$}(t3) (t3)--node[wt,left]{$3$}(r);
+      \draw[esel] (s)--(r) (s)--(t1) (s)--(t2) (s)--(t3);
+
+
+  Formulujte úlohu jako (celočíselný) lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
+  skupiny omezení napište, co zajišťuje), účelovou funkci a velikost programu (počet proměnných a omezení
+  vzhledem k $|V|$ a $|E|$).
+
+
+.Solution:
+
+  Označíme $q=|T|-1$. "Proměnné:".notion $y_e\in\{0,1\}$ pro $e\in E$: hrana $e$ je ve stromu;
+  $f_{u,v}\in\mathbb R_{\ge0}$ pro každou orientaci $(u,v)$ hrany $\{u,v\}$: tok po hraně z $u$ do $v$
+  (celkem $2|E|$ proměnných).
+
+
+  "Účelová funkce a omezení:".notion
+
+  .align:
+
+    \min\ & \sum_{e\in E} c_e\,y_e \\
+    \text{(1)}\quad & \sum_{(u,v)} f_{u,v} - \sum_{(v,w)} f_{v,w} = \begin{cases} -q & v=r \\ 1 & v\in T\setminus\{r\} \\ 0 & v\notin T\end{cases} && \forall v\in V \\
+    \text{(2)}\quad & f_{u,v}\le q\,y_{\{u,v\}},\quad f_{v,u}\le q\,y_{\{u,v\}} && \forall \{u,v\}\in E \\
+    \text{(3)}\quad & y_e\in\{0,1\},\ f\ge0
+
+
+  "Co která skupina zajišťuje.".notion
+
+  .description:
+
+    .ditem:
+      bullet: '(1)'
+
+      zachování toku: kořen vyšle $q$ jednotek, každý další terminál jednu pohltí, ostatní vrcholy tok jen předávají
+      (první suma je přítok, druhá odtok);
+
+    .ditem:
+      bullet: '(2)'
+
+      tok smí téct jen po hraně, kterou jsme koupili ($y_e=1$), a to nejvýše $q$;
+
+    .ditem:
+      bullet: '(3)'
+
+      obory.
+
+
+  "Správnost.".notion Je-li $F$ spojující terminály, pošleme každému terminálu jednotku po cestě z $r$ v $F$ a
+  dostaneme přípustný tok. Naopak z přípustného řešení tok z $r$ dosáhne každého terminálu po hranách s $y_e=1$,
+  takže ty spojují terminály. Ceny jsou kladné, optimum je strom.
+
+
+  "Velikost.".notion Proměnných $3|E|$ ($|E|$ binárních a $2|E|$ spojitých), omezení $|V|+2|E|$. Pro příklad
+  ($|V|=5$, $|E|=8$): $24$ proměnných, $5+16=21$ omezení. Optimum $8$ (hrany $sr,st_1,st_2,st_3$, toky $3$ z $r$ do $s$
+  a po $1$ do $t_i$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.31 [6 bodů]'
+  label: tu-3-31
+
+  Tabule má $r\times s$ políček ($r,s\ge2$) a každé políčko se vybarví černě, nebo bíle. "Obdélník".notion tvoří čtyři
+  políčka $(i,j),(i,j'),(i',j),(i',j')$, kde $i<i'$ a $j<j'$ (rohy obdélníka se stranami rovnoběžnými s mřížkou, nemusí
+  spolu sousedit). Obarvení je "dobré".notion, pokud žádný obdélník nemá všechny čtyři rohy téže barvy.
+
+  Např. pro $2\times2$ je dobrých $14$ obarvení (všechna kromě dvou jednobarevných) a pro $2\times3$ je dobré obarvení
+  s řádky „černá, bílá, černá“ a „bílá, černá, bílá“.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, která je splnitelná právě tehdy, když existuje dobré obarvení $r\times s$ tabule.
+      Uveďte proměnné a jejich význam, skupiny klauzulí (co která zajišťuje), dekódování a počet proměnných a klauzulí
+      vzhledem k $r$ a $s$.
+
+    .item:
+
+      Některá políčka $P$ mají předepsanou barvu. Jak formuli upravíte? Rozhodněte jednotkovou propagací, co plyne pro
+      políčko $(2,2)$ ve čtyřech řádcích a sloupcích, jsou-li černá políčka $(1,1)$, $(1,2)$ a $(2,1)$.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{i,j}$ pro $i\le r$, $j\le s$: $x_{i,j}$ je pravdivá, právě když je políčko $(i,j)$ černé.
+  Celkem $rs$ proměnných.
+
+  "Klauzule.".notion Pro každé $i<i'$ a $j<j'$ dvě klauzule:
+
+  .equation:
+
+    (x_{i,j}\lor x_{i,j'}\lor x_{i',j}\lor x_{i',j'})\qquad
+    (\lnot x_{i,j}\lor\lnot x_{i,j'}\lor\lnot x_{i',j}\lor\lnot x_{i',j'}).
+
+  První říká „aspoň jeden roh je černý“ (nejsou všechny bílé), druhá „aspoň jeden roh je bílý“. Obdélník je
+  jednobarevný právě tehdy, když porušuje jednu z nich; proto jsou klauzule splněné přesně pro dobrá obarvení. Dekódování:
+  políčko $(i,j)$ je černé, právě když $x_{i,j}$ je pravdivá. "Velikost:".notion $rs$ proměnných a
+  $2\binom r2\binom s2$ klauzulí délky $4$.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-60
+      options: 'x=0.6cm,y=0.6cm'
+
+      \draw[black!60,step=1] (0,0) grid (4,-4);
+      \foreach \i/\j in {1/1,1/2,2/1,2/3,3/3,3/4,4/1,4/4} \fill[black!75] (\j-1,-\i) rectangle (\j,-\i+1);
+      \draw[thick] (0,0) rectangle (4,-4);
+
+  Dobré obarvení $4\times4$ (řádky shora: $\text{ČČBB}$, $\text{ČBČB}$, $\text{BBČČ}$, $\text{ČBBČ}$). Pro $4\times4$ je
+  to $16$ proměnných a $72$ klauzulí, pro $4\times6$ je $24$ proměnných a $180$ klauzulí (splnitelná), pro $5\times5$
+  je $25$ proměnných a $200$ klauzulí a formule je nesplnitelná, tedy dobré obarvení $5\times5$ neexistuje (ověřeno
+  řešičem).
+
+  "b) Předepsané barvy.".notion Pro každé $(i,j)\in P$ přidáme jednotkovou klauzuli $(x_{i,j})$, je-li předepsaná
+  černá, a $(\lnot x_{i,j})$, je-li bílá. Přibude $|P|$ klauzulí, proměnné se nemění. Černá $(1,1)$, $(1,2)$, $(2,1)$:
+  klauzule „aspoň jeden bílý“ pro obdélník s rohy $(1,1),(1,2),(2,1),(2,2)$ se po dosazení zkrátí na
+  $(\lnot x_{2,2})$, takže jednotková propagace vynutí bílé $(2,2)$ (formule zůstává splnitelná).
+
+
+.Exercise:
+  title: 'Testová úloha 3.32 [6 bodů]'
+  label: tu-3-32
+
+  Je dán neorientovaný graf $G=(V,E)$ a pro vrchol $v$ jeho uzavřené okolí $N[v]=\{v\}\cup\{u:\{u,v\}\in E\}$.
+  Množina $D\subseteq V$ je "perfektní kód".notion, pokud pro každý vrchol $v$ platí $|N[v]\cap D|=1$, tedy každý
+  vrchol je dominován právě jedním prvkem $D$ (včetně sebe sama).
+
+  Např. cesta $a-b-c$ má perfektní kód $\{b\}$, cesta $a-b-c-d$ má perfektní kód $\{a,d\}$ a čtyřcyklus žádný nemá.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, která je splnitelná právě tehdy, když $G$ má perfektní kód. Uveďte proměnné a jejich
+      význam, skupiny klauzulí, dekódování a počet proměnných a klauzulí vzhledem k velikostem okolí $|N[v]|$.
+
+    .item:
+
+      Chceme perfektní kód s právě $k$ vrcholy. Doplňte formuli čítačem (viz .reference:cv-7-4) a uveďte, kolik
+      proměnných a klauzulí tím přibude.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $d_v$ pro $v\in V$: $d_v$ je pravdivá, právě když $v\in D$. Celkem $n=|V|$ proměnných.
+
+  "Klauzule.".notion Pro každé $v\in V$ platí „právě jeden z $N[v]$ je v $D$“:
+
+  .itemize:
+
+    .item:
+
+      "aspoň jeden:".notion $\bigl(\bigvee_{u\in N[v]} d_u\bigr)$; $n$ klauzulí;
+
+    .item:
+
+      "nejvýše jeden:".notion $(\lnot d_u\lor\lnot d_w)$ pro každé $u\ne w$ z $N[v]$; $\binom{|N[v]|}{2}$ klauzulí pro
+      každé $v$.
+
+  Dekódování: $D=\{v: d_v \text{ pravdivá}\}$. Model splňuje $|N[v]\cap D|=1$ pro všechna $v$, tedy je to přesně
+  perfektní kód a naopak. "Velikost:".notion $n$ proměnných a $n+\sum_{v}\binom{|N[v]|}{2}$ klauzulí. Pro čtyřcyklus
+  je $N[v]$ tříprvkové, formule má $4$ proměnné a $4+4\cdot3=16$ klauzulí a je nesplnitelná (ověřeno).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-61
+      options: 'x=1.3cm,y=1.15cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,c,d,e,g,h} \node[v] at (\n) {$\n$};
+      \foreach \n in {b,f} \node[vsel] at (\n) {$\n$};
+
+  "Příklad (vzorový graf).".notion Okolí mají velikosti $3,4,4,4,3,4,3,3$, formule má $8$ proměnných a
+  $8+3+6+6+6+3+6+3+3=44$ klauzulí. Jediný perfektní kód je $\{b,f\}$: $N[b]=\{a,b,c,g\}$ a $N[f]=\{d,e,f,h\}$ dělí $V$
+  na dvě disjunktní části (ověřeno hrubou silou).
+
+  "b) Právě $k$ vrcholů.".notion Přidáme čítač „nejvýše $k$ z $d_{v_1},\dots,d_{v_n}$“ a čítač „nejvýše $n-k$ z
+  $\lnot d_{v_1},\dots,\lnot d_{v_n}$“ (to je „aspoň $k$ v $D$“). Čítač „nejvýše $q$ z $m$“ potřebuje $q(m-1)$ pomocných
+  proměnných a $2mq+m-4q$ klauzulí, dohromady $k(n-1)+(n-k)(n-1)=n(n-1)$ pomocných proměnných. Pro vzorový graf a $k=2$ ($n=8$): čítač $\le2$ má $14$ proměnných a $32$
+  klauzulí, čítač $\le6$ má $42$ proměnných a $80$ klauzulí; celá formule má $8+14+42=64$ proměnných a
+  $44+32+80=156$ klauzulí, a je splnitelná (modelem je $D=\{b,f\}$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.33 [6 bodů]'
+  label: tu-3-33
+
+  V hlavolamu "hvězdičky".notion je čtvercová mřížka $n\times n$ rozdělená na $n$ oblastí (každé políčko leží v právě
+  jedné). Cílem je do mřížky umístit $n$ hvězd tak, aby
+
+  .itemize:
+
+    .item:
+
+      v každém řádku, každém sloupci i každé oblasti byla právě jedna hvězda;
+
+    .item:
+
+      se žádné dvě hvězdy nedotýkaly, ani rohem (dvě políčka se dotýkají, mají-li společný vrchol nebo stranu).
+
+  Příklad $5\times5$ s oblastmi $A,\dots,E$ je na obrázku.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-62
+      options: 'x=0.7cm,y=0.7cm'
+
+      \foreach \i/\j in {1/1,1/2,1/3,1/4,2/3,2/4} \fill[defc!20] (\j-1,-\i) rectangle (\j,-\i+1);
+      \foreach \i/\j in {2/1,2/2,3/1,3/2,3/3,3/4,4/1} \fill[acc!20] (\j-1,-\i) rectangle (\j,-\i+1);
+      \foreach \i/\j in {5/3,5/4,5/5} \fill[rej!15] (\j-1,-\i) rectangle (\j,-\i+1);
+      \foreach \i/\j in {4/2,4/3,5/1,5/2} \fill[warnc!25] (\j-1,-\i) rectangle (\j,-\i+1);
+      \foreach \i/\j in {1/5,2/5,3/5,4/4,4/5} \fill[intc!20] (\j-1,-\i) rectangle (\j,-\i+1);
+      \draw[black!50,step=1] (0,0) grid (5,-5);
+      \draw[thick] (0,0) rectangle (5,-5);
+      \foreach \i/\j/\c in {1/1/A,1/2/A,1/3/A,1/4/A,2/3/A,2/4/A,2/1/B,2/2/B,3/1/B,3/2/B,3/3/B,3/4/B,4/1/B,%
+        5/3/C,5/4/C,5/5/C,4/2/D,4/3/D,5/1/D,5/2/D,1/5/E,2/5/E,3/5/E,4/4/E,4/5/E}
+        \node[font=\footnotesize] at (\j-0.5,-\i+0.5) {\c};
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Zapište hlavolam jako formuli v KNF: proměnné a jejich význam, skupiny klauzulí (co která zajišťuje), dekódování
+      a počet proměnných a klauzulí.
+
+    .item:
+
+      Které klauzule lze vynechat, aniž se změní množina modelů? Zdůvodněte a řekněte, kolik klauzulí ušetříte pro
+      příklad výše.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{i,j}$ pro $i,j\in\{1,\dots,n\}$: $x_{i,j}$ je pravdivá, právě když je na políčku $(i,j)$
+  hvězda. Celkem $n^2$ proměnných. Pro řádek, sloupec nebo oblast $S$ (množinu políček) značíme $X_S=\{x_{i,j}:(i,j)\in S\}$.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Aspoň jedna hvězda".notion v každém řádku, sloupci a oblasti: $\bigl(\bigvee X_S\bigr)$; celkem $3n$ klauzulí.
+
+    .item:
+
+      "Nejvýše jedna hvězda".notion v každém řádku, sloupci a oblasti: $(\lnot x\lor\lnot x')$ pro každou dvojici z $X_S$;
+      $2n\binom n2+\sum_k\binom{|O_k|}{2}$ klauzulí, kde $O_k$ jsou oblasti.
+
+    .item:
+
+      "Hvězdy se nedotýkají rohem:".notion $(\lnot x_{i,j}\lor\lnot x_{i+1,j+1})$ a
+      $(\lnot x_{i,j+1}\lor\lnot x_{i+1,j})$ pro $i,j<n$; $2(n-1)^2$ klauzulí. Dotyk stranou už zakazují skupiny 2
+      (stejný řádek nebo sloupec).
+
+  Dekódování: hvězdy stojí na políčkách s pravdivou proměnnou. Model dává v každém řádku, sloupci a oblasti právě
+  jednu hvězdu (skupiny 1, 2) a hvězdy se nedotýkají (skupiny 2, 3); naopak každé řešení hlavolamu splňuje všechny
+  klauzule. Pro příklad je $n=5$, velikosti oblastí $6,7,3,4,5$, tedy $25$ proměnných a
+  $15+100+(15+21+3+6+10)+32=202$ klauzulí. Řešení: hvězdy v $(1,3)$, $(2,1)$, $(3,5)$, $(4,2)$, $(5,4)$ (jediné,
+  ověřeno).
+
+  "b) Nadbytečné klauzule.".notion Skupina „aspoň jedna“ pro řádky spolu s „nejvýše jedna“ pro řádky dává právě
+  $n$ hvězd. Z „nejvýše jedna“ pro sloupce má každý ze $n$ sloupců nejvýše jednu hvězdu, a protože hvězd je $n$,
+  má každý sloupec právě jednu. Stejně pro oblasti. Proto lze vynechat $2n=10$ klauzul „aspoň jedna“ pro
+  sloupce a oblasti; zůstane $192$ klauzulí a modely se nezmění (ověřeno).
+
+
+.Exercise:
+  title: 'Testová úloha 3.34 [6 bodů]'
+  label: tu-3-34
+
+  V hlavolamu "Akari".notion je dána mřížka $r\times s$, jejíž některá políčka jsou černé zdi (některé zdi nesou číslo
+  $0$ až $4$). Na bílá políčka klademe žárovky. Žárovka osvětlí své políčko a všechna políčka v řádku a sloupci
+  až po nejbližší zeď. Řešení musí splňovat:
+
+  .itemize:
+
+    .item:
+
+      každé bílé políčko je osvětlené;
+
+    .item:
+
+      žádná žárovka není osvětlená jinou žárovkou (dvě žárovky nesmějí vidět na sebe);
+
+    .item:
+
+      zeď s číslem $k$ má mezi čtyřmi sousedními políčky právě $k$ žárovek.
+
+  Příklad $5\times5$ je na obrázku: zeď s $2$ v levém horním rohu a zeď s $3$ v řádku $4$.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-63
+      options: 'x=0.7cm,y=0.7cm'
+
+      \draw[black!60,step=1] (0,0) grid (5,-5);
+      \foreach \i/\j in {1/1,1/5,2/5,4/2,4/4,4/5} \fill[black!80] (\j-1,-\i) rectangle (\j,-\i+1);
+      \node[white] at (0.5,-0.5) {2};
+      \node[white] at (3.5,-3.5) {3};
+
+  Formulujte hlavolam jako SAT: proměnné a jejich význam, skupiny klauzulí (co která zajišťuje), dekódování a počet
+  proměnných a klauzulí pro příklad.
+
+
+.Solution:
+
+  "Proměnné.".notion $b_p$ pro každé bílé políčko $p$: $b_p$ je pravdivá, právě když na $p$ stojí žárovka. Příklad
+  má $19$ bílých políček, tedy $19$ proměnných. "Segment".notion je maximální souvislý úsek bílých políček ve
+  vodorovném nebo svislém směru; žárovka osvětlí právě segmenty, ve kterých leží. Pro $p$ označme $\mathrm{vid}(p)$
+  množinu políček jeho řádkového a sloupcového segmentu (včetně $p$).
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Osvětlení:".notion $\bigl(\bigvee_{q\in\mathrm{vid}(p)} b_q\bigr)$ pro každé bílé $p$: žárovka stojí na $p$,
+      nebo na políčku, které $p$ vidí; $19$ klauzulí.
+
+    .item:
+
+      "Žárovky se nevidí:".notion $(\lnot b_p\lor\lnot b_q)$ pro každé dvě různá políčka téhož segmentu;
+      $\sum_{\text{segment }S}\binom{|S|}2$ klauzulí, v příkladu $51$.
+
+    .item:
+
+      "Čísla:".notion zeď s číslem $k$ a $d$ volnými (bílými) sousedy $W$: „nejvýše $k$“ zakážeme každou
+      $(k+1)$-ticí, $(\lnot b_{q_1}\lor\dots\lor\lnot b_{q_{k+1}})$, a „aspoň $k$“ každou $(d-k+1)$-ticí,
+      $(b_{q_1}\lor\dots\lor b_{q_{d-k+1}})$, vždy pro všechny podmnožiny $W$ té velikosti; to je
+      $\binom d{k+1}+\binom d{d-k+1}$ klauzulí.
+
+  Dekódování: žárovky stojí na políčkách s pravdivou proměnnou. Podmínky 1–3 jsou přesně tři pravidla hlavolamu.
+
+  "Příklad.".notion Zeď $2$ v $(1,1)$ má dva volné sousedy $(1,2)$ a $(2,1)$ a $k=d=2$: klauzule skupiny 3 jsou
+  $(b_{1,2})$ a $(b_{2,1})$. Zeď $3$ v $(4,4)$ má volné sousedy $(3,4)$, $(5,4)$ a $(4,3)$, takže $(b_{3,4})$,
+  $(b_{5,4})$, $(b_{4,3})$ jsou jednotkové klauzule. Celkem skupina 3 má $2+3=5$ klauzulí, formule $19+51+5=75$
+  klauzulí. Jednotková propagace dá těchto pět žárovek; ostatní políčka jsou po nich osvětlená nebo zakázaná a jde
+  o jediné řešení (ověřeno hrubou silou i řešičem).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-64
+      options: 'x=0.7cm,y=0.7cm'
+
+      \draw[black!60,step=1] (0,0) grid (5,-5);
+      \foreach \i/\j in {1/1,1/5,2/5,4/2,4/4,4/5} \fill[black!80] (\j-1,-\i) rectangle (\j,-\i+1);
+      \node[white] at (0.5,-0.5) {2};
+      \node[white] at (3.5,-3.5) {3};
+      \foreach \i/\j in {1/2,2/1,3/4,4/3,5/4}
+        \node[circle,draw=black!70,fill=warnc!50,inner sep=2.2pt] at (\j-0.5,-\i+0.5) {};
+
+  Žárovky (žlutě) jsou v $(1,2)$, $(2,1)$, $(3,4)$, $(4,3)$, $(5,4)$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.35 [6 bodů]'
+  label: tu-3-35
+
+  V hlavolamu "Takuzu".notion se čtvercová mřížka $n\times n$ ($n$ sudé) vyplňuje nulami a jedničkami tak, aby
+
+  .itemize:
+
+    .item:
+
+      v žádném řádku ani sloupci nestály tři stejné číslice těsně za sebou;
+
+    .item:
+
+      v každém řádku i sloupci bylo přesně $n/2$ nul a $n/2$ jedniček.
+
+  Některá políčka jsou předvyplněná. Příklad $6\times6$ s předvyplněnými políčky je na obrázku.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-65
+      options: 'x=0.7cm,y=0.7cm'
+
+      \draw[black!60,step=1] (0,0) grid (6,-6);
+      \foreach \i/\j/\c in {1/6/0,2/5/0,2/6/0,3/2/1,3/3/1,4/3/1,6/3/0}
+        \node at (\j-0.5,-\i+0.5) {\c};
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Zapište hlavolam jako formuli v KNF s čítači (viz .reference:cv-7-4): proměnné, skupiny klauzulí, dekódování a
+      počet proměnných a klauzulí pro příklad.
+
+    .item:
+
+      Místo čítače lze „přesně $n/2$ jedniček“ zapsat přímo bez pomocných proměnných. Popište to a porovnejte počty
+      klauzulí obou způsobů pro $n=6,8,10$ (pro příklad bez předvyplněných políček).
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{i,j}$ pro $i,j\le n$: $x_{i,j}$ je pravdivá, právě když je v políčku $(i,j)$ jednička.
+  Dále pomocné proměnné čítačů. Pro každou z $2n$ řádků a sloupců $L=(x_1,\dots,x_n)$ (pořadí podle řádku, resp. sloupce):
+
+  .enumerate:
+
+    .item:
+
+      "Předvyplněná políčka:".notion jednotková klauzule $(x_{i,j})$, resp. $(\lnot x_{i,j})$; příklad má $7$ klauzulí.
+
+    .item:
+
+      "Ne tři stejné vedle sebe:".notion pro každé $t\le n-2$ klauzule $(x_t\lor x_{t+1}\lor x_{t+2})$ a
+      $(\lnot x_t\lor\lnot x_{t+1}\lor\lnot x_{t+2})$; $2(n-2)$ klauzulí na řádek či sloupec, tedy $4n(n-2)=96$.
+
+    .item:
+
+      "Stejný počet nul a jedniček:".notion čítač „nejvýše $n/2$ z $x_1,\dots,x_n$“ (nejvýše půl jedniček) a čítač
+      „nejvýše $n/2$ z $\lnot x_1,\dots,\lnot x_n$“ (nejvýše půl nul); spolu to dává právě $n/2$ jedniček. Čítač
+      „nejvýše $q$ z $m$“ má $q(m-1)$ pomocných proměnných a $2mq+m-4q$ klauzulí; pro $n=6$, $q=3$ je to $15$
+      proměnných a $30$ klauzulí, na řádek či sloupec $30$ proměnných a $60$ klauzulí.
+
+  Dekódování: do políčka $(i,j)$ píšeme $1$, je-li $x_{i,j}$ pravdivá, jinak $0$. "Velikost pro příklad:".notion
+  $36+12\cdot30=396$ proměnných a $7+96+12\cdot60=823$ klauzulí. Řešení je jediné (ověřeno):
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-66
+      options: 'x=0.7cm,y=0.7cm'
+
+      \foreach \i/\j in {1/6,2/5,2/6,3/2,3/3,4/3,6/3} \fill[hl] (\j-1,-\i) rectangle (\j,-\i+1);
+      \draw[black!60,step=1] (0,0) grid (6,-6);
+      \foreach \i/\j/\c in {1/1/1,1/2/0,1/3/1,1/4/0,1/5/1,1/6/0,2/1/1,2/2/1,2/3/0,2/4/1,2/5/0,2/6/0,3/1/0,3/2/1,3/3/1,3/4/0,3/5/0,3/6/1,4/1/0,4/2/0,4/3/1,4/4/0,4/5/1,4/6/1,5/1/1,5/2/0,5/3/0,5/4/1,5/5/1,5/6/0,6/1/0,6/2/1,6/3/0,6/4/1,6/5/0,6/6/1}
+        \node at (\j-0.5,-\i+0.5) {\c};
+
+  "b) Bez čítače.".notion „Přesně $n/2$ jedniček v $L$“ říká: žádných $n/2+1$ proměnných není pravdivých a žádných
+  $n/2+1$ není nepravdivých. Přidáme tedy pro každou $(n/2+1)$-prvkovou podmnožinu $S\subseteq L$ klauzule
+  $\bigl(\bigvee_{x\in S}\lnot x\bigr)$ a $\bigl(\bigvee_{x\in S}x\bigr)$, bez pomocných proměnných; to je
+  $2\binom n{n/2+1}$ klauzulí na řádek či sloupec. Čítač dává $2\,(2n\cdot\frac n2+n-4\cdot\frac n2)=2n^2-2n$.
+  Dohromady pro $2n$ řádků a sloupců:
+
+  .table:
+    columns: 'rrrr'
+
+    .row:
+      head: true
+
+      $n$
+
+      přímo
+
+      čítač
+
+      pomocné proměnné čítače
+
+    .row:
+
+      $6$
+
+      $360$
+
+      $720$
+
+      $360$
+
+    .row:
+
+      $8$
+
+      $1792$
+
+      $1792$
+
+      $896$
+
+    .row:
+
+      $10$
+
+      $8400$
+
+      $3600$
+
+      $1800$
+
+  Pro malé $n$ je přímý zápis kratší, pro $n=8$ stejně dlouhý a čítač navíc přidává proměnné; od $n=10$ roste přímý
+  zápis exponenciálně (binomický koeficient) a čítač jen kvadraticky.
+
+
+.Exercise:
+  title: 'Testová úloha 3.36 [6 bodů]'
+  label: tu-3-36
+
+  Provozovatel sítě chce rozdělit servery (vrcholy neorientovaného grafu $G=(V,E)$) na $k$ navzájem disjunktních
+  skupin $D_1,\dots,D_k\subseteq V$ tak, aby každá skupina byla dominující množina: každý vrchol $v$ leží v $D_i$,
+  nebo má souseda v $D_i$ (tj. $D_i\cap N[v]\neq\emptyset$ pro $N[v]=\{v\}\cup\{u:\{u,v\}\in E\}$). Skupiny nemusí
+  pokrývat všechny vrcholy. Největší takové $k$ se nazývá "domatické číslo".notion.
+
+  Např. cesta $a-b-c$ dovolí $k=2$ skupiny $\{b\}$ a $\{a,c\}$, ale ne $k=3$ (list $a$ má jen dvouprvkové okolí),
+  trojúhelník $a,b,c$ dovolí $k=3$ skupiny $\{a\},\{b\},\{c\}$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, splnitelnou právě tehdy, když takové skupiny existují. Uveďte proměnné, skupiny
+      klauzulí, dekódování a počet proměnných a klauzulí.
+
+    .item:
+
+      Je nutné požadovat, aby každý vrchol patřil do nějaké skupiny? Je nutné požadovat, aby patřil do nejvýše jedné?
+      U každé odpovědi uveďte důvod, popř. protipříklad.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{v,i}$ pro $v\in V$, $i\in\{1,\dots,k\}$: $x_{v,i}$ je pravdivá, právě když $v\in D_i$.
+  Celkem $kn$ proměnných.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Skupiny jsou disjunktní:".notion $(\lnot x_{v,i}\lor\lnot x_{v,j})$ pro každé $v$ a $i<j$; $n\binom k2$ klauzulí.
+
+    .item:
+
+      "Každá skupina dominuje:".notion $\bigl(\bigvee_{u\in N[v]}x_{u,i}\bigr)$ pro každé $v\in V$ a $i\le k$;
+      $kn$ klauzulí.
+
+  Dekódování: $D_i=\{v: x_{v,i}\text{ pravdivá}\}$. Skupiny jsou podle 1 disjunktní, podle 2 dominující; naopak
+  disjunktní dominující skupiny dávají model. "Velikost:".notion $kn$ proměnných a $kn+n\binom k2$ klauzulí.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-67
+      options: 'x=1.3cm,y=1.15cm'
+
+      \tikzset{c1/.style={v,fill=defc!30},c2/.style={v,fill=acc!30},c3/.style={v,fill=warnc!35}}
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,d,g} \node[c1] at (\n) {$\n$};
+      \foreach \n in {b,f} \node[c2] at (\n) {$\n$};
+      \foreach \n in {c,e,h} \node[c3] at (\n) {$\n$};
+
+  "Příklad (vzorový graf).".notion Pro $k=3$ má formule $24$ proměnných a $24+24=48$ klauzulí; rozklad
+  $D_1=\{a,d,g\}$, $D_2=\{b,f\}$, $D_3=\{c,e,h\}$ je modelem (každá skupina dominuje všech osm vrcholů). Pro $k=4$
+  je formule nesplnitelná, protože $N[a]=\{a,b,c\}$ má jen tři prvky a čtyři disjunktní skupiny by do něj musely
+  každá zasáhnout (ověřeno řešičem).
+
+
+  "b) Je ALO nutná?".notion "Ne.".emphasize Vrchol mimo všechny skupiny nevadí, protože zadání nechce pokrytí.
+  Kdyby šlo o rozklad $V$, stačí vrcholy mimo skupiny přidat do $D_1$; přidání vrcholu dominující množinu zachová.
+  Formule se tedy nemění. "AMO je nutná.".emphasize Bez klauzulí skupiny 1 smí vrchol ležet ve více skupinách a
+  skupiny nejsou disjunktní. Protipříklad: graf s jedním vrcholem $v$ a $k=2$. Klauzule $(x_{v,1})$ a $(x_{v,2})$ jsou
+  splnitelné, ale dvě disjunktní dominující skupiny neexistují (obě by musely obsahovat $v$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.37 [6 bodů]'
+  label: tu-3-37
+
+  Na šachovnici $r\times s$, ve které jsou některá políčka $H$ vyřazená (díry), chceme rozmístit aspoň $k$ jezdců.
+  Jezdec stojící na $(i,j)$ ohrožuje políčka $(i\pm1,j\pm2)$ a $(i\pm2,j\pm1)$, a žádní dva jezdci se nesmějí
+  ohrožovat. Jezdci stojí jen na políčkách mimo $H$ a na každém políčku nejvýše jeden.
+
+  Např. na $4\times4$ s dírami v protilehlých rozích $(1,1)$ a $(4,4)$ se dá rozmístit $8$ jezdců, $9$ už ne.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Formulujte úlohu jako SAT: proměnné, skupiny klauzulí, dekódování. Omezení „aspoň $k$ jezdců“ zapište čítačem
+      (viz .reference:cv-7-4); uveďte počet proměnných a klauzulí pro příklad s $k=8$.
+
+    .item:
+
+      Jak pomocí řešiče zjistíte největší počet jezdců, a kolikrát nejvýše zavoláte řešič pro příklad?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_p$ pro každé volné políčko $p\notin H$: $x_p$ je pravdivá, právě když na $p$ stojí jezdec.
+  Příklad má $16-2=14$ volných políček, tedy $14$ proměnných.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Jezdci se neohrožují:".notion $(\lnot x_p\lor\lnot x_q)$ pro každou dvojici volných políček $p,q$, která jsou
+      od sebe o jezdcův tah; v příkladu $20$ dvojic.
+
+    .item:
+
+      "Aspoň $k$ jezdců:".notion z $m$ volných políček stojí jezdec aspoň na $k$, právě když nejvýše $m-k$ jich
+      zůstane prázdných, tedy čítač „nejvýše $m-k$ z $\lnot x_{p_1},\dots,\lnot x_{p_m}$“. Pro $m=14$, $k=8$ je
+      $q=6$: $q(m-1)=78$ pomocných proměnných a $2mq+m-4q=158$ klauzulí.
+
+  Dekódování: jezdci stojí na políčkách s pravdivou proměnnou. "Velikost:".notion $14+78=92$ proměnných a
+  $20+158=178$ klauzulí. Formule pro $k=8$ je splnitelná: jezdci na všech osmi políčkách $(i,j)$ s lichým $i+j$
+  (jezdec vždy mění barvu políčka, takže stejnobarevná políčka se neohrožují); formule pro $k=9$ je nesplnitelná.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-68
+      options: 'x=0.7cm,y=0.7cm'
+
+      \fill[black!70] (0,-1) rectangle (1,0);
+      \fill[black!70] (3,-4) rectangle (4,-3);
+      \draw[black!60,step=1] (0,0) grid (4,-4);
+      \foreach \i/\j in {1/2,1/4,2/1,2/3,3/2,3/4,4/1,4/3}
+        \node[circle,draw=acc!80!black,fill=acc!30,inner sep=1.5pt,font=\scriptsize] at (\j-0.5,-\i+0.5) {J};
+
+  "b) Největší počet.".notion Je-li možné rozmístit $k$ jezdců, jde i $k-1$ (jednoho odebereme), takže formule je
+  monotónní v $k$ a největší $k$ najdeme půlením intervalu $\{0,\dots,m\}$. Pro $m=14$ je to nejvýše
+  $\lceil\log_2 15\rceil=4$ volání řešiče (např. $k=7$: splnitelné, $k=11$: ne, $k=9$: ne, $k=8$: ano, takže $8$).
+
+
+.Exercise:
+  title: 'Testová úloha 3.38 [6 bodů]'
+  label: tu-3-38
+
+  Je dán neorientovaný graf $G=(V,E)$, počet barev $k$ a číslo $d\ge0$. Obarvení $c:V\to\{1,\dots,k\}$ je
+  "$d$-vadné".notion, pokud každý vrchol $v$ má nejvýše $d$ sousedů téže barvy jako $v$. Pro $d=0$ jde o obyčejné
+  $k$-obarvení.
+
+  Např. cesta $a-b-c$ s jednou barvou není $1$-vadně obarvitelná ($b$ má dva sousedy téže barvy), je $2$-vadně
+  obarvitelná, a se dvěma barvami je dokonce $0$-vadně obarvitelná.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, splnitelnou právě tehdy, když $G$ má $d$-vadné $k$-obarvení. Uveďte proměnné, skupiny
+      klauzulí, dekódování a počet proměnných a klauzulí vzhledem k $n$, $k$, $d$ a stupňům vrcholů.
+
+    .item:
+
+      Je nutné zakazovat, aby vrchol měl dvě barvy? Zdůvodněte. Co formule dává pro $d=0$?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{v,c}$ pro $v\in V$, $c\le k$: $x_{v,c}$ je pravdivá, právě když má $v$ barvu $c$.
+  Celkem $kn$ proměnných.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Každý vrchol má barvu:".notion $(x_{v,1}\lor\dots\lor x_{v,k})$ pro každé $v$; $n$ klauzulí.
+
+    .item:
+
+      "Nejvýše $d$ sousedů téže barvy:".notion pro každé $v$, barvu $c$ a každou $(d+1)$-prvkovou podmnožinu
+      $\{u_1,\dots,u_{d+1}\}\subseteq N(v)$ klauzule
+      $(\lnot x_{v,c}\lor\lnot x_{u_1,c}\lor\dots\lor\lnot x_{u_{d+1},c})$: nelze, aby $v$ a $d+1$ jeho sousedů
+      měli barvu $c$. Pro $v$ je jich $k\binom{\deg v}{d+1}$.
+
+  Dekódování: $c(v)$ je libovolná barva s pravdivým $x_{v,c}$. "Velikost:".notion $kn$ proměnných a
+  $n+k\sum_{v}\binom{\deg v}{d+1}$ klauzulí.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-69
+      options: 'x=1.3cm,y=1.15cm'
+
+      \tikzset{c1/.style={v,fill=defc!30},c2/.style={v,fill=warnc!35}}
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {a,b,d,e,h} \node[c1] at (\n) {$\n$};
+      \foreach \n in {c,f,g} \node[c2] at (\n) {$\n$};
+
+  "Příklad (vzorový graf).".notion $k=2$, $d=1$: stupně jsou $2,3,3,3,2,3,2,2$, takže $\sum\binom{\deg v}2=16$,
+  formule má $16$ proměnných a $8+2\cdot16=40$ klauzulí a $26$ modelů (ověřeno). Obarvení na obrázku: $\{a,b,d,e,h\}$
+  a $\{c,f,g\}$; např. $b$ má stejnobarevný jen souseda $a$, $d$ jen $e$, a $c,f,g$ žádného. Pro $d=2$ jsou klauzule
+  skupiny 2 jen u vrcholů stupně $3$ ($\binom33=1$ pro každou barvu) a formule má $8+2\cdot4=16$ klauzulí.
+
+  "b) Dvě barvy vrcholu.".notion Zakazovat to není nutné. Má-li $v$ více barev, vybereme libovolnou z nich, $c$. Klauzule
+  pro $(v,c)$ zakazují, aby $d+1$ sousedů mělo pravdivé $x_{u,c}$. Sousedé, kteří mají po výběru barvu $c$, ji měli
+  pravdivou už před výběrem, takže jich je nejvýše $d$. Odpovídající formule bez klauzulí „nejvýše jedna barva“ je tedy
+  ekvisplnitelná a ušetří $n\binom k2$ klauzulí. Pro $d=0$ dostaneme klauzule $(\lnot x_{v,c}\lor\lnot x_{u,c})$ pro
+  každé $v$ a souseda $u$, tedy obyčejné $k$-obarvení (každá hrana se objeví dvakrát, z obou konců); ostatní
+  $k$-obarvení viz .reference:ch-resice-sat-red-barveni.
+
+
+.Exercise:
+  title: 'Testová úloha 3.39 [6 bodů]'
+  label: tu-3-39
+
+  V hlavolamu "Stany".notion je mřížka $r\times s$, na některých políčkách rostou stromy. Chceme postavit stany na
+  prázdná políčka tak, aby:
+
+  .itemize:
+
+    .item:
+
+      každému stromu byl přiřazen jeden stan ze čtyř jeho sousedních políček (vodorovně nebo svisle) a každý stan
+      patřil právě jednomu stromu (stanů je tedy tolik jako stromů);
+
+    .item:
+
+      se žádné dva stany nedotýkaly, ani rohem;
+
+    .item:
+
+      v řádku $i$ stálo právě $R_i$ stanů a ve sloupci $j$ právě $C_j$ stanů.
+
+  Příklad $5\times5$ je na obrázku (čísla vpravo jsou $R_i$, nahoře $C_j$).
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-70
+      options: 'x=0.7cm,y=0.7cm'
+
+      \draw[black!60,step=1] (0,0) grid (5,-5);
+      \foreach \i/\j in {2/3,3/1,3/4,5/2,5/4} \node[circle,fill=acc!45,draw=acc!80!black,inner sep=2pt,font=\scriptsize] at (\j-0.5,-\i+0.5) {T};
+      \foreach \c/\j in {2/1,0/2,1/3,0/4,2/5} \node[font=\small] at (\j-0.5,0.4) {\c};
+      \foreach \r/\i in {0/1,1/2,2/3,0/4,2/5} \node[font=\small] at (5.4,-\i+0.5) {\r};
+
+  Formulujte hlavolam jako SAT: proměnné, skupiny klauzulí (co která zajišťuje), dekódování a počet proměnných a
+  klauzulí pro příklad. Čítače nepopisujte do detailu, stačí uvést jejich velikosti (viz .reference:cv-7-4).
+
+
+.Solution:
+
+  "Proměnné.".notion Stan může stát jen na prázdném políčku, které sousedí se stromem; takových "kandidátů".notion je
+  v příkladu $13$.
+
+  .itemize:
+
+    .item:
+
+      $t_p$ pro kandidáta $p$: $t_p$ je pravdivá, právě když na $p$ stojí stan;
+
+    .item:
+
+      $a_{p,q}$ pro kandidáta $p$ a sousední strom $q$: $a_{p,q}$ je pravdivá, právě když je stan na $p$ přiřazen
+      stromu $q$. V příkladu $17$ proměnných.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Každý strom má právě jeden stan:".notion $\bigl(\bigvee_p a_{p,q}\bigr)$ a $(\lnot a_{p,q}\lor\lnot a_{p',q})$
+      přes $p,p'$ sousedící s $q$; v příkladu $26$ klauzulí.
+
+    .item:
+
+      "Každý stan patří nejvýše jednomu stromu:".notion $(\lnot a_{p,q}\lor\lnot a_{p,q'})$ pro stromy $q\ne q'$
+      sousedící s $p$; $4$ klauzule.
+
+    .item:
+
+      "Stan stojí, právě když je někomu přiřazen:".notion $(\lnot a_{p,q}\lor t_p)$ a
+      $\bigl(\lnot t_p\lor\bigvee_q a_{p,q}\bigr)$; $17+13=30$ klauzulí.
+
+    .item:
+
+      "Stany se nedotýkají:".notion $(\lnot t_p\lor\lnot t_{p'})$ pro kandidáty $p\ne p'$ vzdálené nejvýše
+      jedna v řádku i ve sloupci (včetně rohu); $20$ klauzulí.
+
+    .item:
+
+      "Počty:".notion pro každý řádek $i$ čítač „nejvýše $R_i$“ z proměnných $t_p$ řádku a čítač „nejvýše
+      (počet kandidátů $-R_i$)“ z jejich negací; tím je počet právě $R_i$. Stejně pro sloupce. V příkladu to dává
+      $30$ pomocných proměnných a $71$ klauzulí (řádek či sloupec s $R=0$ dá jednotkové klauzule $(\lnot t_p)$).
+
+  Dekódování: stany stojí na kandidátech s pravdivým $t_p$. Skupiny 1–3 dávají párování 1:1 mezi stromy a stany,
+  skupiny 4 a 5 zbylá dvě pravidla. "Velikost pro příklad:".notion $13+17+30=60$ proměnných a
+  $26+4+30+20+71=151$ klauzulí. Párování je potřeba: bez něj by splnila podmínky i dvojice stanů u jednoho stromu
+  a osamělý strom. Řešení je jediné (ověřeno): stany v $(2,1)$, $(3,3)$, $(3,5)$, $(5,1)$, $(5,5)$.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-71
+      options: 'x=0.7cm,y=0.7cm'
+
+      \draw[black!60,step=1] (0,0) grid (5,-5);
+      \foreach \i/\j in {2/3,3/1,3/4,5/2,5/4} \node[circle,fill=acc!45,draw=acc!80!black,inner sep=2pt,font=\scriptsize] at (\j-0.5,-\i+0.5) {T};
+      \foreach \i/\j in {2/1,3/3,3/5,5/1,5/5} \node[fill=warnc!45,draw=black!70,inner sep=2.5pt,font=\scriptsize] at (\j-0.5,-\i+0.5) {S};
+      \foreach \c/\j in {2/1,0/2,1/3,0/4,2/5} \node[font=\small] at (\j-0.5,0.4) {\c};
+      \foreach \r/\i in {0/1,1/2,2/3,0/4,2/5} \node[font=\small] at (5.4,-\i+0.5) {\r};
+
+  Stromy značí $T$, stany $S$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.40 [6 bodů]'
+  label: tu-3-40
+
+  V neorientovaném grafu $G=(V,E)$ hledáme "indukovanou cestu".notion („hada“) o $k$ vrcholech: posloupnost navzájem
+  různých vrcholů $v_1,\dots,v_k$, kde $\{v_i,v_{i+1}\}\in E$ pro $i<k$ a žádné další dva z nich nejsou spojené
+  hranou (tedy $\{v_i,v_j\}\notin E$ pro $j\ge i+2$). Např. v cestě $a-b-c-d$ je $a,b,c,d$ indukovaná cesta, kdežto
+  ve čtyřcyklu $a,b,c,d$ není, protože $\{a,d\}\in E$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, která je splnitelná právě tehdy, když $G$ má indukovanou cestu o $k$ vrcholech. Uveďte
+      proměnné a jejich význam, skupiny klauzulí, dekódování a počet proměnných a klauzulí.
+
+    .item:
+
+      Každá cesta se tak vyskytuje dvakrát (v obou směrech). Navrhněte klauzule, které tuto symetrii odstraní, a
+      zdůvodněte, že nezmění splnitelnost pro $k\ge2$.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $p_{v,i}$ pro $v\in V$, $i\in\{1,\dots,k\}$: $p_{v,i}$ je pravdivá, právě když $v_i=v$.
+  Celkem $kn$ proměnných.
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Na každé pozici právě jeden vrchol:".notion $\bigl(\bigvee_v p_{v,i}\bigr)$ a $(\lnot p_{u,i}\lor\lnot p_{v,i})$
+      pro $u\ne v$; $k+k\binom n2$ klauzulí.
+
+    .item:
+
+      "Vrcholy jsou různé:".notion $(\lnot p_{v,i}\lor\lnot p_{v,j})$ pro $i<j$; $n\binom k2$ klauzulí.
+
+    .item:
+
+      "Následující je soused:".notion $\bigl(\lnot p_{v,i}\lor\bigvee_{u\in N(v)}p_{u,i+1}\bigr)$ pro $i<k$; $n(k-1)$
+      klauzulí.
+
+    .item:
+
+      "Žádné tětivy:".notion $(\lnot p_{u,i}\lor\lnot p_{v,j})$ pro každou hranu $\{u,v\}\in E$ a $|i-j|\ge2$;
+      $|E|(k-1)(k-2)$ klauzulí.
+
+  Dekódování: $v_i$ je vrchol, pro který je $p_{v,i}$ pravdivá. Skupina 1 dává posloupnost, 2 jejich různost, 3 hrany
+  mezi po sobě jdoucími a 4 zákaz všech ostatních hran. Skupina 2 je nutná: opakování vrcholu $v_1=v_3$ by skupiny
+  3 a 4 nezakázaly (mezi $v_1$ a $v_3$ není žádná hrana).
+  "Velikost:".notion $kn$ proměnných a $k+k\binom n2+n\binom k2+n(k-1)+|E|(k-1)(k-2)$ klauzulí.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-72
+      options: 'x=1.3cm,y=1.15cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \draw[esel] (a)--(b) (b)--(g) (g)--(h) (h)--(f) (f)--(d);
+      \foreach \n in {c,e} \node[v] at (\n) {$\n$};
+      \foreach \n in {a,b,g,h,f,d} \node[vsel] at (\n) {$\n$};
+
+  "Příklad (vzorový graf).".notion Pro $k=3$ má formule $24$ proměnných a $3+84+24+16+20=147$ klauzulí a $20$ modelů
+  (deset cest ve dvou směrech). Nejdelší indukovaná cesta má $6$ vrcholů, např. $a,b,g,h,f,d$ na obrázku;
+  formule pro $k=7$ je nesplnitelná (vše ověřeno).
+
+  "b) Symetrie.".notion Očíslujme vrcholy $v_1<\dots<v_n$ (pořadí $<$) a přidejme $\binom n2$ klauzulí
+  $(\lnot p_{u,1}\lor\lnot p_{v,k})$ pro každé $u>v$: první vrchol cesty je menší než poslední. Pro $k\ge2$ jsou
+  první a poslední vrchol různé (skupina 2), a obrácením posloupnosti se pořadí první a poslední prohodí. Z každé cesty
+  tedy zbude právě jeden směr, takže splnitelnost se nemění a počet modelů se polovičí. Pro vzorový graf
+  a $k=3$ má formule $24$ proměnných, $147+28=175$ klauzulí a $10$ modelů (pro $k=6$ pět).
+
+
+.Exercise:
+  title: 'Testová úloha 3.41 [6 bodů]'
+  label: tu-3-41
+
+  Internetový obchod prodává notebooky na přání. Volby jsou rozdělené do kategorií $K_1,\dots,K_m$ (procesor, displej,
+  baterie, …); kategorie jsou po dvou disjunktní a $N=\sum_i|K_i|$ je počet všech voleb. Zákazník musí z každé
+  kategorie vybrat "právě jednu".notion volbu. Dále je dána množina dvojic $R$ ("vyžaduje".notion): $(a,b)\in R$
+  znamená, že je-li vybrána volba $a$, musí být vybrána i volba $b$; množina dvojic $X$ ("vylučuje se".notion):
+  $\{a,b\}\in X$ znamená, že volby $a$ a $b$ nelze vybrat zároveň; a množina voleb $W$, které si zákazník "přeje".notion.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje konfigurace splňující všechny požadavky.
+      Uveďte proměnné a jejich význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), jak ze splňujícího
+      ohodnocení přečtete konfiguraci, a počet proměnných a klauzulí vzhledem k $N$, $m$, $|K_i|$, $|R|$, $|X|$ a $|W|$.
+
+    .item:
+
+      Kategorie jsou procesor $\{P_1,P_2\}$, displej $\{D_1,D_2\}$, baterie $\{B_1,B_2\}$ a disk $\{S_1,S_2\}$;
+      $R=\{(P_2,S_2),(D_2,B_2)\}$ a $X=\{\{S_1,B_2\}\}$. Rozhodněte, zda existuje konfigurace pro přání
+      $W=\{D_2,S_1\}$ a pro přání $W=\{P_2,D_2\}$, a spočítejte velikost obou formulí.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $y_o$ pro každou volbu $o$: $y_o$ je pravdivá, právě když je volba $o$ vybrána. Celkem $N$
+  proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Z kategorie aspoň jedna:".notion $\bigl(\bigvee_{o\in K_i}y_o\bigr)$ pro každé $i$; $m$ klauzulí.
+
+    .item:
+
+      "Z kategorie nejvýše jedna:".notion $(\lnot y_o\lor\lnot y_{o'})$ pro každé $i$ a každé $o\ne o'$ z $K_i$;
+      $\sum_i\binom{|K_i|}{2}$ klauzulí.
+
+    .item:
+
+      "Vyžaduje:".notion $(\lnot y_a\lor y_b)$ pro každé $(a,b)\in R$ (implikace $y_a\Rightarrow y_b$); $|R|$ klauzulí.
+
+    .item:
+
+      "Vylučuje se:".notion $(\lnot y_a\lor\lnot y_b)$ pro každé $\{a,b\}\in X$; $|X|$ klauzulí.
+
+    .item:
+
+      "Přání:".notion jednotková klauzule $(y_w)$ pro každé $w\in W$; $|W|$ klauzulí.
+
+
+  "Dekódování:".notion z každé kategorie se vybere ta jediná volba $o$, pro kterou je $y_o$ pravdivá. "Správnost:".notion
+  skupiny 1 a 2 říkají, že z každé kategorie je vybrána právě jedna volba, skupiny 3 až 5 jsou přímo požadavky ze
+  zadání, takže splňující ohodnocení je přesně platná konfigurace.
+
+
+  "Velikost:".notion $N$ proměnných a $m+\sum_i\binom{|K_i|}{2}+|R|+|X|+|W|$ klauzulí.
+
+
+  "b) Instance.".notion Formule má $8$ proměnných a bez přání $4+4+2+1=11$ klauzulí; konfigurací bez přání je $7$.
+
+  .itemize:
+
+    .item:
+
+      "$W=\{D_2,S_1\}$:".notion $13$ klauzulí, formule je nesplnitelná. Z $D_2$ plyne $B_2$ a $B_2$ se vylučuje se
+      $S_1$, takže $D_2$ a $S_1$ spolu nejdou.
+
+    .item:
+
+      "$W=\{P_2,D_2\}$:".notion $13$ klauzulí, formule je splnitelná. Z $P_2$ plyne $S_2$, z $D_2$ plyne $B_2$ a podle
+      skupiny 2 žádná jiná volba vybrána není. Jediná konfigurace je $(P_2,D_2,B_2,S_2)$ a vylučující dvojice
+      $\{S_1,B_2\}$ neporušuje, protože $S_1$ vybráno není.
+
+
+.Exercise:
+  title: 'Testová úloha 3.42 [6 bodů]'
+  label: tu-3-42
+
+  Zákazník sestavuje počítač ze součástek pěti kategorií: procesory $C$, základní desky $D$, paměti $M$, zdroje $Z$
+  a grafické karty $G$. Z každé kategorie vybere "právě jednu".notion součástku. Dvojice
+  $A_{CD}\subseteq C\times D$ říká, který procesor lze osadit do které desky, a dvojice $A_{DM}\subseteq D\times M$,
+  které paměti pasují do které desky; vybrané součástky musí být kompatibilní. Navíc je dána množina
+  "zakázaných trojic".notion $T\subseteq Z\times C\times G$: zdroj $z$ nestačí pro procesor $c$ spolu s grafickou kartou $g$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje sestava splňující všechna omezení. Uveďte
+      proměnné a jejich význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet
+      proměnných a klauzulí vzhledem k velikostem kategorií, $|T|$ a $|W|$, kde $W$ je množina součástek, které
+      zákazník "požaduje".notion.
+
+    .item:
+
+      Je dáno $C=\{c_1,c_2\}$, $D=\{d_1,d_2,d_3\}$, $M=\{m_4,m_5\}$ (DDR4, DDR5), $Z=\{z_5,z_8\}$ (500 W, 800 W),
+      $G=\{g_1,g_2\}$, $A_{CD}=\{(c_1,d_1),(c_2,d_2),(c_2,d_3)\}$, $A_{DM}=\{(d_1,m_5),(d_2,m_4),(d_3,m_5)\}$,
+      $T=\{(z_5,c_2,g_2)\}$. Spočítejte velikost formule a rozhodněte, zda existuje sestava s paměti $m_4$ a kartou
+      $g_2$, a zda existuje taková, která má navíc zdroj $z_5$.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $y_o$ pro každou součástku $o\in C\cup D\cup M\cup Z\cup G$: $y_o$ je pravdivá, právě když je
+  $o$ vybrána.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Z kategorie aspoň jedna:".notion $\bigl(\bigvee_{o\in K}y_o\bigr)$ pro $K\in\{C,D,M,Z,G\}$; $5$ klauzulí.
+
+    .item:
+
+      "Z kategorie nejvýše jedna:".notion $(\lnot y_o\lor\lnot y_{o'})$ pro každé dvě různé součástky téže kategorie;
+      $\sum_K\binom{|K|}{2}$ klauzulí.
+
+    .item:
+
+      "Procesor má desku:".notion $\bigl(\lnot y_c\lor\bigvee_{d:(c,d)\in A_{CD}}y_d\bigr)$ pro každé $c\in C$; $|C|$
+      klauzulí. Vybraný procesor má vybranou kompatibilní desku.
+
+    .item:
+
+      "Deska má paměť:".notion $\bigl(\lnot y_d\lor\bigvee_{m:(d,m)\in A_{DM}}y_m\bigr)$ pro každé $d\in D$; $|D|$
+      klauzulí.
+
+    .item:
+
+      "Zakázané trojice:".notion $(\lnot y_z\lor\lnot y_c\lor\lnot y_g)$ pro každé $(z,c,g)\in T$; $|T|$ klauzulí.
+
+    .item:
+
+      "Požadavky:".notion $(y_w)$ pro $w\in W$; $|W|$ klauzulí.
+
+
+  "Správnost.".notion Díky skupinám 1 a 2 je z každé kategorie vybrána právě jedna součástka. Skupina 3 pak říká, že
+  vybraná deska je kompatibilní s vybraným procesorem (jiná vybraná deska neexistuje), skupina 4 totéž pro paměť.
+  Dekódování: z každé kategorie vezmeme jedinou pravdivou proměnnou.
+
+
+  "Velikost:".notion $|C|+|D|+|M|+|Z|+|G|$ proměnných a
+  $5+\sum_K\binom{|K|}{2}+|C|+|D|+|T|+|W|$ klauzulí. (Zakázat všechny nekompatibilní dvojice by stálo
+  $|C||D|-|A_{CD}|$ klauzulí; skupina 3 je stručnější.)
+
+
+  "b) Instance.".notion Je $11$ proměnných a bez požadavků $5+(1+3+1+1+1)+2+3+1=18$ klauzulí; všech sestav je $10$.
+
+  .itemize:
+
+    .item:
+
+      "$W=\{m_4,g_2\}$:".notion $20$ klauzulí. Paměť $m_4$ pasuje jen do $d_2$, ta jen k $c_2$, takže $c_2,d_2,m_4$ jsou
+      dané. Zdroj $z_5$ s $c_2$ a $g_2$ je zakázaný, zbývá $z_8$. Jediná sestava je $(c_2,d_2,m_4,z_8,g_2)$.
+
+    .item:
+
+      "$W=\{m_4,z_5,g_2\}$:".notion $21$ klauzulí, formule je nesplnitelná: $m_4$ vynutí $c_2$ (viz výše) a trojice
+      $(z_5,c_2,g_2)$ je zakázaná.
+
+
+.Exercise:
+  title: 'Testová úloha 3.43 [6 bodů]'
+  label: tu-3-43
+
+  Na svatební hostině je $n\ge4$ hostů $H$ a kulatý stůl s $n$ židlemi očíslovanými $0,1,\dots,n-1$ po obvodu;
+  židle $i$ sousedí se židlemi $i-1$ a $i+1$ (počítáno modulo $n$). Každý host sedí na "právě jedné".notion židli a na každé
+  židli sedí "právě jeden".notion host. Je dána množina dvojic $P\subseteq\binom H2$, které "musí sedět vedle sebe".notion,
+  a množina dvojic $N\subseteq\binom H2$, které "nesmí sedět vedle sebe".notion. Hostitel $h_0$ sedí na židli $0$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje takové rozsazení. Uveďte proměnné a jejich
+      význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), jak ze splňujícího ohodnocení přečtete
+      rozsazení, a počet proměnných a klauzulí vzhledem k $n$, $|P|$ a $|N|$.
+
+    .item:
+
+      Hosté $A,\dots,F$, hostitel $A$, $P=\{AB,CD,EF\}$, $N=\{AC,AD,AE,BD\}$. Spočítejte velikost formule a najděte
+      všechna rozsazení. Co se změní, přidáme-li do $N$ dvojici $BC$?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $p_{h,i}$ pro $h\in H$, $i\in\{0,\dots,n-1\}$: $p_{h,i}$ je pravdivá, právě když host $h$ sedí na
+  židli $i$. Celkem $n^2$ proměnných.
+
+
+  "Klauzule.".notion (indexy židlí modulo $n$)
+
+  .enumerate:
+
+    .item:
+
+      "Host sedí:".notion $(p_{h,0}\lor\dots\lor p_{h,n-1})$ pro každé $h$; $n$ klauzulí.
+
+    .item:
+
+      "Host nejvýše na jedné židli:".notion $(\lnot p_{h,i}\lor\lnot p_{h,j})$ pro $i<j$; $n\binom n2$ klauzulí.
+
+    .item:
+
+      "Na židli nejvýše jeden host:".notion $(\lnot p_{g,i}\lor\lnot p_{h,i})$ pro $g\ne h$ a každé $i$; $n\binom n2$
+      klauzulí. Spolu s 1 a 2 je to přiřazení hostů na židle vzájemně jednoznačné ($n$ hostů, $n$ židlí).
+
+    .item:
+
+      "Nepřátelé nejsou vedle sebe:".notion pro $\{g,h\}\in N$ a každé $i$ klauzule
+      $(\lnot p_{g,i}\lor\lnot p_{h,i+1})$ a $(\lnot p_{g,i}\lor\lnot p_{h,i-1})$; $2n|N|$ klauzulí.
+
+    .item:
+
+      "Páry jsou vedle sebe:".notion pro $\{g,h\}\in P$ a každé $i$ klauzule
+      $(\lnot p_{g,i}\lor p_{h,i-1}\lor p_{h,i+1})$: sedí-li $g$ na židli $i$, sedí $h$ na jedné ze sousedních židlí;
+      $n|P|$ klauzulí. Stačí jeden směr, sousedství je symetrické.
+
+    .item:
+
+      "Hostitel:".notion $(p_{h_0,0})$; $1$ klauzule.
+
+
+  "Dekódování:".notion na židli $i$ sedí ten jediný host $h$, pro kterého je $p_{h,i}$ pravdivá.
+
+
+  "Velikost:".notion $n^2$ proměnných a $n+n^2(n-1)+2n|N|+n|P|+1$ klauzulí.
+
+
+  "b) Instance.".notion Je $n=6$, $36$ proměnných a $6+180+2\cdot6\cdot4+6\cdot3+1=253$ klauzulí.
+  Host $A$ nesmí sedět vedle $C,D,E$, jeho sousedy jsou tedy $B$ a $F$. Z páru $EF$ plyne, že $E$ sedí vedle $F$ na
+  druhé straně, zbývají židle pro $C,D$ (pár $CD$), a protože $B$ nesmí sedět vedle $D$, sedí vedle $B$ host $C$.
+  Rozsazení (židle $0,\dots,5$) jsou právě dvě, zrcadlově obrácená: $ABCDEF$ a $AFEDCB$ (ověřeno skriptem).
+  Přidáním $BC$ do $N$ ($+12$ klauzulí, tedy $265$) se formule stane nesplnitelnou, protože $B$ a $C$ musí sedět vedle sebe
+  v obou rozsazeních.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-80
+      options: 'x=1cm,y=1cm'
+
+      \foreach \i in {0,...,5} \coordinate (s\i) at ({90-60*\i}:1.6);
+      \foreach \i/\j in {1/2,3/4,5/0} \draw[e] (s\i)--(s\j);
+      \foreach \i/\j in {0/1,2/3,4/5} \draw[esel] (s\i)--(s\j);
+      \foreach \i/\j in {0/2,0/3,0/4,1/3} \draw[ebad] (s\i)--(s\j);
+      \foreach \i/\n in {0/A,1/B,2/C,3/D,4/E,5/F} {
+        \node[v] at (s\i) {$\n$};
+        \node[font=\scriptsize,text=black!60] at ({90-60*\i}:2.15) {$\i$};
+      }
+
+  Rozsazení $ABCDEF$: čísla jsou židle, zelené hrany jsou páry z $P$, červené čárkované dvojice z $N$ (nesedí vedle sebe).
+
+
+.Exercise:
+  title: 'Testová úloha 3.44 [6 bodů]'
+  label: tu-3-44
+
+  Nemocnice sestavuje rozpis pohotovostních služeb na dny $1,\dots,d$ pro lékaře z množiny $L$. Každý den slouží
+  "právě jeden".notion lékař. Lékař $l$ je nedostupný ve dnech z množiny $U_l\subseteq\{1,\dots,d\}$. Mezi dvěma
+  službami téhož lékaře musí být alespoň $r$ dní volna (služby ve dnech $t<t'$ jsou přípustné, jen když $t'-t>r$).
+  Každý lékař musí mít alespoň jednu službu a o svátcích $V\subseteq\{1,\dots,d\}$ nesmí mít žádný lékař více než jednu
+  službu.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje rozpis. Uveďte proměnné a jejich význam,
+      klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet proměnných a klauzulí
+      vzhledem k $d$, $|L|$, $r$, $|V|$ a $\sum_l|U_l|$.
+
+    .item:
+
+      Je $d=7$, $L=\{A,B,C\}$, $r=2$, $V=\{6,7\}$, $U_A=\{1,5\}$, $U_B=\{7\}$, $U_C=\emptyset$. Kolik lékařů je pro
+      $r=2$ nutných nejméně a proč? Spočítejte velikost formule a najděte rozpis. Co se stane, když navíc
+      $4\in U_C$?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{l,t}$ pro $l\in L$, $t\in\{1,\dots,d\}$: $x_{l,t}$ je pravdivá, právě když ve dni $t$
+  slouží lékař $l$. Celkem $|L|d$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Každý den někdo:".notion $\bigl(\bigvee_{l\in L}x_{l,t}\bigr)$ pro každé $t$; $d$ klauzulí.
+
+    .item:
+
+      "Každý den nejvýše jeden:".notion $(\lnot x_{l,t}\lor\lnot x_{l',t})$ pro $l\ne l'$; $d\binom{|L|}{2}$ klauzulí.
+
+    .item:
+
+      "Nedostupnost:".notion $(\lnot x_{l,t})$ pro $t\in U_l$; $\sum_l|U_l|$ klauzulí.
+
+    .item:
+
+      "Odpočinek:".notion $(\lnot x_{l,t}\lor\lnot x_{l,t'})$ pro každé $l$ a $t<t'\le t+r$; pro $r<d$ je takových dvojic
+      dní $rd-\binom{r+1}2$, tedy $|L|\bigl(rd-\binom{r+1}2\bigr)$ klauzulí.
+
+    .item:
+
+      "Každý lékař slouží:".notion $\bigl(\bigvee_{t}x_{l,t}\bigr)$ pro každé $l$; $|L|$ klauzulí.
+
+    .item:
+
+      "Svátky:".notion $(\lnot x_{l,t}\lor\lnot x_{l,t'})$ pro každé $l$ a $t<t'$ z $V$; $|L|\binom{|V|}{2}$ klauzulí.
+
+
+  "Dekódování:".notion ve dni $t$ slouží ten jediný lékař $l$, pro kterého je $x_{l,t}$ pravdivá (podle skupin 1 a 2).
+
+
+  "Velikost:".notion $|L|d$ proměnných a
+  $d+d\binom{|L|}2+\sum_l|U_l|+|L|\bigl(rd-\binom{r+1}2\bigr)+|L|+|L|\binom{|V|}2$ klauzulí.
+
+
+  "b) Instance.".notion Každé $r+1=3$ po sobě jdoucí dny mají podle skupiny 4 různé lékaře, proto jsou nutní aspoň $3$
+  lékaři. Máme právě $3$, takže se služby opakují s periodou $3$ a rozpis je dán prvními třemi dny. Formule má
+  $21$ proměnných a $7+21+3+3\cdot11+3+3\cdot1=70$ klauzulí. Lékař $A$ nesmí sloužit ve dnech $1,5$ a $B$ ve dni $7$, což
+  dá jediný rozpis (ověřeno skriptem):
+
+  .table:
+    columns: 'lccccccc'
+
+    .row:
+      head: true
+
+      den
+
+      $1$
+
+      $2$
+
+      $3$
+
+      $4$
+
+      $5$
+
+      $6$
+
+      $7$
+
+    .row:
+
+      lékař
+
+      $C$
+
+      $B$
+
+      $A$
+
+      $C$
+
+      $B$
+
+      $A$
+
+      $C$
+
+  Odpočinek i svátky platí ($C$ slouží $1,4,7$, o svátcích $6,7$ slouží různí lékaři). Je-li navíc $4\in U_C$, je formule
+  nesplnitelná ($71$ klauzulí): rozpis je s periodou $3$ jednoznačný a $C$ v něm slouží ve dni $4$.
+
+
+.Exercise:
+  title: 'Testová úloha 3.45 [6 bodů]'
+  label: tu-3-45
+
+  Turnaj se hraje ve $g$ skupinách. Týmy jsou rozdělené do $k$ košů po $g$ týmech. Los má přiřadit každý tým do jedné
+  skupiny tak, aby z "každého koše byl v každé skupině právě jeden tým".notion a aby
+  "žádné dva týmy téže federace nebyly ve stejné skupině".notion. Množina $F\subseteq T\times\{1,\dots,g\}$ jsou už předlosované týmy: $(t,s)\in F$
+  znamená, že tým $t$ je ve skupině $s$. $T$ je množina všech týmů, $|T|=kg$, a $E$ je množina dvojic týmů ze
+  stejné federace.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když takový los existuje. Uveďte proměnné a jejich význam,
+      klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet proměnných a klauzulí
+      vzhledem ke $k$, $g$, $|E|$ a $|F|$.
+
+    .item:
+
+      Tři koše po třech týmech: $\{1a,1b,1c\}$, $\{2a,2b,2c\}$, $\{3a,3b,3c\}$. Federace jsou $X=\{1a,2a,3a\}$,
+      $Y=\{1b,2b\}$, $Z=\{1c,3b\}$, $W=\{2c,3c\}$ (ostatní týmy jsou samy). Spočítejte velikost formule, najděte los
+      s předlosovaným týmem $1a$ ve skupině $1$ a rozhodněte, zda lze navíc dát $2a$ také do skupiny $1$.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{t,s}$ pro $t\in T$, $s\in\{1,\dots,g\}$: $x_{t,s}$ je pravdivá, právě když je tým $t$
+  ve skupině $s$. Celkem $kg\cdot g=kg^2$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Tým je v nějaké skupině:".notion $(x_{t,1}\lor\dots\lor x_{t,g})$ pro každé $t$; $kg$ klauzulí.
+
+    .item:
+
+      "Tým v nejvýše jedné skupině:".notion $(\lnot x_{t,s}\lor\lnot x_{t,s'})$ pro $s<s'$; $kg\binom g2$ klauzulí.
+
+    .item:
+
+      "Z koše nejvýše jeden tým v každé skupině:".notion $(\lnot x_{t,s}\lor\lnot x_{t',s})$ pro dva různé týmy $t,t'$
+      téhož koše a každé $s$; $kg\binom g2$ klauzulí.
+
+    .item:
+
+      "Federace:".notion $(\lnot x_{t,s}\lor\lnot x_{t',s})$ pro $\{t,t'\}\in E$ a každé $s$; $g|E|$ klauzulí.
+
+    .item:
+
+      "Předlosování:".notion $(x_{t,s})$ pro $(t,s)\in F$; $|F|$ klauzulí.
+
+
+  "Proč stačí tyto skupiny.".notion Koš má $g$ týmů a skupin je $g$. Podle skupin 1 až 3 má každý tým skupinu a dva týmy
+  téhož koše nejsou ve stejné skupině, tedy týmy koše zaberou $g$ různých skupin, tj. každou právě jednou. Klauzuli
+  „v každé skupině je tým z koše“ proto nepotřebujeme. Dekódování: tým $t$ je ve skupině $s$, pro kterou je
+  $x_{t,s}$ pravdivá.
+
+
+  "Velikost:".notion $kg^2$ proměnných a $kg+2kg\binom g2+g|E|+|F|$ klauzulí.
+
+
+  "b) Instance.".notion Je $k=g=3$, $|E|=6$ (dvojice $1a2a$, $1a3a$, $2a3a$, $1b2b$, $1c3b$, $2c3c$) a $F=\{(1a,1)\}$,
+  tedy $27$ proměnných a $9+27+27+18+1=82$ klauzulí. Los má $8$ řešení (ověřeno skriptem), například skupina $1$:
+  $1a,2b,3b$; skupina $2$: $1b,2a,3c$; skupina $3$: $1c,2c,3a$. Přidáním $(2a,1)$ ($83$ klauzulí) se formule stane
+  nesplnitelnou: $1a$ a $2a$ patří do federace $X$ a dvojice $(\lnot x_{1a,1}\lor\lnot x_{2a,1})$ je klauzule skupiny 4.
+
+
+.Exercise:
+  title: 'Testová úloha 3.46 [6 bodů]'
+  label: tu-3-46
+
+  Liga se $n$ týmy ($n$ sudé) hraje kola $1,\dots,R$ podle pevného rozpisu: v každém kole každý tým hraje právě jeden
+  zápas, zápas je dvojice týmů. Rozpis neříká, kdo hraje doma. Cílem je u každého zápasu určit domácí tým tak, aby
+  platilo: v každém zápase je "právě jeden domácí".notion, žádný tým nehraje
+  "tři kola po sobě doma ani tři kola po sobě venku".notion, a stadion týmu $t$ je v kolech množiny
+  $S_t\subseteq\{1,\dots,R\}$ nedostupný (tým $t$ v nich hraje venku).
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když takové určení domácích existuje. Uveďte proměnné
+      a jejich význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet
+      proměnných a klauzulí vzhledem k $n$, $R$ a $\sum_t|S_t|$.
+
+    .item:
+
+      Je $n=6$, $R=5$ a rozpis (zápasy v kolech): $1$: $16,25,34$; $2$: $15,46,23$; $3$: $14,35,26$; $4$: $13,24,56$;
+      $5$: $12,36,45$. Je $S_3=\{1,2\}$. Spočítejte velikost formule a najděte rozpis domácích. Co se změní, když
+      navíc $S_4=\{1\}$?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $h_{t,r}$ pro tým $t$ a kolo $r$: $h_{t,r}$ je pravdivá, právě když tým $t$ hraje v kole $r$
+  doma. Celkem $nR$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "V zápase právě jeden domácí:".notion pro každý zápas $\{u,v\}$ v kole $r$ klauzule $(h_{u,r}\lor h_{v,r})$
+      a $(\lnot h_{u,r}\lor\lnot h_{v,r})$ (aspoň jeden a nejvýše jeden, tj. $h_{u,r}\oplus h_{v,r}$). Zápasů je v kole
+      $n/2$, celkem $nR$ klauzulí.
+
+    .item:
+
+      "Ne tři kola po sobě stejně:".notion pro každé $t$ a $r=1,\dots,R-2$ klauzule
+      $(h_{t,r}\lor h_{t,r+1}\lor h_{t,r+2})$ (ne třikrát venku) a
+      $(\lnot h_{t,r}\lor\lnot h_{t,r+1}\lor\lnot h_{t,r+2})$ (ne třikrát doma); $2n(R-2)$ klauzulí.
+
+    .item:
+
+      "Nedostupný stadion:".notion $(\lnot h_{t,r})$ pro $r\in S_t$; $\sum_t|S_t|$ klauzulí.
+
+
+  "Dekódování:".notion v zápase $\{u,v\}$ v kole $r$ je domácí ten z dvojice, jehož proměnná je pravdivá; skupina 1
+  zaručuje, že je to právě jeden.
+
+
+  "Velikost:".notion $nR$ proměnných a $nR+2n(R-2)+\sum_t|S_t|$ klauzulí.
+
+
+  "b) Instance.".notion $30$ proměnných a $30+36+2=68$ klauzulí. Rozpis (D = doma, V = venku; sloupce jsou kola
+  $1,\dots,5$; ověřeno skriptem, všech řešení je $132$):
+
+  .table:
+    columns: 'lccccc'
+
+    .row:
+      head: true
+
+      tým
+
+      $1$
+
+      $2$
+
+      $3$
+
+      $4$
+
+      $5$
+
+    .row:
+
+      $1$
+
+      D
+
+      V
+
+      D
+
+      D
+
+      V
+
+    .row:
+
+      $2$
+
+      D
+
+      D
+
+      V
+
+      D
+
+      D
+
+    .row:
+
+      $3$
+
+      V
+
+      V
+
+      D
+
+      V
+
+      D
+
+    .row:
+
+      $4$
+
+      D
+
+      D
+
+      V
+
+      V
+
+      D
+
+    .row:
+
+      $5$
+
+      V
+
+      D
+
+      V
+
+      D
+
+      V
+
+    .row:
+
+      $6$
+
+      V
+
+      V
+
+      D
+
+      V
+
+      V
+
+  Každý zápas má jednoho domácího (např. kolo $1$: $1$ proti $6$, $2$ proti $5$, $4$ proti $3$) a v žádném řádku nejsou
+  tři stejná písmena po sobě. Přidáním $S_4=\{1\}$ ($69$ klauzulí) je formule nesplnitelná: $3$ i $4$ musí hrát v kole $1$
+  venku, ale spolu hrají zápas $34$, v němž má být jeden z nich doma (skupina 1).
+
+
+.Exercise:
+  title: 'Testová úloha 3.47 [6 bodů]'
+  label: tu-3-47
+
+  Turnaj se hraje vyřazovacím systémem pro $n=2^k$ hráčů $H$ ($n\ge4$). Pavouk má pozice $1,\dots,n$ a v 1. kole spolu
+  hrají hráči na pozicích $2i-1$ a $2i$ pro $i=1,\dots,n/2$. Na každé pozici je "právě jeden".notion hráč a každý hráč
+  je na "právě jedné".notion pozici. Nasazený hráč $s_1$ musí být na pozici $1$ a nasazený hráč $s_2$ v dolní polovině
+  pavouka (na pozici $n/2+1,\dots,n$). Dále je dána množina dvojic $K\subseteq\binom H2$ hráčů téhož klubu, kteří
+  "nesmějí hrát proti sobě v 1. kole".notion.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když takové rozlosování existuje. Uveďte proměnné a jejich
+      význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet proměnných a klauzulí
+      vzhledem k $n$ a $|K|$.
+
+    .item:
+
+      Je $n=8$, hráči $1,\dots,8$, nasazení $s_1=1$, $s_2=2$. Kluby: $\{1,4,6\}$, $\{2,5\}$, $\{3,7,8\}$ (každá dvojice
+      hráčů ze stejného klubu je v $K$, tedy $|K|=7$). Spočítejte velikost formule a ověřte, že rozlosování
+      $1,3,\,4,7,\,2,6,\,5,8$ (hráči na pozicích $1,\dots,8$) je model. Proč je formule nesplnitelná, když se hráči $3$ a $7$ přestěhují do
+      klubu $\{1,4,6\}$ (ten má pak pět členů)?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{h,p}$ pro $h\in H$, $p\in\{1,\dots,n\}$: $x_{h,p}$ je pravdivá, právě když hráč $h$ stojí
+  na pozici $p$. Celkem $n^2$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Hráč někde:".notion $(x_{h,1}\lor\dots\lor x_{h,n})$ pro každé $h$; $n$ klauzulí.
+
+    .item:
+
+      "Hráč nejvýše na jedné pozici:".notion $(\lnot x_{h,p}\lor\lnot x_{h,p'})$ pro $p<p'$; $n\binom n2$ klauzulí.
+
+    .item:
+
+      "Pozice nejvýše jeden hráč:".notion $(\lnot x_{h,p}\lor\lnot x_{h',p})$ pro $h\ne h'$; $n\binom n2$ klauzulí.
+      Spolu s 1 a 2 je přiřazení vzájemně jednoznačné.
+
+    .item:
+
+      "Nasazení:".notion $(x_{s_1,1})$ a $\bigl(\bigvee_{p>n/2}x_{s_2,p}\bigr)$; $2$ klauzule.
+
+    .item:
+
+      "Klub se v 1. kole nepotká:".notion pro $\{g,h\}\in K$ a každé $i=1,\dots,n/2$ klauzule
+      $(\lnot x_{g,2i-1}\lor\lnot x_{h,2i})$ a $(\lnot x_{g,2i}\lor\lnot x_{h,2i-1})$; $n|K|$ klauzulí.
+
+
+  "Dekódování:".notion na pozici $p$ stojí ten jediný hráč $h$, pro kterého je $x_{h,p}$ pravdivá.
+
+
+  "Velikost:".notion $n^2$ proměnných a $n+n^2(n-1)+2+n|K|$ klauzulí.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-81
+      options: 'x=1cm,y=1cm'
+
+      \foreach \p/\n/\c in {1/1/So,2/3/Sp,3/4/So,4/7/Sp,5/2/Sl,6/6/So,7/5/Sl,8/8/Sp} {
+        \node[font=\scriptsize,text=black!60,anchor=east] at (-0.75,{-0.6*\p}) {$\p$};
+        \node[font=\scriptsize,text=black!60,anchor=west] at (0.35,{-0.6*\p}) {\c};
+      }
+      \foreach \p/\n in {1/1,2/3,3/4,4/7,5/2,6/6,7/5,8/8} \node[v,minimum size=5mm,font=\scriptsize] at (0,{-0.6*\p}) {$\n$};
+      \foreach \a/\b/\m in {-0.6/-1.2/-0.9,-1.8/-2.4/-2.1,-3.0/-3.6/-3.3,-4.2/-4.8/-4.5}
+        \draw[e] (1.0,\a)--(1.6,\a)--(1.6,\b)--(1.0,\b) (1.6,\m)--(2.3,\m);
+      \foreach \a/\b/\m in {-0.9/-2.1/-1.5,-3.3/-4.5/-3.9}
+        \draw[e] (2.3,\a)--(2.9,\a)--(2.9,\b)--(2.3,\b) (2.9,\m)--(3.6,\m);
+      \draw[e] (3.6,-1.5)--(4.2,-1.5)--(4.2,-3.9)--(3.6,-3.9) (4.2,-2.7)--(4.9,-2.7);
+      \node[note] at (1.6,-5.4) {1. kolo};
+
+  Obrázek: rozlosování $1,3,4,7,2,6,5,8$ (čísla vlevo jsou pozice, vpravo kluby So, Sl, Sp). V 1. kole hrají
+  $(1,3)$, $(4,7)$, $(2,6)$, $(5,8)$, v žádném z nich nejsou hráči stejného klubu, hráč $1$ je na pozici $1$ a nasazený $2$
+  na pozici $5$ v dolní polovině.
+
+
+  "b) Instance.".notion $64$ proměnných a $8+448+2+8\cdot7=514$ klauzulí. Rozlosování z obrázku je model:
+  nasazení platí a 1. kolo tvoří dvojice So–Sp, Sp–So, Sl–So, Sl–Sp, tedy žádná dvojice z $K$. Má-li klub pět členů,
+  formule je nesplnitelná podle Dirichletova principu: v 1. kole jsou jen $4$ zápasy, takže dva z pěti členů
+  skončí v téže dvojici, což skupina 5 zakazuje (přidané dvojice klubu dají $|K|=11$ a formule nesplnitelná, ověřeno
+  skriptem).
+
+
+.Exercise:
+  title: 'Testová úloha 3.48 [6 bodů]'
+  label: tu-3-48
+
+  "Sociální golfisté.".notion Je dáno $n=3g$ golfistů ($g\ge2$) a $w$ týdnů. Každý týden se golfisté rozdělí na
+  $g$ trojic (každý hraje v "právě jedné".notion trojici). Cílem je rozpis, v němž
+  "žádná dvojice golfistů nehraje ve stejné trojici ve dvou různých týdnech".notion.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když rozpis na $w$ týdnů existuje. Uveďte proměnné a jejich
+      význam (pomocné proměnné jsou dovoleny), klauzule po skupinách (u každé skupiny napište, co zajišťuje),
+      dekódování a počet proměnných a klauzulí vzhledem k $n$, $g$ a $w$.
+
+    .item:
+
+      Je $n=9$. Spočítejte velikost formule pro $w=4$ a $w=5$. Existuje rozpis na čtyři týdny? A proč neexistuje
+      na pět týdnů (zdůvodněte bez řešiče)?
+
+
+.Solution:
+
+  "a) Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $x_{p,s,t}$ pro golfistu $p$, trojici $s\in\{1,\dots,g\}$ a týden $t\in\{1,\dots,w\}$: $x_{p,s,t}$ je pravdivá, právě když $p$ hraje v týdnu $t$ v trojici $s$ ($ngw$ proměnných);
+
+    .item:
+
+      $m_{p,q,t}$ pro dvojici $\{p,q\}$ a týden $t$: $m_{p,q,t}$ znamená „$p$ a $q$ hrají v týdnu $t$ spolu“
+      ($\binom n2w$ proměnných). Klauzule vynutí jen směr „hrají-li spolu, pak $m=1$“, a to stačí.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Golfista má trojici:".notion $(x_{p,1,t}\lor\dots\lor x_{p,g,t})$ pro každé $p,t$; $nw$ klauzulí.
+
+    .item:
+
+      "Nejvýše jednu:".notion $(\lnot x_{p,s,t}\lor\lnot x_{p,s',t})$ pro $s<s'$; $nw\binom g2$ klauzulí.
+
+    .item:
+
+      "Trojice má nejvýše tři členy:".notion $(\lnot x_{p_1,s,t}\lor\dots\lor\lnot x_{p_4,s,t})$
+      pro každou čtveřici golfistů, trojici $s$ a týden $t$; $gw\binom n4$ klauzulí. Protože
+      $n=3g$ golfistů je v $g$ trojicích po nejvýše třech, má každá trojice právě tři.
+
+    .item:
+
+      "Spolu hrající:".notion $(\lnot x_{p,s,t}\lor\lnot x_{q,s,t}\lor m_{p,q,t})$ pro každou dvojici, trojici $s$
+      a týden $t$; $\binom n2wg$ klauzulí.
+
+    .item:
+
+      "Dvojice nejvýše jednou:".notion $(\lnot m_{p,q,t}\lor\lnot m_{p,q,u})$ pro každou dvojici a $t<u$;
+      $\binom n2\binom w2$ klauzulí.
+
+
+  "Dekódování:".notion v týdnu $t$ je v trojici $s$ golfista $p$, pro kterého je $x_{p,s,t}$ pravdivá. "Správnost:".notion
+  ze skupin 1 až 3 je každý týden rozdělení na trojice, skupiny 4 a 5 zakazují, aby dvojice byla spolu ve dvou týdnech.
+
+
+  "Velikost:".notion $ngw+\binom n2w$ proměnných a
+  $nw+nw\binom g2+gw\binom n4+gw\binom n2+\binom n2\binom w2$ klauzulí. Bez proměnných $m$ by stačily čtyřliterální klauzule
+  $(\lnot x_{p,s,t}\lor\lnot x_{q,s,t}\lor\lnot x_{p,s',u}\lor\lnot x_{q,s',u})$, kterých je $\binom n2\binom w2g^2$
+  (pro $n=9$, $w=4$ je to $1944$ místo $432+216=648$).
+
+
+  "b) Instance.".notion Pro $n=9$, $g=3$:
+
+  .itemize:
+
+    .item:
+
+      "$w=4$:".notion $108+144=252$ proměnných a $36+108+1512+432+216=2304$ klauzulí. Rozpis existuje (afinní rovina
+      řádu $3$, ověřeno skriptem), viz níže.
+
+    .item:
+
+      "$w=5$:".notion $315$ proměnných a $45+135+1890+540+360=2970$ klauzulí. Formule je nesplnitelná: golfista
+      potkává každý týden dva nové spoluhráče, za $w$ týdnů $2w$ různých, ale má jen $n-1=8$ možných spoluhráčů, takže
+      $2w\le8$, tedy $w\le4$.
+
+  Rozpis pro $w=4$ (hráči $1,\dots,9$, trojice oddělené svislicí):
+
+  .itemize:
+
+    .item:
+
+      týden 1: $123\mid456\mid789$;
+
+    .item:
+
+      týden 2: $147\mid258\mid369$;
+
+    .item:
+
+      týden 3: $159\mid267\mid348$;
+
+    .item:
+
+      týden 4: $168\mid249\mid357$.
+
+  Každý týden jsou to tři trojice a všech $4\cdot3\cdot3=36=\binom92$ dvojic je různých, tj. každá dvojice golfistů
+  je spolu právě jednou.
+
+
+.Exercise:
+  title: 'Testová úloha 3.49 [6 bodů]'
+  label: tu-3-49
+
+  Správce serveru chce aktualizovat sadu softwarových balíčků $B$. Právě nainstalované jsou balíčky z množiny
+  $I\subseteq B$. Je dán seznam "závislostí".notion: závislost $(p,D)$ s $p\in B$, $D\subseteq B$ znamená, že je-li
+  balíček $p$ nainstalován, musí být nainstalován "aspoň jeden".notion balíček z $D$. Dále je dána množina
+  "konfliktů".notion $K\subseteq\binom B2$ (konfliktní balíčky nesmějí být nainstalovány zároveň), množina "cílových".notion balíčků
+  $T\subseteq B$, které musí být po aktualizaci nainstalovány, a číslo $k$, $1\le k<|I|$. Z původních balíčků $I$ se smí
+  "odinstalovat nejvýše $k$".notion.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje výsledná sada balíčků splňující všechny
+      požadavky. Uveďte proměnné a jejich význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje),
+      dekódování a počet proměnných a klauzulí vzhledem k $|B|$, $|I|$, $k$, $|T|$, počtu závislostí $|\Delta|$ a $|K|$.
+      Omezení na $k$ zakódujte sekvenčním čítačem (cvičení .reference:cv-7-4).
+
+    .item:
+
+      Je $B=\{web,lib_1,lib_2,ed,plg,db\}$, $I=\{lib_1,ed,plg,db\}$, $T=\{web\}$, konflikt $\{lib_1,lib_2\}$,
+      závislosti: $web\to lib_2$, $ed\to lib_1\lor lib_2$, $plg\to lib_1$, $plg\to ed$, $db\to lib_1$ (obrázek níže).
+      Rozhodněte pro $k=2$ a $k=3$ a spočítejte velikost obou formulí.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-82
+      options: 'x=1cm,y=1cm'
+
+      \node[blok,fill=acc!15,thick] (web) at (0,2) {web};
+      \node[blokd] (ed) at (2.6,2) {ed};
+      \node[blokd] (plg) at (5.2,2) {plg};
+      \node[blokd] (db) at (7.8,2) {db};
+      \node[blok] (l2) at (1.3,0) {lib$_2$};
+      \node[blokd] (l1) at (5.2,0) {lib$_1$};
+      \draw[flow] (web)--(l2);
+      \draw[flow] (ed)--(l2);
+      \draw[flow] (ed)--(l1);
+      \draw[flow] (plg)--(l1);
+      \draw[flow] (plg)--(ed);
+      \draw[flow] (db)--(l1);
+      \draw[ebad] (l2)--node[lab]{konflikt}(l1);
+      \node[note,anchor=west] at (6.3,0.2) {modře: nainstalováno, zeleně: cíl;\\ $ed$ vyžaduje $lib_1$ nebo $lib_2$};
+
+  Obrázek: šipka $p\to q$ je závislost „$p$ vyžaduje $q$“.
+
+
+.Solution:
+
+  "a) Proměnné.".notion
+
+  .itemize:
+
+    .item:
+
+      $y_p$ pro $p\in B$: $y_p$ je pravdivá, právě když je $p$ po aktualizaci nainstalován ($|B|$ proměnných);
+
+    .item:
+
+      $s_{i,j}$ pro $i=1,\dots,|I|-1$, $j=1,\dots,k$ (sekvenční čítač): „mezi prvními $i$ balíčky z $I$ jsou aspoň $j$
+      odinstalované“ ($k(|I|-1)$ proměnných).
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Cíl:".notion $(y_t)$ pro $t\in T$; $|T|$ klauzulí.
+
+    .item:
+
+      "Závislost:".notion $\bigl(\lnot y_p\lor\bigvee_{q\in D}y_q\bigr)$ pro každou závislost $(p,D)$; $|\Delta|$ klauzulí.
+
+    .item:
+
+      "Konflikt:".notion $(\lnot y_p\lor\lnot y_q)$ pro $\{p,q\}\in K$; $|K|$ klauzulí.
+
+    .item:
+
+      "Nejvýše $k$ odinstalovaných:".notion očíslujme $I=\{p_1,\dots,p_n\}$ a označme $x_i=\lnot y_{p_i}$ ($p_i$ je
+      odinstalován). Čítač z cvičení .reference:cv-7-4 nad $x_1,\dots,x_n$ dá klauzule
+      $(y_{p_i}\lor s_{i,1})$, $(\lnot s_{i-1,j}\lor s_{i,j})$, $(y_{p_i}\lor\lnot s_{i-1,j-1}\lor s_{i,j})$ a
+      $(y_{p_i}\lor\lnot s_{i-1,k})$ pro příslušná $i,j$; celkem $n+2nk-4k$ klauzulí, kde $n=|I|$.
+
+
+  "Dekódování:".notion nainstalované jsou balíčky $p$ s pravdivým $y_p$. "Správnost:".notion skupiny 1 až 3 jsou
+  požadavky ze zadání. Ve skupině 4 je $s_{i,j}$ vynuceno, kdykoli je mezi prvními $i$ balíčky z $I$ aspoň $j$
+  odinstalovaných, a poslední klauzule zakáže $(k+1)$-ní odinstalovaný. Z platné sady tedy ohodnocení sestavíme
+  a naopak.
+
+
+  "Velikost:".notion $|B|+k(|I|-1)$ proměnných a $|T|+|\Delta|+|K|+2|I|k+|I|-4k$ klauzulí.
+
+
+  "b) Instance.".notion
+
+  .itemize:
+
+    .item:
+
+      "$k=2$:".notion $6+2\cdot3=12$ proměnných a $1+5+1+(4+16-8)=19$ klauzulí. Formule je nesplnitelná: cíl $web$ vyžaduje
+      $lib_2$, ten je v konfliktu s $lib_1$, takže se $lib_1$ odinstaluje. Pak se musí odinstalovat i $plg$ a $db$,
+      které $lib_1$ vyžadují, to jsou tři balíčky z $I$.
+
+    .item:
+
+      "$k=3$:".notion $6+3\cdot3=15$ proměnných a $1+5+1+(4+24-12)=23$ klauzulí. Formule je splnitelná
+      s jediným modelem: nainstalované jsou $web$, $lib_2$, $ed$, odinstalované $lib_1$, $plg$, $db$ (ověřeno
+      skriptem). Závislosti: $web\to lib_2$ a $ed\to lib_2$ platí, konflikt platí.
+
+
+.Exercise:
+  title: 'Testová úloha 3.50 [6 bodů]'
+  label: tu-3-50
+
+  Letiště přiděluje letadla k odbavovacím branám $1,\dots,q$, které jsou v řadě za sebou. Každý let $\ell\in F$ stojí
+  u brány v časovém intervalu $[a_\ell,b_\ell)$ (včetně obsluhy) a je přidělen "právě jedné".notion bráně. Dva lety,
+  jejichž intervaly se překrývají, nesmějí být u stejné brány. Letadla z množiny $W\subseteq F$ jsou široká a smějí
+  stát jen u velkých bran z množiny $G\subseteq\{1,\dots,q\}$. Pro dvojice letů $P\subseteq\binom F2$ s přestupujícími
+  cestujícími musí být brány "stejné nebo sousední".notion (číslem se liší nejvýše o $1$).
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Sestrojte formuli v KNF, která je splnitelná, právě když existuje přidělení bran. Uveďte proměnné a jejich
+      význam, klauzule po skupinách (u každé skupiny napište, co zajišťuje), dekódování a počet proměnných
+      a klauzulí vzhledem k $|F|$, $q$, $|W|$, $|G|$, $|P|$ a počtu překrývajících se dvojic $|O|$.
+
+    .item:
+
+      Lety $L_1$ až $L_5$ s intervaly $8{:}00$–$9{:}30$, $8{:}30$–$10{:}00$, $9{:}00$–$10{:}30$, $9{:}45$–$11{:}00$
+      a $10{:}15$–$11{:}30$, tři brány, $W=\{L_1,L_4\}$, $G=\{1\}$, $P=\{\{L_3,L_5\},\{L_2,L_4\}\}$.
+      Spočítejte velikost formule a najděte přidělení. Kolik bran je nejméně nutných?
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{\ell,b}$ pro $\ell\in F$, $b\in\{1,\dots,q\}$: $x_{\ell,b}$ je pravdivá, právě když je let
+  $\ell$ přidělen bráně $b$. Celkem $|F|q$ proměnných.
+
+
+  "Klauzule.".notion Označme $O$ množinu dvojic letů, jejichž intervaly se překrývají, tj. $a_\ell<b_m$ a $a_m<b_\ell$.
+
+  .enumerate:
+
+    .item:
+
+      "Let má bránu:".notion $(x_{\ell,1}\lor\dots\lor x_{\ell,q})$ pro každé $\ell$; $|F|$ klauzulí.
+
+    .item:
+
+      "Nejvýše jednu bránu:".notion $(\lnot x_{\ell,b}\lor\lnot x_{\ell,b'})$ pro $b<b'$; $|F|\binom q2$ klauzulí.
+
+    .item:
+
+      "Překrývající se lety jinde:".notion $(\lnot x_{\ell,b}\lor\lnot x_{m,b})$ pro $\{\ell,m\}\in O$ a každé $b$;
+      $q|O|$ klauzulí.
+
+    .item:
+
+      "Široká letadla:".notion $(\lnot x_{\ell,b})$ pro $\ell\in W$ a $b\notin G$; $|W|(q-|G|)$ klauzulí.
+
+    .item:
+
+      "Přestupy:".notion $(\lnot x_{\ell,b}\lor x_{m,b-1}\lor x_{m,b}\lor x_{m,b+1})$ pro $\{\ell,m\}\in P$ a každé
+      $b$ (neexistující brány $0$ a $q+1$ vynecháme); $q|P|$ klauzulí. Sousedství je symetrické, stačí jeden směr.
+
+
+  "Dekódování:".notion let $\ell$ stojí u té brány $b$, pro kterou je $x_{\ell,b}$ pravdivá (jediné podle skupin 1 a 2).
+
+
+  "Velikost:".notion $|F|q$ proměnných a $|F|+|F|\binom q2+q|O|+|W|(q-|G|)+q|P|$ klauzulí.
+
+
+  "b) Instance.".notion Překrývají se dvojice $L_1L_2$, $L_1L_3$, $L_2L_3$, $L_2L_4$, $L_3L_4$, $L_3L_5$, $L_4L_5$,
+  tedy $|O|=7$. Formule má $15$ proměnných a $5+15+21+2\cdot2+3\cdot2=51$ klauzulí. $L_1,L_4$ jsou široké, tedy u brány $1$.
+  Lety $L_2,L_3$ se překrývají s $L_1$, takže jsou u bran $2,3$; $L_2$ je v $P$ s $L_4$ (u brány $1$), tedy
+  $L_2$ u brány $2$ a $L_3$ u brány $3$. $L_5$ se překrývá s $L_3$ a $L_4$, zbývá brána $2$, což splňuje přestup
+  $L_3L_5$. Jediné přidělení je $(1,2,3,1,2)$ pro $L_1,\dots,L_5$ (ověřeno skriptem). Nejméně jsou nutné $3$ brány,
+  protože $L_1,L_2,L_3$ se po dvou překrývají; se dvěma branami je formule nesplnitelná.
+
+  .centered:
+
+    !tikz:
+      filename: 17g-dalsi-ilp-83
+      options: 'x=1cm,y=1cm'
+
+      \tikzset{lt/.style={draw=defc!80!black,fill=defc!12,rounded corners=2pt,minimum height=6mm,inner sep=1pt,font=\scriptsize},
+        lw/.style={lt,draw=acc!80!black,fill=acc!20}}
+      \foreach \g in {1,2,3} \node[font=\scriptsize,anchor=east] at (-0.1,{-0.9*\g}) {brána \g};
+      \foreach \h/\x in {8/0,9/2,10/4,11/6} {
+        \draw[black!30] (\x,-0.4)--(\x,-3.1);
+        \node[font=\scriptsize,text=black!60] at (\x,-0.2) {$\h{:}00$};
+      }
+      \node[lw,minimum width=3cm,anchor=west] at (0,-0.9) {$L_1$};
+      \node[lw,minimum width=2.5cm,anchor=west] at (3.5,-0.9) {$L_4$};
+      \node[lt,minimum width=3cm,anchor=west] at (1,-1.8) {$L_2$};
+      \node[lt,minimum width=2.5cm,anchor=west] at (4.5,-1.8) {$L_5$};
+      \node[lt,minimum width=3cm,anchor=west] at (2,-2.7) {$L_3$};
+
+  Obrázek: přidělení $(1,2,3,1,2)$; zeleně široká letadla na velké bráně $1$. Svislé čáry jsou celé hodiny.

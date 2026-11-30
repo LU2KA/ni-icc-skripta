@@ -1359,3 +1359,195 @@ s voláním orákula (oddíl .reference:ch-graf-redukce-s-orakulem-a-vycisliteln
     číslice za prvek v základu $q+1$ a počítací číslice, která zakáže přenosy
 
     B 4.13
+
+  .row:
+
+    "$\prob{Clique}\redp\prob{Barevná klika}$"#red-tu-4-1
+
+    $k$ kopií grafu jako třídy, hrany mezi kopiemi podle $E$
+
+    B T4.1
+
+  .row:
+
+    "$\prob{Independent Set}\redp\prob{Dvě nezávislé množiny}$"#red-tu-4-2
+
+    dvě kopie grafu a všechny hrany mezi kopiemi
+
+    B T4.2
+
+  .row:
+
+    "$\prob{Independent Set}\redp\prob{2-packing}$"#red-tu-4-3
+
+    vrchol za každou hranu, nové vrcholy tvoří kliku
+
+    B T4.3
+
+  .row:
+
+    "$\prob{Vertex Cover}\redp\prob{Pokrytí čtyřcyklů}$"#red-tu-4-4
+
+    každá hrana se změní na čtyřcyklus se dvěma novými vrcholy
+
+    B T4.4
+
+  .row:
+
+    "$\prob{Dominating Set}\redp\prob{2-dominující množina}$"#red-tu-4-5
+
+    ke každému vrcholu list, $k'=k+n$
+
+    B T4.5
+
+  .row:
+
+    "$\prob{Dominating Set}\redp\prob{Dominující klika}$"#red-tu-4-6
+
+    vrstva 1 klika, vrstva 2 nezávislá s hranami podle $N[v]$
+
+    B T4.6
+
+  .row:
+
+    "$\prob{Dominating Set}\redp\prob{Totální dominující množina}$"#red-tu-4-7
+
+    bipartitní zdvojení podle $N[v]$, $k'=2k$
+
+    B T4.7
+
+  .row:
+
+    "$\prob{Clique}\redp\prob{2-klub}$"#red-tu-4-8
+
+    vrchol za každou hranu, nové vrcholy tvoří kliku, $k'=k+m$
+
+    B T4.8
+
+  .row:
+
+    "$\prob{3-SAT}\redp\prob{Hitting String}$"#red-tu-4-9
+
+    klauzule je řetězec, pozice je proměnná, znak je splňující hodnota
+
+    B T4.9
+
+  .row:
+
+    "$\prob{MaxCut}\redp\prob{Max DiCut}$"#red-tu-4-10
+
+    každá hrana se změní na dvě opačné orientované hrany
+
+    B T4.10
+
+  .row:
+
+    "$\prob{3-SAT}\redp\prob{MQ}$"#red-tu-4-11
+
+    součin dvou literálů pomocnou proměnnou, klauzule je rovnice $z_j\,f(\ell_3)=0$
+
+    B T4.11
+
+  .row:
+
+    "$\prob{3-Coloring}\redp\prob{Short Orientation}$"#red-tu-4-12
+
+    identita (Gallai–Roy): barva je délka nejdelšího sledu končícího ve vrcholu
+
+    B T4.12
+
+  .row:
+
+    "$\prob{HC}\redp\prob{Min SCSS}$"#red-tu-4-13
+
+    $k=n$: silně souvislý podgraf s $n$ hranami je hamiltonovská kružnice
+
+    B T4.13
+
+  .row:
+
+    "$\prob{MaxCut}\redp\prob{QUBO}$"#red-tu-4-14
+
+    $Q_{uu}=\deg u$, $Q_{uv}=-1$ pro hranu $uv$
+
+    B T4.14
+
+  .row:
+
+    "$\prob{3-SAT}\redp\prob{Rainbow Path}$"#red-tu-4-15
+
+    gadget proměnné se dvěma cestami, gadget klauzule se třemi vrcholy, barvy hlídají konflikty
+
+    B T4.15
+
+  .row:
+
+    "$\prob{3-Coloring}\redp\prob{Distance-2 Coloring}$"#red-tu-4-16
+
+    vrchol za každou hranu, nové vrcholy tvoří kliku, $k=m+3$
+
+    B T4.16
+
+  .row:
+
+    "$\prob{Set Cover}\redp\prob{Set Multicover}$"#red-tu-4-17
+
+    přidat množinu $U$, $k'=k+1$
+
+    B T4.17
+
+  .row:
+
+    "$\prob{Subset Sum}\redp\prob{Modular Subset Sum}$"#red-tu-4-18
+
+    modul $m=A+1$, aby se součet nezabalil
+
+    B T4.18
+
+  .row:
+
+    "$\prob{3DM}\redp\prob{Rainbow Matching}$"#red-tu-4-19
+
+    trojice $(x,y,z)$ je hrana $xy$ barvy $z$
+
+    B T4.19
+
+  .row:
+
+    "$\prob{X3C}\redp\prob{Room Assignment}$"#red-tu-4-20
+
+    kapacita $3$ a $k=q$ vynutí plné pokoje
+
+    B T4.20
+
+  .row:
+
+    "$\prob{Partition}\redp\prob{Weighted Completion Time}$"#red-tu-4-21
+
+    $p=w=a$, $K=\sum a^2/2+B^2/4$
+
+    B T4.21
+
+  .row:
+
+    "$\prob{Partition}\redp\prob{Two-Budget Matching}$"#red-tu-4-22
+
+    gadget $2\times2$ za každé číslo, rozpočty $\lfloor B/2\rfloor$
+
+    B T4.22
+
+  .row:
+
+    "$\prob{X3C}\redp\prob{Subset Product}$"#red-tu-4-23
+
+    prvky jsou prvočísla, množina je součin své trojice
+
+    B T4.23
+
+  .row:
+
+    "$\prob{Subset Sum}\redp\prob{Balance Weighing}$"#red-tu-4-24
+
+    dvojice závaží $D^i+a_i$ a $D^i$, $D=2A+4$
+
+    B T4.24

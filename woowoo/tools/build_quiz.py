@@ -3,7 +3,7 @@
 (<div class="... woo-exercise" id=…>) a jejich řešení (<details class="... woo-solution">, která hned následují),
 zařadí je podle typu úlohy zápočtového testu a uloží do javascripts/quiz-data.js (window.QUIZ_DATA).
 
-Zařazení: typové úlohy typ-T-k mají typ T, ukázkový test ut-T typ T, úlohy navíc podle tabulky v src/16a-jak-cist.woo
+Zařazení: typové úlohy typ-T-k a testové úlohy tu-T-k mají typ T, ukázkový test ut-T typ T, úlohy navíc podle tabulky v src/16a-jak-cist.woo
 (řádek „N – …“; část za „a ze sbírky“ je ze sbírky), cvičení podle tabulky CV níže.
 Spouští ho tools/build_web.sh po link_terms.py:  python3 tools/build_quiz.py ../skripta/html
 """
@@ -108,6 +108,8 @@ def main():
             lab = m.group(1)
             if lab.startswith("typ-"):
                 t, src = int(lab.split("-")[1]), "Typové úlohy"
+            elif lab.startswith("tu-"):
+                t, src = int(lab.split("-")[1]), "Testové úlohy"
             elif lab.startswith("ut-"):
                 t, src = int(lab.split("-")[1]), "Ukázkový test"
             elif lab in un:
@@ -138,7 +140,7 @@ def main():
                 "task": fix_links(body, page),
                 "solution": fix_links("".join(sols), page),
             })
-    order = {"Typové úlohy": 0, "Ukázkový test": 1, "Cvičení": 2, "Úlohy navíc": 3, "Sbírka": 4}
+    order = {"Typové úlohy": 0, "Testové úlohy": 1, "Ukázkový test": 2, "Cvičení": 3, "Úlohy navíc": 4, "Sbírka": 5}
 
     def key(it):
         nums = [int(x) for x in re.findall(r"\d+", it["id"])]

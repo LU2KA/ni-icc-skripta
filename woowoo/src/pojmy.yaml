@@ -1409,6 +1409,622 @@
   makro: []
   text: []
 
+- id: pojem-circuit-sat
+  title: 'Problém $\prob{Circuit-SAT}$ (Circuit-SAT (splnitelnost obvodu))'
+  body: |
+    **Vstup:** booleovský obvod s hradly AND, OR, NOT a jedním výstupem.
+
+    **Otázka:** existuje vstup, pro který obvod vydá $1$?
+  odkaz: tu-2-1
+  prob: [Circuit-SAT]
+  makro: []
+  text: []
+
+- id: pojem-min-sat
+  title: 'Problém $\prob{MIN-SAT}$'
+  body: |
+    **Vstup:** formule v KNF a číslo $k$.
+
+    **Otázka:** existuje ohodnocení, které splní nejvýše $k$ klauzulí?
+  odkaz: tu-2-5
+  prob: [MIN-SAT]
+  makro: []
+  text: []
+
+- id: pojem-exact-ones-sat
+  title: 'Problém $\prob{Exact-Ones SAT}$'
+  body: |
+    **Vstup:** formule v KNF a číslo $k$.
+
+    **Otázka:** existuje splňující ohodnocení s právě $k$ jedničkami?
+  odkaz: tu-2-8
+  prob: [Exact-Ones SAT]
+  makro: []
+  text: []
+
+- id: pojem-max-ones-sat
+  title: 'Problém $\prob{Max-Ones SAT}$'
+  body: |
+    **Vstup:** formule v KNF a číslo $k$.
+
+    **Otázka:** existuje splňující ohodnocení s aspoň $k$ jedničkami?
+  odkaz: tu-2-8
+  prob: [Max-Ones SAT]
+  makro: []
+  text: []
+
+- id: pojem-max-nae-sat
+  title: 'Problém $\prob{MAX-NAE-SAT}$'
+  body: |
+    **Vstup:** formule v KNF a číslo $k$.
+
+    **Otázka:** existuje ohodnocení, při kterém má aspoň $k$ klauzulí pravdivý i nepravdivý literál?
+  odkaz: tu-2-11
+  prob: [MAX-NAE-SAT]
+  makro: []
+  text: []
+
+- id: pojem-directed-fvs
+  title: 'Problém $\prob{Directed FVS}$ (Directed Feedback Vertex Set (orientovaná zpětnovazební množina))'
+  body: |
+    **Vstup:** orientovaný graf $D$ a číslo $k$.
+
+    **Otázka:** existuje množina nejvýše $k$ vrcholů, po jejímž smazání $D$ nemá orientovanou kružnici?
+  odkaz: tu-2-12
+  prob: [Directed FVS, Directed Feedback Vertex Set, DFVS]
+  makro: []
+  text: []
+
+- id: pojem-independent-dominating-set
+  title: 'Problém $\prob{Independent Dominating Set}$ (Independent Dominating Set (nezávislá dominující množina))'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje nezávislá množina nejvýše $k$ vrcholů, která je zároveň dominující?
+  odkaz: tu-2-14
+  prob: [Independent Dominating Set]
+  makro: []
+  text: []
+
+- id: pojem-odd-cycle-transversal
+  title: 'Problém $\prob{Odd Cycle Transversal}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina nejvýše $k$ vrcholů, po jejímž smazání je graf bipartitní?
+  odkaz: tu-2-15
+  prob: [Odd Cycle Transversal, OCT]
+  makro: []
+  text: []
+
+- id: pojem-cluster-vertex-deletion
+  title: 'Problém $\prob{Cluster Vertex Deletion}$'
+  body: |
+    **Vstup:** graf $G$ s vahami vrcholů a číslo $k$.
+
+    **Otázka:** lze smazat vrcholy o celkové váze nejvýše $k$ tak, aby zbylo disjunktní sjednocení klik?
+  odkaz: tu-2-16
+  prob: [Cluster Vertex Deletion]
+  makro: []
+  text: []
+
+- id: pojem-balanced-biclique
+  title: 'Problém $\prob{Balanced Biclique}$ (Balanced Biclique (vyvážená biklika))'
+  body: |
+    **Vstup:** graf $G$ a číslo $t$.
+
+    **Otázka:** obsahuje $G$ podgraf $K_{t,t}$ (ne nutně indukovaný)?
+  odkaz: tu-2-20
+  prob: [Balanced Biclique]
+  makro: []
+  text: []
+
+- id: pojem-dhc
+  title: 'Problém $\prob{DHC}$ (DHC (orientovaná hamiltonovská kružnice))'
+  body: |
+    **Vstup:** orientovaný graf $D$.
+
+    **Otázka:** má $D$ orientovanou kružnici procházející všemi vrcholy?
+  odkaz: tu-2-23
+  prob: [DHC]
+  makro: []
+  text: []
+
+- id: pojem-exact-cycle
+  title: 'Problém $\prob{Exact Cycle}$ (Exact Cycle (kružnice dané délky))'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** má $G$ kružnici délky přesně $k$?
+  odkaz: tu-2-25
+  prob: [Exact Cycle]
+  makro: []
+  text: []
+
+- id: pojem-bottleneck-tsp
+  title: 'Problém $\prob{Bottleneck TSP}$'
+  body: |
+    **Vstup:** úplný graf s vahami hran a číslo $B$.
+
+    **Otázka:** existuje hamiltonovská kružnice, jejíž každá hrana má váhu nejvýše $B$?
+  odkaz: tu-2-26
+  prob: [Bottleneck TSP]
+  makro: []
+  text: []
+
+- id: pojem-path-tsp
+  title: 'Problém $\prob{Path TSP}$'
+  body: |
+    **Vstup:** úplný graf s vahami hran a číslo $B$.
+
+    **Otázka:** existuje hamiltonovská cesta (libovolné konce) s celkovou vahou nejvýše $B$?
+  odkaz: tu-2-29
+  prob: [Path TSP]
+  makro: []
+  text: []
+
+- id: pojem-path-cover
+  title: 'Problém $\prob{Path Cover}$ (Path Cover (pokrytí cestami))'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** lze vrcholy rozdělit do nejvýše $k$ vrcholově disjunktních cest (i jednovrcholových)?
+  odkaz: tu-2-30
+  prob: [Path Cover]
+  makro: []
+  text: []
+
+- id: pojem-induced-path
+  title: 'Problém $\prob{Induced Path}$ (Induced Path (indukovaná cesta))'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina $S$ aspoň $k$ vrcholů, pro kterou je $G[S]$ cesta?
+  odkaz: tu-2-31
+  prob: [Induced Path]
+  makro: []
+  text: []
+
+- id: pojem-pm-s-konflikty
+  title: 'Problém $\prob{PM s konflikty}$ (Perfektní párování s konflikty)'
+  body: |
+    **Vstup:** graf $G$ a množina konfliktních dvojic hran.
+
+    **Otázka:** existuje perfektní párování, které neobsahuje obě hrany žádné konfliktní dvojice?
+  odkaz: tu-2-34
+  prob: [PM s konflikty]
+  makro: []
+  text: []
+
+- id: pojem-induced-matching
+  title: 'Problém $\prob{Induced Matching}$ (Induced Matching (indukované párování))'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje párování s aspoň $k$ hranami, mezi jehož hranami nevede žádná další hrana grafu?
+  odkaz: tu-2-36
+  prob: [Induced Matching]
+  makro: []
+  text: []
+
+- id: pojem-multiway-cut
+  title: 'Problém $\prob{Multiway Cut}$'
+  body: |
+    **Vstup:** graf s vahami hran, terminály $t_1,\dots,t_p$ a číslo $k$.
+
+    **Otázka:** lze odebrat hrany o celkové váze nejvýše $k$ tak, aby žádné dva terminály nebyly spojené?
+  odkaz: tu-2-40
+  prob: [Multiway Cut]
+  makro: []
+  text: []
+
+- id: pojem-graph-partitioning
+  title: 'Problém $\prob{Graph Partitioning}$ (Graph Partitioning (rozklad grafu))'
+  body: |
+    **Vstup:** graf $G$, čísla $s$ a $K$.
+
+    **Otázka:** lze vrcholy rozdělit do částí po nejvýše $s$ vrcholech tak, aby mezi částmi vedlo nejvýše $K$ hran?
+  odkaz: tu-2-43
+  prob: [Graph Partitioning]
+  makro: []
+  text: []
+
+- id: pojem-graph-balancing
+  title: 'Problém $\prob{Graph Balancing}$'
+  body: |
+    **Vstup:** graf s vahami hran a číslo $k$.
+
+    **Otázka:** lze hrany zorientovat tak, aby u každého vrcholu byl součet vah hran, které do něj vedou, nejvýše $k$?
+  odkaz: tu-2-44
+  prob: [Graph Balancing]
+  makro: []
+  text: []
+
+- id: pojem-two-target-subset-sum
+  title: 'Problém $\prob{Two-Target Subset Sum}$'
+  body: |
+    **Vstup:** čísla $a_1,\dots,a_n$ a cíle $T_1,T_2$.
+
+    **Otázka:** existují disjunktní množiny indexů $I,J$ se součty $T_1$ a $T_2$?
+  odkaz: tu-2-45
+  prob: [Two-Target Subset Sum]
+  makro: []
+  text: []
+
+- id: pojem-multiple-knapsack
+  title: 'Problém $\prob{Multiple Knapsack}$ (Multiple Knapsack (více batohů))'
+  body: |
+    **Vstup:** předměty s vahami a cenami, kapacity batohů a číslo $C$.
+
+    **Otázka:** lze předměty rozdělit do batohů bez přetečení s celkovou cenou aspoň $C$?
+  odkaz: tu-2-47
+  prob: [Multiple Knapsack]
+  makro: []
+  text: []
+
+- id: pojem-multiple-choice-knapsack
+  title: 'Problém $\prob{Multiple-Choice Knapsack}$'
+  body: |
+    **Vstup:** bloky předmětů (váha, cena), kapacita $H$ a číslo $C$.
+
+    **Otázka:** lze z každého bloku vybrat právě jeden předmět s celkovou vahou nejvýše $H$ a cenou aspoň $C$?
+  odkaz: tu-2-48
+  prob: [Multiple-Choice Knapsack]
+  makro: []
+  text: []
+
+- id: pojem-change-making
+  title: 'Problém $\prob{Change Making}$ (Change Making (placení mincemi))'
+  body: |
+    **Vstup:** hodnoty mincí $c_1,\dots,c_m$, částka $T$ a číslo $k$ (binárně).
+
+    **Otázka:** lze zaplatit přesně $T$ nejvýše $k$ mincemi (každé hodnoty libovolně mnoho)?
+  odkaz: tu-2-49
+  prob: [Change Making]
+  makro: []
+  text: []
+
+- id: pojem-equal-subset-sum
+  title: 'Problém $\prob{Equal Subset Sum}$'
+  body: |
+    **Vstup:** kladná čísla $a_1,\dots,a_n$.
+
+    **Otázka:** existují dvě disjunktní neprázdné množiny indexů se stejným součtem?
+  odkaz: tu-2-50
+  prob: [Equal Subset Sum]
+  makro: []
+  text: []
+
+- id: pojem-barevna-klika
+  title: 'Problém $\prob{Barevná klika}$'
+  body: |
+    **Vstup:** graf s vrcholy rozdělenými do $k$ tříd.
+
+    **Otázka:** existuje klika s právě jedním vrcholem z každé třídy?
+  odkaz: tu-4-1
+  prob: [Barevná klika]
+  makro: []
+  text: []
+
+- id: pojem-dve-nezavisle-mnoziny
+  title: 'Problém $\prob{Dvě nezávislé množiny}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existují dvě disjunktní nezávislé množiny, každá s aspoň $k$ vrcholy?
+  odkaz: tu-4-2
+  prob: [Dvě nezávislé množiny]
+  makro: []
+  text: []
+
+- id: pojem-2-packing
+  title: 'Problém $\prob{2-packing}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina aspoň $k$ vrcholů, z nichž každé dva mají vzdálenost aspoň $3$?
+  odkaz: tu-4-3
+  prob: [2-packing]
+  makro: []
+  text: []
+
+- id: pojem-pokryti-ctyrcyklu
+  title: 'Problém $\prob{Pokrytí čtyřcyklů}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina nejvýše $k$ vrcholů, která zasáhne každou kružnici délky $4$?
+  odkaz: tu-4-4
+  prob: [Pokrytí čtyřcyklů]
+  makro: []
+  text: []
+
+- id: pojem-2-dominujici-mnozina
+  title: 'Problém $\prob{2-dominující množina}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina $S$ nejvýše $k$ vrcholů, kde každý vrchol mimo $S$ má aspoň dva sousedy v $S$?
+  odkaz: tu-4-5
+  prob: [2-dominující množina]
+  makro: []
+  text: []
+
+- id: pojem-dominujici-klika
+  title: 'Problém $\prob{Dominující klika}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje klika nejvýše $k$ vrcholů, která je dominující množinou?
+  odkaz: tu-4-6
+  prob: [Dominující klika]
+  makro: []
+  text: []
+
+- id: pojem-totalni-dominujici-mnozina
+  title: 'Problém $\prob{Totální dominující množina}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina nejvýše $k$ vrcholů, ve které má souseda každý vrchol grafu (i vrcholy množiny)?
+  odkaz: tu-4-7
+  prob: [Totální dominující množina]
+  makro: []
+  text: []
+
+- id: pojem-2-klub
+  title: 'Problém $\prob{2-klub}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** existuje množina $S$ aspoň $k$ vrcholů, kde každé dva vrcholy sousedí nebo mají společného souseda v $S$?
+  odkaz: tu-4-8
+  prob: [2-klub]
+  makro: []
+  text: []
+
+- id: pojem-max-coverage
+  title: 'Problém $\prob{Max Coverage}$ (Max Coverage (maximální pokrytí))'
+  body: |
+    **Vstup:** univerzum $U$, množiny $S_1,\dots,S_m\subseteq U$ a čísla $k$, $t$.
+
+    **Otázka:** lze vybrat nejvýše $k$ množin, jejichž sjednocení má aspoň $t$ prvků?
+  odkaz: tu-2-58
+  prob: [Max Coverage]
+  makro: []
+  text: []
+
+- id: pojem-test-cover
+  title: 'Problém $\prob{Test Cover}$'
+  body: |
+    **Vstup:** objekty $1,\dots,n$, testy $T_1,\dots,T_m\subseteq\{1,\dots,n\}$ a číslo $k$.
+
+    **Otázka:** existuje nejvýše $k$ testů, které rozliší každé dva různé objekty (některý test obsahuje právě jeden z nich)?
+  odkaz: tu-2-59
+  prob: [Test Cover]
+  makro: []
+  text: []
+
+- id: pojem-tromino-tiling
+  title: 'Problém $\prob{Tromino Tiling}$ (Tromino Tiling (dláždění L-triominy))'
+  body: |
+    **Vstup:** konečná oblast čtvercové mřížky.
+
+    **Otázka:** lze ji rozdělit na disjunktní L-triomina (tři pole čtverce $2\times2$)?
+  odkaz: tu-2-62
+  prob: [Tromino Tiling]
+  makro: []
+  text: []
+
+- id: pojem-shortest-common-supersequence
+  title: 'Problém $\prob{Shortest Common Supersequence}$'
+  body: |
+    **Vstup:** slova $s_1,\dots,s_m$ a číslo $k$.
+
+    **Otázka:** existuje slovo délky nejvýše $k$, z něhož každé $s_i$ vznikne vynecháním písmen?
+  odkaz: tu-2-63
+  prob: [Shortest Common Supersequence, SCS]
+  makro: []
+  text: []
+
+- id: pojem-pattern-matching-with-variables
+  title: 'Problém $\prob{Pattern Matching with Variables}$'
+  body: |
+    **Vstup:** vzor z konstant a proměnných a slovo $w$.
+
+    **Otázka:** lze za proměnné dosadit neprázdná slova (za stejnou proměnnou stejné) tak, aby vzniklo přesně $w$?
+  odkaz: tu-2-64
+  prob: [Pattern Matching with Variables]
+  makro: []
+  text: []
+
+- id: pojem-shortest-common-superstring
+  title: 'Problém $\prob{Shortest Common Superstring}$'
+  body: |
+    **Vstup:** slova $s_1,\dots,s_m$ a číslo $k$.
+
+    **Otázka:** existuje slovo délky nejvýše $k$, které obsahuje každé $s_i$ jako souvislé podslovo?
+  odkaz: tu-2-66
+  prob: [Shortest Common Superstring]
+  makro: []
+  text: []
+
+- id: pojem-set-multicover
+  title: 'Problém $\prob{Set Multicover}$'
+  body: |
+    **Vstup:** univerzum $U$, množiny $S_1,\dots,S_m\subseteq U$ a číslo $k$.
+
+    **Otázka:** lze vybrat nejvýše $k$ množin tak, aby každý prvek ležel aspoň ve dvou z nich?
+  odkaz: tu-4-17
+  prob: [Set Multicover]
+  makro: []
+  text: []
+
+- id: pojem-modular-subset-sum
+  title: 'Problém $\prob{Modular Subset Sum}$'
+  body: |
+    **Vstup:** čísla $a_1,\dots,a_n$, modul $m$ a cíl $t$ (binárně).
+
+    **Otázka:** existuje podmnožina se součtem $\equiv t \pmod m$?
+  odkaz: tu-4-18
+  prob: [Modular Subset Sum]
+  makro: []
+  text: []
+
+- id: pojem-rainbow-matching
+  title: 'Problém $\prob{Rainbow Matching}$ (Rainbow Matching (duhové párování))'
+  body: |
+    **Vstup:** bipartitní multigraf s barvami hran.
+
+    **Otázka:** existuje perfektní párování, jehož hrany mají po dvou různé barvy?
+  odkaz: tu-4-19
+  prob: [Rainbow Matching]
+  makro: []
+  text: []
+
+- id: pojem-room-assignment
+  title: 'Problém $\prob{Room Assignment}$ (Room Assignment (ubytování))'
+  body: |
+    **Vstup:** $3q$ lidí, rodina $F$ povolených trojic a číslo $k$.
+
+    **Otázka:** lze všechny ubytovat do nejvýše $k$ pokojů pro $1$, $2$ nebo $3$ osoby, přičemž trojice jen z $F$?
+  odkaz: tu-4-20
+  prob: [Room Assignment]
+  makro: []
+  text: []
+
+- id: pojem-weighted-completion-time
+  title: 'Problém $\prob{Weighted Completion Time}$ (Weighted Completion Time (dva stroje))'
+  body: |
+    **Vstup:** úlohy s délkami $p_j$ a vahami $w_j$, dva stejné stroje a číslo $K$.
+
+    **Otázka:** existuje rozvrh se součtem $\sum w_jC_j\le K$?
+  odkaz: tu-4-21
+  prob: [Weighted Completion Time]
+  makro: []
+  text: []
+
+- id: pojem-two-budget-matching
+  title: 'Problém $\prob{Two-Budget Matching}$'
+  body: |
+    **Vstup:** bipartitní graf, hrany s cenou a časem, rozpočty $C$ a $T$.
+
+    **Otázka:** existuje perfektní párování s celkovou cenou nejvýše $C$ a časem nejvýše $T$?
+  odkaz: tu-4-22
+  prob: [Two-Budget Matching]
+  makro: []
+  text: []
+
+- id: pojem-subset-product
+  title: 'Problém $\prob{Subset Product}$'
+  body: |
+    **Vstup:** kladná celá čísla $a_1,\dots,a_n$ a $P$.
+
+    **Otázka:** existuje podmnožina se součinem přesně $P$?
+  odkaz: tu-4-23
+  prob: [Subset Product]
+  makro: []
+  text: []
+
+- id: pojem-balance-weighing
+  title: 'Problém $\prob{Balance Weighing}$ (Balance Weighing (vážení na rovnoramenných vahách))'
+  body: |
+    **Vstup:** závaží $w_1,\dots,w_n$ a hmotnost $P$.
+
+    **Otázka:** existují $\varepsilon_i\in\{-1,0,1\}$ se $\sum\varepsilon_iw_i=P$?
+  odkaz: tu-4-24
+  prob: [Balance Weighing]
+  makro: []
+  text: []
+
+- id: pojem-hitting-string
+  title: 'Problém $\prob{Hitting String}$'
+  body: |
+    **Vstup:** řetězce $s_1,\dots,s_m$ délky $n$ nad abecedou $\{0,1,*\}$.
+
+    **Otázka:** existuje binární slovo délky $n$, které s každým $s_i$ souhlasí aspoň na jedné pozici, kde $s_i$ nemá $*$?
+  odkaz: tu-4-9
+  prob: [Hitting String]
+  makro: []
+  text: []
+
+- id: pojem-max-dicut
+  title: 'Problém $\prob{Max DiCut}$ (Max DiCut (orientovaný řez))'
+  body: |
+    **Vstup:** orientovaný graf $D=(V,A)$ a číslo $k$.
+
+    **Otázka:** existuje $S\subseteq V$ s aspoň $k$ hranami vedoucími z $S$ do $V\setminus S$?
+  odkaz: tu-4-10
+  prob: [Max DiCut]
+  makro: []
+  text: []
+
+- id: pojem-mq
+  title: 'Problém $\prob{MQ}$ (MQ (kvadratické rovnice nad $\mathbb{Z}_2$))'
+  body: |
+    **Vstup:** soustava kvadratických rovnic v proměnných $x_1,\dots,x_n$ nad $\mathbb{Z}_2$.
+
+    **Otázka:** má soustava řešení v $\{0,1\}^n$?
+  odkaz: tu-4-11
+  prob: [MQ]
+  makro: []
+  text: []
+
+- id: pojem-short-orientation
+  title: 'Problém $\prob{Short Orientation}$'
+  body: |
+    **Vstup:** neorientovaný graf $G$.
+
+    **Otázka:** lze hrany zorientovat tak, aby žádný orientovaný sled neměl $3$ hrany?
+  odkaz: tu-4-12
+  prob: [Short Orientation]
+  makro: []
+  text: []
+
+- id: pojem-min-scss
+  title: 'Problém $\prob{Min SCSS}$ (Min SCSS (nejmenší silně souvislý podgraf))'
+  body: |
+    **Vstup:** silně souvislý orientovaný graf $D$ a číslo $k$.
+
+    **Otázka:** existuje silně souvislý podgraf na všech vrcholech s nejvýše $k$ hranami?
+  odkaz: tu-4-13
+  prob: [Min SCSS]
+  makro: []
+  text: []
+
+- id: pojem-qubo
+  title: 'Problém $\prob{QUBO}$'
+  body: |
+    **Vstup:** celočíselná matice $Q$ typu $n\times n$ a číslo $k$.
+
+    **Otázka:** existuje $x\in\{0,1\}^n$ s $x^{\top}Qx\ge k$?
+  odkaz: tu-4-14
+  prob: [QUBO]
+  makro: []
+  text: []
+
+- id: pojem-rainbow-path
+  title: 'Problém $\prob{Rainbow Path}$ (Rainbow Path (duhová cesta))'
+  body: |
+    **Vstup:** graf s obarvenými vrcholy a vrcholy $s$, $t$.
+
+    **Otázka:** existuje cesta z $s$ do $t$, na níž se žádná barva neopakuje?
+  odkaz: tu-4-15
+  prob: [Rainbow Path]
+  makro: []
+  text: []
+
+- id: pojem-distance-2-coloring
+  title: 'Problém $\prob{Distance-2 Coloring}$'
+  body: |
+    **Vstup:** graf $G$ a číslo $k$.
+
+    **Otázka:** lze vrcholy obarvit $k$ barvami tak, aby vrcholy ve vzdálenosti nejvýše $2$ měly různé barvy?
+  odkaz: tu-4-16
+  prob: [Distance-2 Coloring]
+  makro: []
+  text: []
+
 - id: pojem-weighted-is
   title: 'Problém $\prob{Weighted IS}$ (vážená nezávislá množina)'
   body: |

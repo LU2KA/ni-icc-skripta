@@ -1,0 +1,1702 @@
+.Section Typ 4: další testové úlohy
+  label: ch-typove-dalsi-4
+
+
+Další procvičovací úlohy typu 4 (důkaz NP-těžkosti redukcí) v podobě, v jaké přicházejí v testu: stejná délka, stejná bodová hodnota
+a řešení za plný počet bodů. Úvodní tahák, postup a starší řešené úlohy jsou v oddílu .reference:ch-typove-typ-4-np-tezkost.
+Obtížnost úloh (lehká / střední / těžká, střední = úroveň ukázkového testu) a filtrování podle ní je na stránce
+Procvičování.
+
+
+.Warning:
+  title: 'Neoficiální úlohy'
+
+  Ani tyto úlohy nejsou oficiální zadání předmětu ani úlohy z minulých testů. Jsou sestavené podle stylu ukázkového
+  testu a každé řešení bylo ověřeno programem na malých vstupech.
+
+
+.Subsection Úlohy
+  label: ch-typove-dalsi-4-ulohy
+
+
+.Exercise:
+  title: 'Testová úloha 4.1 [12 bodů]'
+  label: tu-4-1
+
+  "Barevná klika.".notion Je dán neorientovaný graf $G=(V,E)$, jehož vrcholy jsou rozděleny do $k$ po dvou disjunktních
+  "tříd".emphasize $V=V_1\cup\dots\cup V_k$, a číslo $k$. Množina $K\subseteq V$ je "barevná klika".notion, pokud je to
+  klika a obsahuje z každé třídy $V_i$ právě jeden vrchol (tedy $|K|=k$).
+
+
+  Problém $\prob{Barevná klika}$: má $G$ barevnou kliku?
+
+
+  Například pro třídy $\{x_1,x_2\}$, $\{y_1,y_2\}$, $\{z_1\}$ a hrany $x_1y_1$, $y_1z_1$, $x_1z_1$ je odpověď ano
+  (klika $\{x_1,y_1,z_1\}$). Jsou-li hrany jen $x_1y_1$, $y_1z_1$, $x_2z_1$, je odpověď ne: žádný trojúhelník tam není.
+
+
+  Dokažte, že problém $\prob{Barevná klika}$ je NP-úplný. "Nápověda: převádějte z problému Klika.".emphasize
+
+
+.Solution:
+  label: red-tu-4-1
+
+  "Redukce:".notion $\prob{Clique} \redp \prob{Barevná klika}$, instance $(G,k)$ $\mapsto$ $(G',\ k)$: každý vrchol
+  zkopírujeme do každé z $k$ tříd a hranu $\{u,v\}$ zkopírujeme mezi každé dvě různé třídy.
+
+
+  "Vzor:".notion zobecnění, kde se klika „rozdělí na pozice“: $i$-tá třída je místo pro $i$-tý vrchol kliky.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $k$ vrcholů. Ověříme, že leží v různých třídách a že každé dva
+  sousedí: čas $O(k^2)$ nad maticí sousednosti.
+
+
+  "2. Konstrukce.".notion $G=(V,E)$ má $n$ vrcholů a $m$ hran. Graf $G'$ má vrcholy $(v,i)$ pro $v\in V$, $i\in[k]$,
+  třída $V_i'=\{(v,i)\mid v\in V\}$, a hrany
+
+  .equation:
+
+    \{(u,i),(v,j)\}\quad\text{pro } \{u,v\}\in E,\ i\ne j.
+
+  Uvnitř třídy žádná hrana není a $(v,i)$ není spojen s $(v,j)$ (v $G$ nejsou smyčky).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-01
+      options: 'x=1cm,y=1cm'
+
+      \foreach \i/\x in {1/0,2/3.4,3/6.8} {
+        \draw[rounded corners=6pt,draw=black!35,dashed] (\x-0.7,-0.55) rectangle (\x+0.7,3.55);
+        \node[font=\small] at (\x,3.95) {třída $V_\i'$};
+        \node[v] (a\i) at (\x,3) {$a_\i$}; \node[v] (b\i) at (\x,2) {$b_\i$};
+        \node[v] (c\i) at (\x,1) {$c_\i$}; \node[v] (d\i) at (\x,0) {$d_\i$};
+      }
+      \foreach \i/\j/\bd in {1/2/0,2/3/0,1/3/32} {
+        \foreach \u/\v in {a/b,a/c,b/c,c/d} {
+          \draw[efaint,bend left=\bd] (\u\i) to (\v\j);
+          \draw[efaint,bend left=\bd] (\v\i) to (\u\j);
+        }
+      }
+      \node[vsel] at (a1) {$a_1$}; \node[vsel] at (b2) {$b_2$}; \node[vsel] at (c3) {$c_3$};
+      \draw[esel] (a1)--(b2) (b2)--(c3); \draw[esel] (a1) to[bend left=32] (c3);
+
+
+  Obrázek: $G$ je trojúhelník $a,b,c$ s pověšeným vrcholem $d$ u $c$ (hrany $ab,ac,bc,cd$), $k=3$. $G'$ má $3\cdot4=12$
+  vrcholů a $k(k-1)\,m=6\cdot4=24$ hran (šedě). Trojúhelník $abc$ dává barevnou kliku $\{a_1,b_2,c_3\}$ (zeleně).
+
+
+  "3. Polynomialita.".notion $G'$ má $kn$ vrcholů a $k(k-1)m$ hran; vznikne v čase $O(k^2(n+m))$. Smíme předpokládat
+  $k\le n$ (jinak $G$ kliku velikosti $k$ nemá a vyrobíme pevnou instanci s odpovědí ne), takže je to polynomiální.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\{u_1,\dots,u_k\}$ je klika v $G$ (vrcholy očíslujeme). Pak $K=\{(u_i,i)\mid i\in[k]\}$
+  má z každé třídy právě jeden vrchol a pro $i\ne j$ je $\{u_i,u_j\}\in E$, tedy $(u_i,i)(u_j,j)\in E'$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $K=\{(u_1,1),\dots,(u_k,k)\}$ je barevná klika v $G'$. Pro $i\ne j$ je $(u_i,i)(u_j,j)\in E'$,
+  tedy $\{u_i,u_j\}\in E$; zejména $u_i\ne u_j$ (hrana není smyčka). Vrcholy $u_1,\dots,u_k$ jsou proto $k$ různých vrcholů
+  po dvou sousedních, tedy klika velikosti $k$ v $G$.
+
+
+  "6. Závěr.".notion $\prob{Clique}$ je NP-úplná a $\prob{Clique}\redp\prob{Barevná klika}$, tedy $\prob{Barevná klika}$
+  je NP-těžká; spolu s bodem 1 je NP-úplná.
+
+
+.Exercise:
+  title: 'Testová úloha 4.2 [12 bodů]'
+  label: tu-4-2
+
+  "Dvě disjunktní nezávislé množiny.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Problém
+  $\prob{Dvě nezávislé množiny}$: existují "disjunktní".emphasize množiny $I_1,I_2\subseteq V$ (tedy $I_1\cap I_2=\emptyset$),
+  z nichž každá je nezávislá a má alespoň $k$ vrcholů?
+
+
+  Například cesta $a-b-c-d$ pro $k=2$ má $I_1=\{a,c\}$, $I_2=\{b,d\}$ (odpověď ano), kdežto trojúhelník pro $k=2$ ne
+  (každá nezávislá množina má jediný vrchol).
+
+
+  Dokažte, že problém $\prob{Dvě nezávislé množiny}$ je NP-úplný. "Nápověda: převádějte z problému Nezávislá množina.".emphasize
+
+
+.Solution:
+  label: red-tu-4-2
+
+  "Redukce:".notion $\prob{Independent Set} \redp \prob{Dvě nezávislé množiny}$, instance $(G,k)$ $\mapsto$ $(G',\ k)$,
+  kde $G'$ jsou dvě kopie $G$, mezi jejichž vrcholy vedou ještě všechny hrany.
+
+
+  "Vzor:".notion zobecnění (dvakrát totéž) s "hranami navíc".emphasize, aby se množiny nemohly míchat mezi kopiemi.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát jsou množiny $I_1,I_2$. Ověříme $I_1\cap I_2=\emptyset$, $|I_1|,|I_2|\ge k$
+  a že žádná hrana nemá oba konce v téže množině: čas $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $(v,1),(v,2)$ pro $v\in V$ a hrany: $(u,c)(v,c)$ pro $\{u,v\}\in E$,
+  $c\in\{1,2\}$ (dvě kopie $G$), a navíc "všechny".emphasize hrany $(u,1)(v,2)$ pro $u,v\in V$ (i pro $u=v$).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-02
+      options: 'x=1cm,y=1cm'
+
+      \begin{scope}
+        \node[vbad] (a1) at (0,1.3) {$a_1$}; \node[vsel] (b1) at (1.6,1.3) {$b_1$};
+        \node[vsel] (a2) at (0,0) {$a_2$}; \node[vbad] (b2) at (1.6,0) {$b_2$};
+        \draw[e] (a1)--(b1) (a2)--(b2);
+        \node[note,text width=52mm] at (0.8,-1.15) {jen dvě kopie: $I_1=\{a_1,b_2\}$ (červeně) a $I_2=\{b_1,a_2\}$ (zeleně) vyhovují, ale $\alpha(G)=1$};
+      \end{scope}
+      \begin{scope}[xshift=6.2cm]
+        \node[v] (a1) at (0,1.3) {$a_1$}; \node[v] (b1) at (1.6,1.3) {$b_1$};
+        \node[v] (a2) at (0,0) {$a_2$}; \node[v] (b2) at (1.6,0) {$b_2$};
+        \draw[e] (a1)--(b1) (a2)--(b2) (a1)--(a2) (b1)--(b2) (a1)--(b2) (b1)--(a2);
+        \node[note,text width=52mm] at (0.8,-1.15) {správně: $G'=K_4$, každá nezávislá množina má jediný vrchol};
+      \end{scope}
+
+
+  Obrázek: $G$ je jedna hrana $ab$, $k=2$. Vlevo chybná konstrukce (disjunktní sjednocení), vpravo správná.
+
+
+  "3. Polynomialita.".notion $G'$ má $2n$ vrcholů a $2m+n^2$ hran, čas $O(n^2+m)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $I\subseteq V$ je nezávislá, $|I|\ge k$. Pak $I_1=I\times\{1\}$ a $I_2=I\times\{2\}$ jsou
+  disjunktní (leží v různých kopiích) a každá je nezávislá v $G'$, protože leží v jediné kopii, kde jsou hrany jen z $E$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $I_1,I_2$ jsou disjunktní nezávislé množiny v $G'$ velikosti aspoň $k$. Každé dva vrcholy
+  z různých kopií sousedí, takže nezávislá množina v $G'$ leží celá v jedné kopii. Vezměme libovolnou z nich, třeba
+  $I_1\subseteq V\times\{c\}$. Její projekce $\{v\mid (v,c)\in I_1\}$ je nezávislá v $G$ (uvnitř kopie se hrany shodují s $E$)
+  a má $|I_1|\ge k$ vrcholů. Tedy $\alpha(G)\ge k$.
+
+
+  "6. Závěr.".notion $\prob{Independent Set}$ je NP-úplná a redukce je polynomiální, takže
+  $\prob{Dvě nezávislé množiny}$ je NP-těžký; s bodem 1 je NP-úplný. "Proč hrany navíc.".notion Bez nich by ze
+  hrany $ab$ vzniklo $I_1=\{a_1,b_2\}$, $I_2=\{b_1,a_2\}$ pro $k=2$ a odpověď ano, i když $\alpha=1$.
+
+
+.Exercise:
+  title: 'Testová úloha 4.3 [12 bodů]'
+  label: tu-4-3
+
+  "2-packing.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Množina $S\subseteq V$ je "2-packing".notion,
+  pokud mají každé dva různé vrcholy z $S$ v $G$ vzdálenost "aspoň 3".emphasize, tedy nesousedí a nemají společného
+  souseda (vzdálenost mezi vrcholy z různých komponent je $\infty$).
+
+
+  Problém $\prob{2-packing}$: má $G$ 2-packing o alespoň $k$ vrcholech?
+
+
+  Například v cestě $a-b-c-d-e$ je $\{a,d\}$ 2-packing ($d(a,d)=3$), kdežto $\{a,c\}$ ne ($b$ je společný soused);
+  největší 2-packing má 2 vrcholy.
+
+
+  Dokažte, že problém $\prob{2-packing}$ je NP-úplný. "Nápověda: převádějte z problému Nezávislá množina.".emphasize
+
+
+.Solution:
+  label: red-tu-4-3
+
+  "Redukce:".notion $\prob{Independent Set} \redp \prob{2-packing}$, instance $(G,k)$ $\mapsto$ $(G',\ k)$: každou hranu
+  rozdělíme novým vrcholem $w_e$ a nové vrcholy spojíme do kliky.
+
+
+  "Vzor:".notion lokální náhrada hrany gadgetem (subdivize) a "klika navíc".emphasize, aby žádné dva nové vrcholy nebyly
+  daleko od sebe.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Z každého vrcholu $S$ spustíme BFS do hloubky 2 a ověříme,
+  že v něm nepotkáme jiný vrchol $S$: čas $O(|S|\,(|V|+|E|))$.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $V\cup W$, $W=\{w_e\mid e\in E\}$, a hrany $\{v,w_e\}$ pro $v\in e$ a
+  $\{w_e,w_{e'}\}$ pro všechny dvojice $e\ne e'$. Původní hrany $G$ v $G'$ nejsou.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-03
+      options: 'x=1cm,y=1cm'
+
+      \node[vsel] (a) at (0,0) {$a$}; \node[v] (b) at (2,0) {$b$};
+      \node[v] (c) at (4,0) {$c$}; \node[vsel] (d) at (6,0) {$d$};
+      \node[v] (wab) at (1,1.5) {$w_{ab}$}; \node[v] (wbc) at (3,1.5) {$w_{bc}$}; \node[v] (wcd) at (5,1.5) {$w_{cd}$};
+      \draw[e] (a)--(wab) (b)--(wab) (b)--(wbc) (c)--(wbc) (c)--(wcd) (d)--(wcd);
+      \draw[e] (wab)--(wbc) (wbc)--(wcd);
+      \draw[e] (wab) to[bend left=35] (wcd);
+      \draw[esel] (a)--(wab) (wcd)--(d); \draw[esel] (wab) to[bend left=35] (wcd);
+      \node[note] at (3,-0.9) {$G'$ pro cestu $a-b-c-d$: $\{a,d\}$ je 2-packing, $d_{G'}(a,d)=3$};
+
+
+  Obrázek: $G'$ má $4+3=7$ vrcholů a $6+3=9$ hran; zeleně nejkratší cesta $a-w_{ab}-w_{cd}-d$ délky 3.
+
+
+  "3. Polynomialita.".notion $G'$ má $n+m$ vrcholů a $2m+\binom m2$ hran, čas $O(n+m^2)$.
+
+
+  "4. Vzdálenosti v $G'$.".notion Pro $u\ne v$ z $V$: jsou-li sousední v $G$, mají společného souseda $w_{uv}$, vzdálenost 2;
+  jinak, mají-li oba nějakou hranu $e\ni u$, $e'\ni v$ (musí být $e\ne e'$), je cesta $u-w_e-w_{e'}-v$ délky 3 a kratší
+  není; je-li jeden izolovaný, je vzdálenost $\infty$. Tedy $S\subseteq V$ je 2-packing v $G'$, právě když je nezávislá v $G$.
+  Dva vrcholy $W$ jsou vždy sousední, takže 2-packing obsahuje nejvýše jeden $w_e$.
+
+
+  "5. ($\Rightarrow$)".notion Nezávislá $I\subseteq V$, $|I|\ge k$ je podle bodu 4 2-packing v $G'$.
+
+
+  "6. ($\Leftarrow$)".notion Nechť $S$ je 2-packing v $G'$, $|S|\ge k$. Neobsahuje-li $W$, je $S$ nezávislá v $G$ podle bodu 4.
+  Obsahuje-li $w_e$, $e=\{x,y\}$, pak $w_e$ má vzdálenost $\le 2$ ke každému neizolovanému vrcholu $v\in V$ (přes $w_{e'}$,
+  $e'\ni v$; nebo je $v\in e$), takže $S\setminus\{w_e\}$ obsahuje jen izolované vrcholy $G$. Nahradíme $w_e$ vrcholem $x$:
+  $x$ je neizolovaný, tedy vzdálený (nekonečně) od izolovaných, a $S'=(S\setminus\{w_e\})\cup\{x\}\subseteq V$
+  je 2-packing velikosti $|S|$, tj. nezávislá množina v $G$.
+
+
+  "7. Závěr.".notion $\prob{Independent Set}\redp\prob{2-packing}$, tedy $\prob{2-packing}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.4 [12 bodů]'
+  label: tu-4-4
+
+  "Pokrytí čtyřcyklů.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. "Čtyřcyklus".emphasize je čtveřice
+  různých vrcholů $v_1,v_2,v_3,v_4$ s hranami $v_1v_2$, $v_2v_3$, $v_3v_4$, $v_4v_1$ (hrany $v_1v_3$, $v_2v_4$ smí
+  i nebýt). Množina $S\subseteq V$ "pokrývá čtyřcykly".notion, pokud každý čtyřcyklus obsahuje vrchol z $S$.
+
+
+  Problém $\prob{Pokrytí čtyřcyklů}$: existuje $S$ s $|S|\le k$, která pokrývá všechny čtyřcykly?
+
+
+  Například v $K_4$ stačí jeden vrchol, v $K_{3,3}$ jsou potřeba dva a strom nemá žádný čtyřcyklus, takže stačí $k=0$.
+
+
+  Dokažte, že problém $\prob{Pokrytí čtyřcyklů}$ je NP-úplný. "Nápověda: převádějte z problému Vrcholové pokrytí.".emphasize
+
+
+.Solution:
+  label: red-tu-4-4
+
+  "Redukce:".notion $\prob{Vertex Cover} \redp \prob{Pokrytí čtyřcyklů}$, instance $(G,c)$ $\mapsto$ $(G',\ k=c)$: každou
+  hranu $\{u,v\}$ nahradíme čtyřcyklem $u-x_e-v-y_e-u$ s dvěma novými vrcholy.
+
+
+  "Vzor:".notion gadget za hranu: hrana se stane právě jedním čtyřcyklem, který musí pokrytí zasáhnout.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Ověříme $|S|\le k$ a v $G-S$ hledáme čtyřcyklus tak, že pro každou
+  dvojici vrcholů spočítáme společné sousedy (čtyřcyklus existuje, právě když má nějaká dvojice aspoň dva): čas $O(|V|^3)$.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $V\cup\{x_e,y_e\mid e\in E\}$ a pro $e=\{u,v\}$ hrany $ux_e$, $x_ev$, $uy_e$, $y_ev$.
+  Hrany $G$ v $G'$ nejsou.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-04
+      options: 'x=1.5cm,y=1.5cm'
+
+      \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+      \node[vsel] (d) at (2.6,2) {$d$}; \node[vsel] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+      \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
+      \foreach \u/\w in {a/b,a/c,b/c,c/d,d/e,d/f,e/f,b/g,g/h,h/f} {
+        \draw[e] (\u) to[bend left=22] node[vs,midway] {} (\w);
+        \draw[e] (\u) to[bend right=22] node[vs,midway] {} (\w);
+      }
+      \foreach \x in {a,b,c,d,e,f,g,h} {\node[v] at (\x) {$\x$};}
+      \foreach \x in {a,b,d,e,h} {\node[vsel] at (\x) {$\x$};}
+
+
+  Obrázek: $G'$ pro vzorový graf: každá z 10 hran je kosočtverec s dvěma malými vrcholy ($x_e,y_e$), celkem
+  $8+20=28$ vrcholů a $4\cdot10=40$ hran. Pokrytí $\{a,b,d,e,h\}$ (zeleně) zasáhne všech 10 čtyřcyklů.
+  Hrubou silou: nejmenší pokrytí čtyřcyklů v $G'$ má 5 vrcholů, stejně jako $\tau(G)=5$.
+
+
+  "3. Polynomialita.".notion $G'$ má $n+2m$ vrcholů a $4m$ hran, čas $O(n+m)$.
+
+
+  "4. Čtyřcykly v $G'$.".notion $G'$ je bipartitní (strana $V$ a strana nových vrcholů) a nový vrchol $x_e$ má sousedy
+  jen $u,v$. Čtyřcyklus tvoří dva vrcholy z $V$ a dva nové vrcholy se dvěma společnými sousedy z $V$; ty mají právě
+  vrcholy $x_e,y_e$ téže hrany $e=\{u,v\}$. Čtyřcyklů je tedy právě $m$, jeden $u-x_e-v-y_e$ za každou hranu.
+
+
+  "5. ($\Rightarrow$)".notion Pokrytí $C$ grafu $G$, $|C|\le c$, pokrývá každý čtyřcyklus $u-x_e-v-y_e$, protože $u\in C$ nebo $v\in C$.
+
+
+  "6. ($\Leftarrow$)".notion Nechť $S$ pokrývá čtyřcykly v $G'$, $|S|\le k$. Každé $x_e$ (nebo $y_e$) v $S$ nahradíme
+  koncem hrany $e$; čtyřcyklus $e$ zůstane pokrytý a $|S|$ neroste. Pak $S\subseteq V$ a každý čtyřcyklus
+  $u-x_e-v-y_e$ obsahuje z $S$ jen $u$ nebo $v$, takže $S$ je vrcholové pokrytí $G$, $|S|\le c$.
+
+
+  "7. Závěr.".notion $\prob{Vertex Cover}\redp\prob{Pokrytí čtyřcyklů}$, tedy problém je NP-těžký; s bodem 1 NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.5 [12 bodů]'
+  label: tu-4-5
+
+  "2-dominující množina.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Množina $S\subseteq V$ je
+  "2-dominující".notion, pokud má "každý vrchol mimo $S$ aspoň dva sousedy v $S$".emphasize.
+
+
+  Problém $\prob{2-dominující množina}$: existuje 2-dominující $S$ s $|S|\le k$?
+
+
+  Například v cyklu $C_4$ s vrcholy $a,b,c,d$ je $\{a,c\}$ 2-dominující ($b$ i $d$ mají sousedy $a$ a $c$); ve hvězdě
+  $K_{1,3}$ jsou třeba všechny tři listy, protože list má jediného souseda.
+
+
+  Dokažte, že problém $\prob{2-dominující množina}$ je NP-úplný. "Nápověda: převádějte z problému Dominating Set.".emphasize
+
+
+.Solution:
+  label: red-tu-4-5
+
+  "Redukce:".notion $\prob{Dominating Set} \redp \prob{2-dominující množina}$, instance $(G,k)$ $\mapsto$ $(G',\ k+n)$:
+  ke každému vrcholu přidáme jeden nový list.
+
+
+  "Vzor:".notion gadget „list“, který vynutí vybrat vždy sebe a „uspokojí“ polovinu požadavku svého souseda.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Pro každý $v\notin S$ spočítáme sousedy v $S$ a ověříme, že jsou
+  aspoň dva: čas $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion $G'$ vznikne z $G$ ($n$ vrcholů) přidáním listu $\ell_v$ s jedinou hranou $\{v,\ell_v\}$ ke
+  každému $v\in V$. Nový parametr je $k'=k+n$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-05
+      options: 'x=1.5cm,y=1.5cm'
+
+      \tikzset{ls/.style={vs,minimum size=3.2mm,fill=acc!40,draw=acc!80!black}}
+      \node[v] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+      \node[v] (d) at (2.6,2) {$d$}; \node[v] (e) at (3.1,3) {$e$}; \node[vsel] (f) at (3.6,2) {$f$};
+      \node[v] (g) at (1.0,1) {$g$}; \node[v] (h) at (3.1,1) {$h$};
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \x/\dx/\dy in {a/0/0.45,b/-0.45/0.05,c/0.25/0.45,d/0/-0.45,e/0/0.45,f/0.45/0.05,g/-0.45/0,h/0/-0.45} {
+        \node[ls] (l\x) at ($(\x)+(\dx,\dy)$) {}; \draw[esel] (\x)--(l\x);
+      }
+      \node[font=\small] at (2.05,0.25) {$S'=\{b,f\}\cup\{\text{všech 8 listů}\}$, $|S'|=2+8=10$};
+
+
+  Obrázek: $G'$ pro vzorový graf ($\gamma(G)=2$, dominující množina $\{b,f\}$): $16$ vrcholů a $10+8=18$ hran,
+  $k'=2+8=10$. Hrubou silou: nejmenší 2-dominující množina v $G'$ má 10 vrcholů.
+
+
+  "3. Polynomialita.".notion $G'$ má $2n$ vrcholů a $m+n$ hran, čas $O(n+m)$.
+
+
+  "4. Listy.".notion List $\ell_v$ má jediného souseda, takže mimo $S'$ by nemohl mít dva sousedy v $S'$: každá 2-dominující
+  množina $G'$ obsahuje všech $n$ listů.
+
+
+  "5. ($\Rightarrow$)".notion Nechť $D$ dominuje $G$, $|D|\le k$. Položme $S'=D\cup\{\ell_v\mid v\in V\}$, $|S'|\le k+n=k'$.
+  Listy jsou v $S'$. Vrchol $v\notin D$ má souseda $\ell_v\in S'$ a souseda z $D$ (protože $D$ dominuje): dva sousedy v $S'$.
+
+
+  "6. ($\Leftarrow$)".notion Nechť $S'$ je 2-dominující v $G'$, $|S'|\le k+n$. Podle bodu 4 obsahuje všech $n$ listů,
+  takže $D=S'\cap V$ má $|D|\le k$. Pro $v\in V\setminus D$ jsou dva sousedé v $S'$; jedním je $\ell_v$, druhý
+  je sousedem $v$ v $D$. Takže $D$ dominuje $G$.
+
+
+  "7. Závěr.".notion $\prob{Dominating Set}$ je NP-úplná (.reference:cv-3-6) a $\prob{Dominating Set}\redp\prob{2-dominující množina}$,
+  tedy problém je NP-těžký; s bodem 1 NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.6 [12 bodů]'
+  label: tu-4-6
+
+  "Dominující klika.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Množina $K\subseteq V$ je
+  "dominující klika".notion, pokud je to klika a zároveň každý vrchol mimo $K$ má souseda v $K$.
+
+
+  Problém $\prob{Dominující klika}$: existuje dominující klika s $|K|\le k$?
+
+
+  Například cesta $a-b-c-d$ má dominující kliku $\{b,c\}$, kdežto cyklus $C_5$ a cesta $a-b-c-d-e$ žádnou nemají
+  (klika má nejvýše 2 vrcholy a žádná dvojice sousedů nedominuje zbytek).
+
+
+  Dokažte, že problém $\prob{Dominující klika}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-6
+
+  "Redukce:".notion $\prob{Dominating Set} \redp \prob{Dominující klika}$, instance $(G,k)$ $\mapsto$ $(G',\ k)$: dvě kopie
+  vrcholů, z první uděláme kliku, druhá je nezávislá a „kontroluje“ dominaci.
+
+
+  "Vzor:".notion gadget z dvou „vrstev“ (dvojitý nosič) pro $G$; jedna vrstva vynutí kliku, druhá nese podmínku dominace.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $K$. Ověříme $|K|\le k$, že každé dva vrcholy $K$ sousedí, a že každý vrchol
+  mimo $K$ má souseda v $K$: čas $O(|V|+|E|)$ po $O(|K|^2)$ testech.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $(v,1)$ a $(v,2)$ pro $v\in V$ a hrany: všechny dvojice $(u,1)(v,1)$ (vrstva 1 je
+  klika), a $(u,1)(v,2)$ pro $u\in N[v]=\{v\}\cup N(v)$. Vrstva 2 je nezávislá.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-06
+      options: 'x=1cm,y=1cm'
+
+      \begin{scope}
+        \node[v] (a) at (0,0) {$a$}; \node[v] (b) at (1.4,0) {$b$}; \node[v] (c) at (2.8,0) {$c$}; \node[v] (d) at (4.2,0) {$d$};
+        \draw[e] (a)--(b) (b)--(c) (c)--(d);
+        \node[note] at (2.1,-0.9) {$G$: $\gamma(G)=2$, $D=\{b,c\}$};
+      \end{scope}
+      \begin{scope}[xshift=6.4cm]
+        \node[v] (a1) at (0,1.9) {$a_1$}; \node[vsel] (b1) at (1.4,1.9) {$b_1$};
+        \node[vsel] (c1) at (2.8,1.9) {$c_1$}; \node[v] (d1) at (4.2,1.9) {$d_1$};
+        \node[v] (a2) at (0,0) {$a_2$}; \node[v] (b2) at (1.4,0) {$b_2$};
+        \node[v] (c2) at (2.8,0) {$c_2$}; \node[v] (d2) at (4.2,0) {$d_2$};
+        \draw[efaint] (a1)--(b1) (b1)--(c1) (c1)--(d1);
+        \draw[efaint] (a1) to[bend left=30] (c1); \draw[efaint] (b1) to[bend left=30] (d1);
+        \draw[efaint] (a1) to[bend left=45] (d1);
+        \draw[e] (a1)--(a2) (a1)--(b2) (b1)--(a2) (b1)--(b2) (b1)--(c2) (c1)--(b2) (c1)--(c2) (c1)--(d2)
+          (d1)--(c2) (d1)--(d2);
+        \draw[esel] (b1)--(c1);
+        \node[note] at (2.1,-0.9) {$G'$: klika $\{b_1,c_1\}$ dominuje celé $G'$};
+      \end{scope}
+
+
+  Obrázek: $G'$ pro cestu $a-b-c-d$ má $8$ vrcholů a $\binom42+4+2\cdot3=16$ hran (hrany klikové vrstvy šedě).
+  Klika $K=\{b_1,c_1\}$ je dominující.
+
+
+  "3. Polynomialita.".notion $G'$ má $2n$ vrcholů a $\binom n2+n+2m$ hran, čas $O(n^2+m)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $D$ dominuje $G$, $|D|\le k$, a $K=D\times\{1\}$. $K$ je klika (vrstva 1). Vrchol $(v,1)\notin K$ sousedí
+  s každým vrcholem $K$ (vrstva 1 je klika; $D\ne\emptyset$ pro $n\ge1$). Vrchol $(v,2)$: $D$ dominuje $v$, takže existuje
+  $d\in D\cap N[v]$ a $(d,1)(v,2)\in E'$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $K$ je dominující klika v $G'$, $|K|\le k$. Vrstva 2 je nezávislá, takže $K$ obsahuje nejvýše
+  jeden vrchol z ní. Označme $D=\{v\mid (v,1)\in K\text{ nebo }(v,2)\in K\}$; $|D|\le|K|\le k$. Pro každé $v\in V$
+  je $(v,2)$ buď v $K$ (a pak $v\in D$), nebo má souseda $(u,1)\in K$, tj. $u\in N[v]\cap D$. Takže $D$ dominuje $G$.
+
+
+  "6. Závěr.".notion $\prob{Dominating Set}\redp\prob{Dominující klika}$, tedy problém je NP-těžký; s bodem 1 je NP-úplný.
+  "Proč dvě vrstvy.".notion V jediné kopii by množina musela být kliku a dominovat zároveň, tj. stačilo by hledat
+  sousední vrcholy v $G$; vrstva 1 je „zadarmo“ klika a požadavek dominace nese nezávislá vrstva 2.
+
+
+.Exercise:
+  title: 'Testová úloha 4.7 [12 bodů]'
+  label: tu-4-7
+
+  "Totální dominující množina.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Množina $S\subseteq V$ je
+  "totální dominující".notion, pokud má "každý vrchol grafu, i ten z $S$, souseda v $S$".emphasize.
+
+
+  Problém $\prob{Totální dominující množina}$: existuje totální dominující $S$ s $|S|\le k$?
+
+
+  Například cesta $a-b-c$ má totální dominující množinu $\{a,b\}$ (je $|S|=2$), cesta $a-b-c-d-e$ ji má s třemi
+  vrcholy $\{b,c,d\}$ a graf s izolovaným vrcholem žádnou.
+
+
+  Dokažte, že problém $\prob{Totální dominující množina}$ je NP-úplný. "Nápověda: převádějte z problému Dominating Set.".emphasize
+
+
+.Solution:
+  label: red-tu-4-7
+
+  "Redukce:".notion $\prob{Dominating Set} \redp \prob{Totální dominující množina}$, instance $(G,k)$ $\mapsto$ $(G',\ 2k)$,
+  kde $G'$ je bipartitní graf se stranami $V\times\{1\}$, $V\times\{2\}$ a hranami $(u,1)(v,2)$ pro $u\in N[v]$.
+
+
+  "Vzor:".notion zdvojení vrcholů (dvojitý nosič) s uzavřenými okolími; dvě strany se hlídají navzájem.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Ověříme $|S|\le k$ a že každý vrchol má souseda v $S$: čas $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion $G'$ má $2n$ vrcholů $(v,1)$, $(v,2)$ a $n+2m$ hran: $(v,1)(v,2)$ pro každé $v$ a pro $\{u,v\}\in E$
+  hrany $(u,1)(v,2)$ i $(v,1)(u,2)$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-07
+      options: 'x=1cm,y=1cm'
+
+      \foreach \x/\n in {0/a,1.6/b,3.2/c,4.8/d,6.4/e} {
+        \node[v] (\n1) at (\x,1.9) {$\n_1$}; \node[v] (\n2) at (\x,0) {$\n_2$};
+      }
+      \draw[e] (a1)--(a2) (b1)--(b2) (c1)--(c2) (d1)--(d2) (e1)--(e2);
+      \draw[e] (a1)--(b2) (b1)--(a2) (b1)--(c2) (c1)--(b2) (c1)--(d2) (d1)--(c2) (d1)--(e2) (e1)--(d2);
+      \foreach \n in {b,d} {\node[vsel] at (\n1) {$\n_1$}; \node[vsel] at (\n2) {$\n_2$};}
+      \draw[esel] (b1)--(b2) (d1)--(d2) (b1)--(a2) (b1)--(c2) (d1)--(c2) (d1)--(e2) (a1)--(b2) (c1)--(b2) (c1)--(d2) (e1)--(d2);
+
+
+  Obrázek: $G'$ pro cestu $a-b-c-d-e$ má $10$ vrcholů a $5+2\cdot4=13$ hran. Dominující množina $\{b,d\}$ dává
+  $S'=\{b_1,b_2,d_1,d_2\}$ (zeleně i hrany, kterými dominuje), $|S'|=4=2k$ pro $k=2$.
+
+
+  "3. Polynomialita.".notion Čas $O(n+m)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $D$ dominuje $G$, $|D|\le k$. Položme $S'=D\times\{1,2\}$, $|S'|\le 2k$. Vrchol $(v,1)$ má souseda
+  $(d,2)\in S'$ pro $d\in D\cap N[v]$; symetricky $(v,2)$ má souseda $(d,1)$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $S'$ je totální dominující v $G'$, $|S'|\le 2k$. Označme $A=\{v\mid (v,2)\in S'\}$ a
+  $B=\{v\mid (v,1)\in S'\}$. Každý $(v,1)$ má souseda v $S'$ ve straně 2, takže $A$ dominuje $G$; každý $(v,2)$ má
+  souseda ve straně 1, takže $B$ dominuje $G$. Platí $|A|+|B|=|S'|\le 2k$, proto $\min(|A|,|B|)\le k$ a $G$ má
+  dominující množinu velikosti nejvýše $k$.
+
+
+  "6. Závěr.".notion $\prob{Dominating Set}\redp\prob{Totální dominující množina}$, tedy problém je NP-těžký; s bodem 1 NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.8 [12 bodů]'
+  label: tu-4-8
+
+  "2-klub.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k\ge2$. Množina $S\subseteq V$ je "2-klub".notion, pokud
+  každé dva různé vrcholy z $S$ jsou sousední, nebo mají "společného souseda ležícího v $S$".emphasize
+  (indukovaný podgraf $G[S]$ má průměr nejvýše 2).
+
+
+  Problém $\prob{2-klub}$: existuje 2-klub o alespoň $k$ vrcholech?
+
+
+  Například cesta $a-b-c-d$ má největší 2-klub $\{a,b,c\}$ (3 vrcholy), cyklus $C_5$ je celý 2-klub a hvězda $K_{1,3}$
+  také (4 vrcholy), i když mezi listy nejsou hrany.
+
+
+  Dokažte, že problém $\prob{2-klub}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-8
+
+  "Redukce:".notion $\prob{Clique} \redp \prob{2-klub}$, instance $(G,k)$ $\mapsto$ $(G',\ k+m)$: každou hranu $e$ rozdělíme novým
+  vrcholem $w_e$ a nové vrcholy spojíme do kliky.
+
+
+  "Vzor:".notion lokální náhrada hrany (subdivize) plus "klika nad novými vrcholy".emphasize, která je vždy součástí 2-klubu a doplňuje
+  chybějící spojení; zároveň zvyšuje cíl o $m$.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Ověříme $|S|\ge k$ a pro každé dva vrcholy $S$, že sousedí nebo mají
+  společného souseda v $S$: čas $O(|V|^3)$.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $V\cup W$, $W=\{w_e\mid e\in E\}$, hrany $\{v,w_e\}$ pro $v\in e$ a
+  $\{w_e,w_{e'}\}$ pro $e\ne e'$. Hrany $G$ v $G'$ nejsou, takže dva vrcholy $V$ mají společného souseda právě
+  tehdy, když jsou v $G$ sousední (společný soused je $w_{uv}$).
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-08
+      options: 'x=1cm,y=1cm'
+
+      \begin{scope}
+        \node[vsel] (a) at (0,1.7) {$a$}; \node[vsel] (b) at (1.4,1.7) {$b$}; \node[vsel] (c) at (0.7,0.5) {$c$}; \node[v] (d) at (0.7,-0.8) {$d$};
+        \draw[esel] (a)--(b) (a)--(c) (b)--(c); \draw[e] (c)--(d);
+        \node[note] at (0.7,-1.6) {$G$: $k=3$, $m=4$};
+      \end{scope}
+      \draw[flow] (2.2,0.6)--(3.0,0.6);
+      \begin{scope}[xshift=4.2cm]
+        \node[vsel] (a) at (0,0) {$a$}; \node[vsel] (b) at (2.2,0) {$b$}; \node[vsel] (c) at (4.4,0) {$c$}; \node[v] (d) at (6.6,0) {$d$};
+        \node[vs,minimum size=8mm,font=\scriptsize] (wab) at (1.1,0.85) {$w_{ab}$};
+        \node[vs,minimum size=8mm,font=\scriptsize] (wac) at (2.2,3.0) {$w_{ac}$};
+        \node[vs,minimum size=8mm,font=\scriptsize] (wbc) at (3.3,0.85) {$w_{bc}$};
+        \node[vs,minimum size=8mm,font=\scriptsize] (wcd) at (5.5,0.85) {$w_{cd}$};
+        \draw[e] (a)--(wab) (b)--(wab) (a)--(wac) (c)--(wac) (b)--(wbc) (c)--(wbc) (c)--(wcd) (d)--(wcd);
+        \draw[efaint] (wab)--(wac) (wac)--(wbc) (wab)--(wbc) (wbc)--(wcd) (wac)--(wcd);
+        \draw[efaint] (wab) to[bend left=30] (wcd);
+        \node[note] at (3.3,-0.9) {$G'$: $8$ vrcholů, $14$ hran; 2-klub $\{a,b,c\}\cup W$ má $7=k+m$ vrcholů};
+      \end{scope}
+
+
+  Obrázek: $G$ je trojúhelník $abc$ s vrcholem $d$ připojeným k $c$; $G'$ má $4+4=8$ vrcholů a $2\cdot4+\binom42=14$ hran.
+
+
+  "3. Polynomialita.".notion $G'$ má $n+m$ vrcholů a $2m+\binom m2$ hran, čas $O(n+m^2)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $C$ je klika v $G$, $|C|=k\ge2$, a $S=C\cup W$, $|S|=k+m$. Dva vrcholy $x,y\in C$ mají společného souseda
+  $w_{xy}\in S$. Vrchol $x\in C$ a $w_e$: je-li $x\in e$, jsou sousední; jinak má $x$ (jako člen kliky velikosti $\ge2$) hranu $e'\ni x$
+  a $w_{e'}\in S$ je společný soused $x$ a $w_e$. Dva vrcholy $W$ jsou sousední. Takže $S$ je 2-klub.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $S$ je 2-klub v $G'$, $|S|\ge k+m$. Pak $C=S\cap V$ má $|C|\ge|S|-|W|\ge k$. Dva různé vrcholy
+  $x,y\in C$ nejsou v $G'$ sousední, takže mají společného souseda v $S$, a ten může být jedině $w_e$ s $x,y\in e$,
+  tedy $e=\{x,y\}\in E$. Každé dva vrcholy $C$ tedy sousedí v $G$ a $C$ je klika velikosti aspoň $k$.
+
+
+  "6. Závěr.".notion $\prob{Clique}\redp\prob{2-klub}$, tedy $\prob{2-klub}$ je NP-těžký; s bodem 1 NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.9 [12 bodů]'
+  label: tu-4-9
+
+  "Hitting String.".notion Je dána množina řetězců $s_1,\dots,s_m$ stejné délky $n$ nad abecedou $\{0,1,*\}$. Binární
+  slovo $x\in\{0,1\}^n$ "souhlasí".emphasize s řetězcem $s_j$, pokud existuje pozice $i$ s $s_j[i]=x[i]$ (hvězdička
+  nesouhlasí s ničím).
+
+
+  Problém $\prob{Hitting String}$: existuje binární slovo $x$ délky $n$, které souhlasí se všemi řetězci $s_1,\dots,s_m$?
+
+
+  Například pro $\{0{*},\ {*}1\}$ je odpověď ano ($x=01$), kdežto pro $\{0{*},\ 1{*}\}$ ne: každé slovo má na první pozici
+  0 nebo 1, a tedy nesouhlasí s jedním z řetězců.
+
+
+  Dokažte, že problém $\prob{Hitting String}$ je NP-úplný. "Nápověda: převádějte z problému 3-SAT.".emphasize
+
+
+.Solution:
+  label: red-tu-4-9
+
+  "Redukce:".notion $\prob{3-SAT} \redp \prob{Hitting String}$, formule $\Phi$ ($n$ proměnných, $m$ klauzulí) $\mapsto$
+  $m$ řetězců délky $n$: $j$-tá klauzule se stane řetězcem, který má na pozicích jejích proměnných hodnotu, jež literál
+  splní, a jinde hvězdičku.
+
+
+  "Vzor:".notion klauzule jako „vzorek“ (díly ze SATu): pozice = proměnná, znak = hodnota, která klauzuli splní.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je slovo $x$. Pro každý řetězec projdeme pozice a hledáme souhlas:
+  čas $O(nm)$.
+
+
+  "2. Konstrukce.".notion Pro klauzuli $C_j$ je $s_j[i]=1$, je-li $x_i\in C_j$, $s_j[i]=0$, je-li $\lnot x_i\in C_j$,
+  jinak $s_j[i]={*}$. Klauzuli obsahující $x_i$ i $\lnot x_i$ (vždy splněnou) vynecháme. Například
+  $(x_1\lor\lnot x_2\lor x_4)\wedge(\lnot x_1\lor x_3\lor\lnot x_4)\wedge(x_2\lor\lnot x_3\lor\lnot x_4)$ dá
+  $10{*}1,\ 0{*}10,\ {*}100$. Čas $O(nm)$.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $\alpha$ splňuje $\Phi$; položme $x[i]=\alpha(x_i)$. Každá klauzule má splněný
+  literál na nějaké proměnné $x_i$; právě na pozici $i$ má $s_j$ hodnotu, která souhlasí s $x[i]$.
+
+
+  "4. ($\Leftarrow$)".notion Nechť $x$ souhlasí se všemi řetězci; položme $\alpha(x_i)=x[i]$. Řetězec $s_j$ souhlasí na
+  nějaké pozici $i$, kde není hvězdička, tedy kde $s_j[i]$ je hodnota splňující literál proměnné $x_i$ v $C_j$.
+  Tento literál je podle $\alpha$ pravdivý, takže $C_j$ je splněna.
+
+
+  "5. Závěr.".notion $\prob{3-SAT}$ je NP-úplný, redukce je polynomiální, tedy $\prob{Hitting String}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.10 [12 bodů]'
+  label: tu-4-10
+
+  "Maximální orientovaný řez.".notion Je dán orientovaný graf $D=(V,A)$ a číslo $k$. Pro $S\subseteq V$ označme
+  $\delta^+(S)$ množinu hran vedoucích z $S$ do $V\setminus S$.
+
+
+  Problém $\prob{Max DiCut}$: existuje $S\subseteq V$ s $|\delta^+(S)|\ge k$?
+
+
+  Například pro hrany $u\to v$, $u\to w$ a $k=2$ je odpověď ano ($S=\{u\}$), kdežto pro cestu $u\to v\to w$ a $k=2$ ne:
+  hrana $u\to v$ vyžaduje $v\notin S$ a hrana $v\to w$ vyžaduje $v\in S$.
+
+
+  Dokažte, že problém $\prob{Max DiCut}$ je NP-úplný. "Nápověda: převádějte z problému MaxCut.".emphasize
+
+
+.Solution:
+  label: red-tu-4-10
+
+  "Redukce:".notion $\prob{MaxCut} \redp \prob{Max DiCut}$, instance $(G,k)$ $\mapsto$ $(D,\ k)$, kde $D$ vznikne
+  z $G$ nahrazením každé hrany $\{u,v\}$ dvojicí hran $u\to v$ a $v\to u$.
+
+
+  "Vzor:".notion zobecnění (neorientovaný graf je speciální orientovaný: každá hrana obousměrně).
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $S$. Spočítáme hrany z $S$ do $V\setminus S$ a porovnáme s $k$:
+  čas $O(|V|+|A|)$.
+
+
+  "2. Konstrukce.".notion $D=(V,A)$ s $A=\{(u,v),(v,u)\mid\{u,v\}\in E\}$; $|A|=2|E|$, čas $O(|V|+|E|)$.
+
+
+  "3. Klíčové pozorování.".notion Pro každé $S\subseteq V$ je $|\delta^+_D(S)|$ rovno počtu hran $G$ mezi $S$ a $V\setminus S$.
+  Hrana $\{u,v\}$ s $u\in S$, $v\notin S$ přispívá právě hranou $u\to v$ (hrana $v\to u$ vede z $V\setminus S$);
+  hrana uvnitř $S$ nebo uvnitř $V\setminus S$ nepřispívá nic.
+
+
+  "4. ($\Rightarrow$) a ($\Leftarrow$)".notion Podle bodu 3 má $G$ řez velikosti $\ge k$ s částí $S$, právě když
+  $|\delta^+_D(S)|\ge k$. Obě implikace platí se stejným $S$.
+
+
+  "5. Závěr.".notion $\prob{MaxCut}$ je NP-úplný, takže $\prob{Max DiCut}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.11 [12 bodů]'
+  label: tu-4-11
+
+  "Kvadratické rovnice nad $\mathbb Z_2$.".notion Je dána soustava $m$ rovnic $p_1(x)=0,\dots,p_m(x)=0$ o proměnných
+  $x_1,\dots,x_n$, kde každý $p_j$ je součet členů tvaru $x_ix_{i'}$, $x_i$ a $1$ ve $\mathbb Z_2$ (sčítá se modulo 2;
+  protože $x_i\in\{0,1\}$, je $x_ix_i=x_i$).
+
+
+  Problém $\prob{MQ}$: má soustava řešení $x\in\{0,1\}^n$?
+
+
+  Například soustava $x_1x_2+x_1=0$, $x_2+1=0$ má řešení ($x_2=1$, $x_1$ libovolné), kdežto soustava
+  $x_1x_2+1=0$, $x_1+x_2+1=0$ ne: první rovnice dává $x_1=x_2=1$, pak je druhá $1\neq 0$.
+
+
+  Dokažte, že problém $\prob{MQ}$ je NP-úplný. "Nápověda: převádějte z problému 3-SAT.".emphasize
+
+
+.Solution:
+  label: red-tu-4-11
+
+  "Redukce:".notion $\prob{3-SAT} \redp \prob{MQ}$, formule $\Phi$ $\mapsto$ soustava s proměnnými $x_1,\dots,x_n$ a novými
+  $z_1,\dots,z_m$ a $2m$ rovnicemi: klauzule je nesplněná, právě když součin tří „nepravdivostí“ literálů je 1, a tento
+  součin rozdělíme pomocí $z_j$ na dva kvadratické.
+
+
+  "Vzor:".notion snížení stupně pomocnou proměnnou (díly ze SATu).
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $x$; každý polynom vyhodnotíme v čase $O(n^2)$, celkem $O(mn^2)$.
+
+
+  "2. Konstrukce.".notion Pro literál $\ell$ položme $f(\ell)=1+x_i$ pro $\ell=x_i$ a $f(\ell)=x_i$ pro $\ell=\lnot x_i$;
+  tedy $f(\ell)=1$, právě když je $\ell$ nepravdivý. Pro $C_j=(\ell_1\lor\ell_2\lor\ell_3)$ přidáme rovnice
+
+  .equation:
+
+    z_j+f(\ell_1)f(\ell_2)=0,\qquad z_j\,f(\ell_3)=0.
+
+  Součin dvou $f$ je po roznásobení (s $x_i^2=x_i$) polynom stupně nejvýše 2. Například $(x_1\lor\lnot x_2\lor x_3)$
+  dá $z+x_2+x_1x_2=0$ a $z+zx_3=0$. Soustava má $n+m$ proměnných a $2m$ rovnic, vznikne v čase $O(m)$.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $\alpha$ splňuje $\Phi$. Položme $x_i=\alpha(x_i)$ a $z_j=f(\ell_1)f(\ell_2)$ (jako
+  číslo 0/1). První rovnice platí z definice. Klauzule $C_j$ je splněna, takže některý $f(\ell_r)=0$: je-li to $\ell_3$,
+  je $z_jf(\ell_3)=0$; je-li to $\ell_1$ nebo $\ell_2$, je $z_j=0$.
+
+
+  "4. ($\Leftarrow$)".notion Nechť $(x,z)$ řeší soustavu. První rovnice dává $z_j=f(\ell_1)f(\ell_2)$ (v $\mathbb Z_2$ je
+  $-a=a$), druhá pak $f(\ell_1)f(\ell_2)f(\ell_3)=0$. Některý $f(\ell_r)=0$, tedy $\ell_r$ je při $\alpha(x_i)=x_i$
+  pravdivý a $C_j$ je splněna.
+
+
+  "5. Závěr.".notion $\prob{3-SAT}\redp\prob{MQ}$, tedy $\prob{MQ}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.12 [12 bodů]'
+  label: tu-4-12
+
+  "Orientace bez dlouhého sledu.".notion Je dán neorientovaný graf $G=(V,E)$. "Orientovaný sled o třech hranách".emphasize
+  je posloupnost hran $u\to v\to w\to z$, vrcholy se smějí opakovat (orientovaný trojúhelník tedy také obsahuje
+  takový sled).
+
+
+  Problém $\prob{Short Orientation}$: lze hrany $G$ orientovat tak, aby výsledný graf neobsahoval orientovaný sled
+  o třech hranách?
+
+
+  Například cesta $a-b-c-d$ vyhovuje (orientace $a\to b\leftarrow c\to d$), trojúhelník také, kdežto $K_4$ ne.
+
+
+  Dokažte, že problém $\prob{Short Orientation}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-12
+
+  "Redukce:".notion $\prob{3-Coloring} \redp \prob{Short Orientation}$, $G\mapsto G$ (identita): $G$ je 3-obarvitelný, právě když
+  jde orientovat bez sledu o třech hranách (Gallai–Roy pro tři barvy).
+
+
+  "Vzor:".notion obarvení jako „výška“ vrcholu: barva je délka nejdelšího sledu, který v něm končí.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je orientace. Sled o třech hranách existuje, právě když je nějaká hrana
+  $u\to v$, do $u$ vstupuje hrana a z $v$ nějaká vychází; to ověříme v čase $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion Instance se nemění, čas $O(1)$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-30
+      options: 'x=1.5cm,y=1.5cm'
+
+      \node[v,label={[font=\scriptsize]above:1}] (a) at (1.0,3) {$a$};
+      \node[v,label={[font=\scriptsize]left:2}] (b) at (0.5,2) {$b$};
+      \node[v,label={[font=\scriptsize]below right:3}] (c) at (1.5,2) {$c$};
+      \node[v,label={[font=\scriptsize]below left:1}] (d) at (2.6,2) {$d$};
+      \node[v,label={[font=\scriptsize]above:2}] (e) at (3.1,3) {$e$};
+      \node[v,label={[font=\scriptsize]right:3}] (f) at (3.6,2) {$f$};
+      \node[v,label={[font=\scriptsize]below:1}] (g) at (1.0,1) {$g$};
+      \node[v,label={[font=\scriptsize]below:2}] (h) at (3.1,1) {$h$};
+      \foreach \u/\w in {a/b,a/c,b/c,d/c,d/e,d/f,e/f,g/b,g/h,h/f} {\draw[typarc] (\u) -- (\w);}
+
+
+  Obrázek: vzorový graf s obarvením 1, 2, 3 (číslo u vrcholu). Hrany jsou orientované od menší barvy k větší;
+  žádná orientovaná cesta nemá víc než dvě hrany.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $c\colon V\to\{1,2,3\}$ je vlastní obarvení. Orientujme každou hranu od menší barvy
+  k větší (barvy na hraně se liší). Barvy podél sledu přísně rostou, takže sled o třech hranách by potřeboval čtyři barvy.
+
+
+  "4. ($\Leftarrow$)".notion Nechť orientace nemá sled o třech hranách. Cyklus by dal libovolně dlouhé sledy, takže
+  orientace je acyklická a $c(v)=$ délka nejdelšího sledu končícího ve $v$ je dobře definována a $c(v)\in\{0,1,2\}$.
+  Pro hranu $u\to v$ je $c(v)\ge c(u)+1$, tedy $c(u)\ne c(v)$: $c$ je vlastní obarvení třemi barvami.
+
+
+  "5. Závěr.".notion $\prob{3-Coloring}$ je NP-úplný, redukce je identita, tedy $\prob{Short Orientation}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.13 [12 bodů]'
+  label: tu-4-13
+
+  "Nejmenší silně souvislý podgraf.".notion Je dán orientovaný graf $D=(V,A)$ a číslo $k$. Problém $\prob{Min SCSS}$:
+  existuje množina hran $B\subseteq A$, $|B|\le k$, taková, že $(V,B)$ je silně souvislý (z každého vrcholu se dá po
+  hranách $B$ dojít do každého jiného)?
+
+
+  Například pro hrany $u\to v$, $v\to u$, $v\to w$, $w\to v$ je odpověď ano pro $k=4$, ale ne pro $k=3$: každá hrana
+  je jediným způsobem, jak se dostat z jednoho vrcholu na druhý.
+
+
+  Dokažte, že problém $\prob{Min SCSS}$ je NP-úplný. "Nápověda: převádějte z problému HC (orientovaná hamiltonovská kružnice).".emphasize
+
+
+.Solution:
+  label: red-tu-4-13
+
+  "Redukce:".notion $\prob{HC} \redp \prob{Min SCSS}$ (orientovaný graf $D$, $n\ge2$ vrcholů) $\mapsto$ $(D,\ k=n)$.
+
+
+  "Vzor:".notion speciální případ: silně souvislý podgraf s $n$ hranami je nutně hamiltonovská kružnice.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $B$. Ověříme $|B|\le k$ a silnou souvislost dvěma průchody (z vrcholu
+  $v_0$ po hranách $B$ a po obrácených hranách $B$): čas $O(|V|+|A|)$.
+
+
+  "2. Konstrukce.".notion Graf $D$ se nemění, $k=n=|V|$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-31
+      options: 'x=1cm,y=1cm'
+
+      \foreach \n/\ang in {a/90,b/18,c/-54,d/-126,e/162} { \node[v] (\n) at (\ang:1.6) {$\n$}; }
+      \draw[typarc] (a) to[bend left=12] (c); \draw[typarc] (c) to[bend left=12] (a);
+      \draw[typarc] (b) -- (e); \draw[typarc] (d) -- (b);
+      \draw[typarcsel] (a)--(b) (b)--(c) (c)--(d) (d)--(e) (e)--(a);
+
+
+  Obrázek: $D$ má 9 hran a hamiltonovskou kružnici $a\to b\to c\to d\to e\to a$ (zeleně), tedy silně souvislý podgraf
+  s $5=n$ hranami. Podgraf s 4 hranami neexistuje.
+
+
+  "3. ($\Rightarrow$)".notion Hamiltonovská kružnice $v_1\to\dots\to v_n\to v_1$ má $n$ hran a je silně souvislá, protože
+  po ní dojdeme z libovolného vrcholu do libovolného.
+
+
+  "4. ($\Leftarrow$)".notion Nechť $(V,B)$ je silně souvislý, $|B|\le n$. Každý vrchol má (při $n\ge2$) aspoň jednu
+  vstupní a aspoň jednu výstupní hranu v $B$. Součet vstupních stupňů je $|B|\le n$, tedy každý má vstupní i výstupní stupeň
+  přesně 1 a $B$ je disjunktní sjednocení orientovaných kružnic. Silná souvislost dovolí jedinou kružnici, a ta
+  prochází všemi vrcholy: hamiltonovská kružnice.
+
+
+  "5. Závěr.".notion $\prob{HC}$ je NP-úplný, tedy $\prob{Min SCSS}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.14 [12 bodů]'
+  label: tu-4-14
+
+  "Kvadratická binární optimalizace.".notion Je dána celočíselná matice $Q\in\mathbb Z^{n\times n}$ a číslo $k$.
+  Problém $\prob{QUBO}$: existuje $x\in\{0,1\}^n$ s $x^\top Qx\ge k$, kde $x^\top Qx=\sum_{i,j}Q_{ij}x_ix_j$?
+
+
+  Například pro $Q=\begin{pmatrix}1&-2\\-2&1\end{pmatrix}$ je $x^\top Qx=x_1+x_2-4x_1x_2$, maximum je 1 (pro
+  $x=(1,0)$), takže odpověď je ano pro $k=1$ a ne pro $k=2$.
+
+
+  Dokažte, že problém $\prob{QUBO}$ je NP-úplný. "Nápověda: převádějte z problému MaxCut.".emphasize
+
+
+.Solution:
+  label: red-tu-4-14
+
+  "Redukce:".notion $\prob{MaxCut} \redp \prob{QUBO}$, $(G,k)$ $\mapsto$ $(Q,\ k)$ s $Q_{uu}=\deg(u)$ a $Q_{uv}=Q_{vu}=-1$
+  pro každou hranu $\{u,v\}$, jinak 0.
+
+
+  "Vzor:".notion kódování řezu indikátory: $x_u=1$ říká „$u$ je v $S$“.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $x$; hodnotu $x^\top Qx$ spočteme v čase $O(n^2)$.
+
+
+  "2. Konstrukce.".notion Matice $Q$ má $n^2$ prvků, čas $O(n^2+m)$. Například trojúhelník $a,b,c$ s hranou $cd$ dá
+  $Q=\begin{pmatrix}2&-1&-1&0\\-1&2&-1&0\\-1&-1&3&-1\\0&0&-1&1\end{pmatrix}$ a pro $x=(1,0,0,1)$ je $x^\top Qx=3$;
+  to je řez $S=\{a,d\}$ o 3 hranách.
+
+
+  "3. Klíčová rovnost.".notion Pro každé $x\in\{0,1\}^n$ je
+  $x^\top Qx=\sum_u\deg(u)x_u-2\sum_{\{u,v\}\in E}x_ux_v=\sum_{\{u,v\}\in E}\bigl(x_u+x_v-2x_ux_v\bigr)$ (využili jsme
+  $x_u^2=x_u$ a $\sum_u\deg(u)x_u=\sum_{\{u,v\}\in E}(x_u+x_v)$). Výraz $x_u+x_v-2x_ux_v$ je 1, je-li $x_u\ne x_v$,
+  a jinak 0; hodnota $x^\top Qx$ je tedy počet hran řezu $(S,V\setminus S)$ pro $S=\{u\mid x_u=1\}$.
+
+
+  "4. ($\Rightarrow$) a ($\Leftarrow$)".notion Podle bodu 3 odpovídá řezu o velikosti $\ge k$ vektor $x$ s $x^\top Qx\ge k$
+  a naopak.
+
+
+  "5. Závěr.".notion $\prob{MaxCut}$ je NP-úplný, takže $\prob{QUBO}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.15 [12 bodů]'
+  label: tu-4-15
+
+  "Duhová cesta.".notion Je dán neorientovaný graf $G=(V,E)$, ve kterém má každý vrchol "barvu".emphasize
+  $c(v)\in\mathbb N$, a vrcholy $s,t$. Cesta je "duhová".notion, pokud na ní žádná barva nevystupuje dvakrát (počítají
+  se i vrcholy $s$ a $t$).
+
+
+  Problém $\prob{Rainbow Path}$: existuje duhová cesta z $s$ do $t$?
+
+
+  Například v grafu s hranami $su$, $ut$, $sv$, $vt$ a barvami $c(s)=c(u)=1$, $c(t)=2$, $c(v)=3$ je odpověď ano (cesta
+  $s,v,t$), kdežto v cestě $s,u,v,t$ s barvami $1,2,2,3$ ne.
+
+
+  Dokažte, že problém $\prob{Rainbow Path}$ je NP-úplný. "Nápověda: převádějte z problému 3-SAT.".emphasize
+
+
+.Solution:
+  label: red-tu-4-15
+
+  "Redukce:".notion $\prob{3-SAT} \redp \prob{Rainbow Path}$: řetěz proměnných (každá volí jednu ze dvou cest) následovaný
+  řetězem klauzulí (každá volí jeden z tří vrcholů); barva spojí „pravdu literálu“ s jeho použitím v klauzuli.
+
+
+  "Vzor:".notion gadget proměnné a gadget klauzule (díly ze SATu); konflikt realizuje barva.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je cesta; ověříme, že je to cesta z $s$ do $t$ s navzájem různými
+  barvami: čas $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion Výskyt $r$-tého literálu v $C_j$ nazveme $(j,r)$ a dáme mu barvu $\kappa_{jr}$ (po dvojicích
+  různé). Všechny ostatní vrcholy dostanou navzájem různé nové barvy.
+
+  .itemize:
+
+    .item:
+
+      "Proměnná $x_i$:".notion vrcholy $u_{i-1},u_i$ spojíme dvěma cestami. "Horní".emphasize (pravda) obsahuje po jednom
+      vrcholu barvy $\kappa_{jr}$ pro každý výskyt $(j,r)$ literálu $\lnot x_i$, "dolní".emphasize (nepravda) pro každý výskyt
+      literálu $x_i$. Je-li cesta bez výskytů, vložíme jeden vrchol s novou barvou.
+
+    .item:
+
+      "Klauzule $C_j$:".notion vrcholy $w_{j-1},w_j$ ($w_0=u_n$) spojíme třemi cestami $w_{j-1}-o_{jr}-w_j$, kde $o_{jr}$
+      má barvu $\kappa_{jr}$.
+
+
+  Položíme $s=u_0$, $t=w_m$. Graf má $n+1+m$ vrcholů $u,w$, $3m$ vrcholů $o_{jr}$ a $3m$ vrcholů na cestách proměnných
+  (plus nejvýše $n$ vložených), tedy $O(n+m)$ vrcholů a hran.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-32
+      options: 'x=1cm,y=1cm'
+
+      \node[vs] (u0) at (0,0) {}; \node[vs] (u1) at (2,0) {}; \node[vs] (u2) at (4,0) {}; \node[vs] (u3) at (6.2,0) {};
+      \node[vs] (w1) at (8,0) {}; \node[vs] (w2) at (9.6,0) {};
+      \node[v,font=\scriptsize] (p21) at (1,0.9) {21}; \node[v,font=\scriptsize] (p11) at (1,-0.9) {11};
+      \node[v,font=\scriptsize] (p12) at (3,0.9) {12}; \node[v,font=\scriptsize] (p22) at (3,-0.9) {22};
+      \node[vs] (d) at (5.1,0.9) {};
+      \node[v,font=\scriptsize] (p13) at (4.8,-0.9) {13}; \node[v,font=\scriptsize] (p23) at (5.5,-0.9) {23};
+      \node[v,font=\scriptsize] (o11) at (7.2,1) {11}; \node[v,font=\scriptsize] (o12) at (7.2,0) {12};
+      \node[v,font=\scriptsize] (o13) at (7.2,-1) {13};
+      \node[v,font=\scriptsize] (o21) at (8.8,1) {21}; \node[v,font=\scriptsize] (o22) at (8.8,0) {22};
+      \node[v,font=\scriptsize] (o23) at (8.8,-1) {23};
+      \draw[e] (u0)--(p21)--(u1) (u0)--(p11)--(u1) (u1)--(p12)--(u2) (u1)--(p22)--(u2)
+        (u2)--(d)--(u3) (u2)--(p13)--(p23)--(u3);
+      \foreach \r in {1,2,3} {\draw[e] (u3)--(o1\r)--(w1) (w1)--(o2\r)--(w2);}
+      \draw[esel] (u0)--(p21)--(u1)--(p12)--(u2)--(d)--(u3)--(o13)--(w1)--(o23)--(w2);
+      \node[above=1pt of u0] {$s$}; \node[above=1pt of w2] {$t$};
+      \node[note] at (1,-1.8) {$x_1$}; \node[note] at (3,-1.8) {$x_2$}; \node[note] at (5.1,-1.8) {$x_3$};
+      \node[note] at (8,-1.8) {$C_1$ \quad $C_2$};
+
+
+  Obrázek: $\Phi=(x_1\lor\lnot x_2\lor x_3)\wedge(\lnot x_1\lor x_2\lor x_3)$; číslo $jr$ je barva $\kappa_{jr}$,
+  prázdné vrcholy mají jedinečné barvy. Zeleně duhová cesta pro $x_1=x_2=x_3=1$ (horní cesty, v $C_1$ i $C_2$ vybrán
+  literál $x_3$). Graf má 19 vrcholů a 25 hran.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $\alpha$ splňuje $\Phi$. V gadgetu $x_i$ jdeme horní cestou, je-li $\alpha(x_i)=1$,
+  jinak dolní; použité barvy $\kappa_{jr}$ patří právě "nepravdivým".emphasize výskytům. V $C_j$ vybereme výskyt $(j,r)$
+  pravdivého literálu; jeho barva nebyla použita, protože výskyt není nepravdivý. Ostatní barvy jsou jedinečné.
+
+
+  "4. ($\Leftarrow$)".notion Duhová cesta $s\leadsto t$ musí projít $u_0,\dots,u_n,w_1,\dots,w_m$ v tomto pořadí (je to
+  řetěz, kterým jde cesta bez návratu) a v každém gadgetu proměnné zvolí jednu cestu, v klauzulích jeden $o_{jr}$. Položme
+  $\alpha(x_i)=1$, jde-li horní cestou. Vybraný $o_{jr}$ má barvu $\kappa_{jr}$, kterou na cestách proměnných nesmí
+  nést žádný jiný vrchol, tedy výskyt $(j,r)$ není nepravdivý, a jeho literál je pravdivý. Každá klauzule je splněna.
+
+
+  "5. Závěr.".notion $\prob{3-SAT}\redp\prob{Rainbow Path}$, tedy $\prob{Rainbow Path}$ je NP-těžký; s bodem 1 je
+  NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.16 [12 bodů]'
+  label: tu-4-16
+
+  "Barvení na vzdálenost 2.".notion Je dán neorientovaný graf $G=(V,E)$ a číslo $k$. Obarvení $c\colon V\to[k]$ je
+  "barvení na vzdálenost 2".notion, pokud mají každé dva různé vrcholy ve vzdálenosti nejvýše 2 různé barvy
+  (tedy sousedé i vrcholy se společným sousedem).
+
+
+  Problém $\prob{Distance-2 Coloring}$: existuje takové obarvení?
+
+
+  Například hvězda $K_{1,3}$ potřebuje 4 barvy (všechny čtyři vrcholy jsou si na vzdálenost nejvýše 2) a cesta o čtyřech
+  vrcholech 3 barvy.
+
+
+  Dokažte, že problém $\prob{Distance-2 Coloring}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-16
+
+  "Redukce:".notion $\prob{3-Coloring} \redp \prob{Distance-2 Coloring}$, instance $G$ ($n$ vrcholů, $m$ hran) $\mapsto$
+  $(G',\ k=m+3)$: každou hranu $e=\{u,v\}$ rozdělíme novým vrcholem $s_e$ a nové vrcholy spojíme do kliky.
+
+
+  "Vzor:".notion gadget za hranu, klika vynutí $m$ vyhrazených barev (podobně jako u 2-packingu).
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je obarvení. Pro každý vrchol BFS do hloubky 2 a kontrola barev:
+  čas $O(|V|(|V|+|E|))$.
+
+
+  "2. Konstrukce.".notion $G'$ má vrcholy $V\cup\{s_e\mid e\in E\}$ a hrany $\{u,s_e\},\{v,s_e\}$ pro $e=\{u,v\}$
+  a $\{s_e,s_{e'}\}$ pro všechny $e\ne e'$. Původní hrany v $G'$ nejsou. Čas $O(n+m^2)$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-33
+      options: 'x=1cm,y=1cm'
+
+      \node[v,label={[font=\scriptsize]above:1}] (a) at (0,2) {$a$};
+      \node[v,label={[font=\scriptsize]above:2}] (b) at (1.8,2) {$b$};
+      \node[v,label={[font=\scriptsize]above:3}] (c) at (3.6,2) {$c$};
+      \node[v,label={[font=\scriptsize]above:1}] (d) at (5.4,2) {$d$};
+      \node[v,font=\scriptsize,label={[font=\scriptsize]below:4}] (sab) at (0.9,0) {$s_{ab}$};
+      \node[v,font=\scriptsize,label={[font=\scriptsize]below:5}] (sbc) at (2.7,0) {$s_{bc}$};
+      \node[v,font=\scriptsize,label={[font=\scriptsize]below:6}] (scd) at (4.5,0) {$s_{cd}$};
+      \node[v,font=\scriptsize,label={[font=\scriptsize]below:7}] (sac) at (2.7,-1.6) {$s_{ac}$};
+      \draw[e] (a)--(sab)--(b) (b)--(sbc)--(c) (c)--(scd)--(d) (a)--(sac)--(c);
+      \draw[e] (sab)--(sbc)--(scd) (sab) to[bend right=25] (scd) (sab)--(sac)--(sbc) (sac)--(scd);
+
+
+  Obrázek: $G$ je trojúhelník $a,b,c$ s hranou $cd$ ($m=4$), $G'$ má 8 vrcholů a 14 hran, $k=7$. Čísla jsou barvy:
+  $a,b,c,d$ dostanou barvy 1, 2, 3, 1 z 3-obarvení a $s_e$ barvy 4 až 7.
+
+
+  "3. Vzdálenosti v $G'$.".notion Vrcholy $s_e,s_{e'}$ jsou sousední. Vrchol $u\in V$ s nějakou hranou $e\ni u$ je
+  sousední s $s_e$ a ve vzdálenosti 2 od všech ostatních $s_{e'}$ (přes $s_e$). Dva vrcholy $u,v\in V$ mají vzdálenost 2,
+  právě když $\{u,v\}\in E$ (společný soused $s_{uv}$); jinak mají vzdálenost $\ge3$ (cesta $u-s_e-s_{e'}-v$) nebo $\infty$.
+  Izolované vrcholy $G$ jsou izolované i v $G'$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $c\colon V\to[3]$ je vlastní obarvení $G$. Vrcholům $s_e$ dáme navzájem různé barvy
+  $4,\dots,m+3$. Vrcholy $V$ mají barvy z $\{1,2,3\}$, které se od barev $s_e$ liší, a vrcholy $V$ ve vzdálenosti 2
+  jsou sousedé v $G$, tedy mají různé barvy.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $c'$ je barvení $G'$ na vzdálenost 2 barvami $[m+3]$. Všech $m$ vrcholů $s_e$ má podle
+  bodu 3 různé barvy; vrchol $u\in V$ s nějakou hranou je ve vzdálenosti $\le2$ od všech $s_e$, takže má jednu ze zbývajících
+  tří barev. Sousedé $u,v$ v $G$ mají ve $G'$ vzdálenost 2, tedy různé barvy. Neizolované vrcholy jsou tak obarveny
+  třemi barvami správně; izolované obarvíme libovolně.
+
+
+  "6. Závěr.".notion $\prob{3-Coloring}$ je NP-úplný, tedy $\prob{Distance-2 Coloring}$ je NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.17 [12 bodů]'
+  label: tu-4-17
+
+  "Záložní pokrytí.".notion Je dáno univerzum $U$, systém jeho podmnožin $S_1,\dots,S_m\subseteq U$ a číslo $k$.
+  Vybrané množiny "pokrývají dvakrát".emphasize, pokud každý prvek $u\in U$ leží aspoň ve dvou z nich.
+
+
+  Problém $\prob{Set Multicover}$: lze vybrat nejvýše $k$ množin, které pokrývají $U$ dvakrát?
+
+
+  Například pro $U=\{1,2,3\}$ a množiny $\{1,2\},\{2,3\},\{1,3\}$ je odpověď pro $k=3$ ano (vybereme všechny tři),
+  ale pro $k=2$ ne (prvek, který leží jen v jedné ze dvou vybraných množin, je pokryt jednou).
+
+
+  Dokažte, že problém $\prob{Set Multicover}$ je NP-úplný. "Nápověda: převádějte z problému Set Cover.".emphasize
+
+
+.Solution:
+  label: red-tu-4-17
+
+  "Redukce:".notion $\prob{Set Cover}\redp\prob{Set Multicover}$, instance $(U,\mathcal S,k)$ $\mapsto$
+  $(U,\ \mathcal S\cup\{S_0\},\ k+1)$, kde $S_0=U$ je nová množina.
+
+
+  "Vzor:".notion pojistka: nová množina $S_0$ "doplní druhé pokrytí".emphasize každému prvku najednou, takže zbývá
+  zajistit jen první.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je výběr nejvýše $k$ množin. Pro každý prvek spočítáme, v kolika vybraných
+  množinách leží, a ověříme, že aspoň ve dvou: čas $O(m\,|U|)$.
+
+
+  "2. Konstrukce.".notion K systému přidáme jedinou množinu $S_0=U$ (i když už v systému podobná je) a zvýšíme $k$ o jedna.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-60
+      options: 'x=1cm,y=1cm'
+
+      \foreach \i/\x in {1/0,2/1.6,3/3.2,4/4.8} { \node[v] (u\i) at (\x,0) {$\i$}; }
+      \node[blokd,minimum width=9mm] (s1) at (0.8,2) {$S_1$}; \node[blokd,minimum width=9mm] (s2) at (2.4,2) {$S_2$};
+      \node[blokd,minimum width=9mm] (s3) at (4.0,2) {$S_3$}; \node[bloka,minimum width=9mm] (s0) at (6.4,1) {$S_0$};
+      \draw[e] (s1)--(u1) (s1)--(u2) (s2)--(u2) (s2)--(u3) (s3)--(u3) (s3)--(u4);
+      \foreach \i in {1,2,3,4} { \draw[efaint] (s0) -- (u\i); }
+      \node[blokd,minimum width=9mm,fill=acc!25,draw=acc!80!black,very thick] at (0.8,2) {$S_1$};
+      \node[blokd,minimum width=9mm,fill=acc!25,draw=acc!80!black,very thick] at (4.0,2) {$S_3$};
+
+
+  Obrázek: $U=\{1,2,3,4\}$, $S_1=\{1,2\}$, $S_2=\{2,3\}$, $S_3=\{3,4\}$, $k=2$. Cover tvoří $S_1,S_3$ (zeleně). V novém
+  systému s $S_0$ (šedé hrany) a $k'=3$ pokrývají $S_1,S_3,S_0$ každý prvek dvakrát.
+
+
+  "3. Polynomialita.".notion Vznikne jedna nová množina velikosti $|U|$ a nové číslo: čas $O(|U|)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\mathcal C$ je pokrytí $U$ s $|\mathcal C|\le k$. Pak $\mathcal C\cup\{S_0\}$ má nejvýše
+  $k+1$ množin a každý prvek leží v nějaké množině z $\mathcal C$ a navíc v $S_0$, tedy aspoň ve dvou.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $\mathcal C'$ pokrývá $U$ dvakrát, $|\mathcal C'|\le k+1$. Je-li $U=\emptyset$, je odpověď
+  ano triviálně. Jinak:
+  pokud $S_0\in\mathcal C'$, odebereme ji. Každý prvek ztratí jedno pokrytí, zbyde mu aspoň jedno, a množin je nejvýše $k$.
+  Pokud $S_0\notin\mathcal C'$, odebereme libovolnou množinu z $\mathcal C'$ (je neprázdná). Každý prvek ztratí nejvýše
+  jedno pokrytí, zůstane aspoň jedno, a množin je nejvýše $k$. V obou případech vznikne pokrytí $U$ z $\mathcal S$ s nejvýše
+  $k$ množinami.
+
+
+  "6. Závěr.".notion $\prob{Set Cover}$ je NP-úplný a redukce je polynomiální, takže $\prob{Set Multicover}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.18 [12 bodů]'
+  label: tu-4-18
+
+  "Součet modulo $m$.".notion Jsou dána kladná celá čísla $a_1,\dots,a_n$ a čísla $m\ge 2$, $t$ (všechna zapsaná
+  binárně). Problém $\prob{Modular Subset Sum}$: existuje množina indexů $I\subseteq[n]$ (i prázdná), pro niž
+  $\sum_{i\in I}a_i\equiv t\pmod m$?
+
+
+  Například pro $a=(4,7)$, $m=10$ je odpověď pro $t=1$ ano ($4+7=11\equiv 1$), ale pro $t=3$ ne (možné zbytky
+  jsou $0,4,7,1$).
+
+
+  Dokažte, že problém $\prob{Modular Subset Sum}$ je NP-úplný. "Nápověda: převádějte z problému Subset Sum.".emphasize
+
+
+.Solution:
+  label: red-tu-4-18
+
+  "Redukce:".notion $\prob{Subset Sum}\redp\prob{Modular Subset Sum}$, instance $(a_1,\dots,a_n;T)$ $\mapsto$
+  $(a_1,\dots,a_n;\ m=A+1,\ t=T)$, kde $A=\sum a_i$. Je-li $T>A$, vyrobíme pevnou instanci s odpovědí ne:
+  $a=(2)$, $m=4$, $t=1$.
+
+
+  "Vzor:".notion zobecnění: modul zvolíme tak velký, aby se "nic nezabalilo".emphasize, a pak je počítání modulo totéž
+  co obyčejný součet.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $I$. Sečteme $a_i$, $i\in I$, a zbytek po dělení $m$ porovnáme s $t$.
+  Čísla mají $O(\text{délka vstupu})$ bitů, takže je to polynomiální.
+
+
+  "2. Konstrukce.".notion Čísla $a_i$ zůstanou, spočítáme $A=\sum a_i$ (sčítání $n$ čísel) a položíme $m=A+1$, $t=T$.
+  Pro $T>A$ vydáme pevnou ne-instanci: součty podmnožin jsou $0,2$, žádný není $\equiv1\pmod4$. Čas je polynomiální.
+
+
+  "Proč ne $m=T+1$.".notion Pro $a=(4,7)$, $T=3$ je odpověď na $\prob{Subset Sum}$ ne, ale s $m=4$ je
+  $4+7=11\equiv3$, tedy ano: součet se „zabalí“.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $\sum_{i\in I}a_i=T\le A$. Pak $\sum_{i\in I}a_i\equiv T=t\pmod m$.
+
+
+  "4. ($\Leftarrow$)".notion Nechť $\sum_{i\in I}a_i\equiv t\pmod m$. Platí $0\le\sum_{i\in I}a_i\le A<m$ a $0\le T\le A<m$
+  (případ $T>A$ jsme vyřídili zvlášť). Dvě čísla z $[0,m-1]$ shodná modulo $m$ jsou si rovna, takže
+  $\sum_{i\in I}a_i=T$.
+
+
+  "5. Závěr.".notion $\prob{Subset Sum}$ je NP-úplný a redukce je polynomiální, takže $\prob{Modular Subset Sum}$ je
+  NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.19 [12 bodů]'
+  label: tu-4-19
+
+  "Duhové párování.".notion Je dán bipartitní multigraf s částmi $X,Y$, $|X|=|Y|=q$, jehož hrany jsou obarveny
+  barvami z množiny $Z$ (mezi dvěma vrcholy může vést víc hran různých barev). Perfektní párování je "duhové".emphasize,
+  pokud mají jeho hrany po dvou různé barvy.
+
+
+  Problém $\prob{Rainbow Matching}$: má graf duhové perfektní párování?
+
+
+  Například pro $X=\{1,2\}$, $Y=\{1,2\}$ a hrany $11$ (barva 1), $22$ (barva 1), $12$ (barva 2), $21$ (barva 2) je
+  odpověď ne: obě perfektní párování mají dvě hrany téže barvy. Přidáme-li hranu $22$ barvy 2, je odpověď ano
+  (hrany $11$ a $22$ s barvami 1 a 2).
+
+
+  Dokažte, že problém $\prob{Rainbow Matching}$ je NP-úplný. "Nápověda: převádějte z problému 3DM.".emphasize
+
+
+.Solution:
+  label: red-tu-4-19
+
+  "Redukce:".notion $\prob{3DM}\redp\prob{Rainbow Matching}$, instance $X,Y,Z$ ($|X|=|Y|=|Z|=q$) a trojice
+  $T\subseteq X\times Y\times Z$ $\mapsto$ bipartitní multigraf s částmi $X,Y$, barvami $Z$ a hranou $\{x,y\}$ barvy $z$
+  pro každou trojici $(x,y,z)\in T$.
+
+
+  "Vzor:".notion zobecnění: třetí souřadnice trojice se stane "barvou".emphasize hrany.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $q$ hran. Ověříme, že jejich konce v $X$ a v $Y$ jsou po dvou různé
+  a že barvy jsou po dvou různé: čas $O(q^2)$.
+
+
+  "2. Konstrukce.".notion Pro každou trojici $(x,y,z)\in T$ vznikne jedna hrana. Hran je $|T|$, vznikne v čase $O(|T|)$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-64
+      options: 'x=1cm,y=1cm'
+
+      \foreach \i/\y in {1/2,2/1,3/0} {
+        \node[v] (x\i) at (0,\y) {$x_\i$}; \node[v] (y\i) at (4,\y) {$y_\i$};
+      }
+      \draw[e] (x1) to[bend left=12] node[wt,pos=0.3] {1} (y1);
+      \draw[e] (x2) -- node[wt,pos=0.3] {1} (y1);
+      \draw[e] (x1) -- node[wt,pos=0.8] {2} (y2);
+      \draw[e] (x2) -- node[wt,pos=0.5] {1} (y2);
+      \draw[e] (x2) -- node[wt,pos=0.35] {3} (y3);
+      \draw[e] (x3) -- node[wt,pos=0.5] {2} (y3);
+      \draw[e] (x3) -- node[wt,pos=0.85] {2} (y1);
+      \draw[esel] (x1) to[bend right=12] node[wt,pos=0.5] {3} (y1);
+      \draw[esel] (x2) -- (y2); \draw[esel] (x3) -- (y3);
+
+
+  Obrázek: trojice $(1,1,1),(1,2,2),(1,1,3),(2,2,1),(2,3,3),(3,3,2),(3,1,2),(2,1,1)$, $q=3$. Čísla na hranách jsou
+  barvy. Jediné duhové perfektní párování (zeleně) odpovídá trojicím $(1,1,3),(2,2,1),(3,3,2)$.
+
+
+  "3. Polynomialita.".notion Viz bod 2.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $M\subseteq T$ je 3DM, $|M|=q$: všechny $x$, všechny $y$ a všechna $z$ se v $M$ vyskytují
+  právě jednou. Odpovídající hrany tvoří perfektní párování a mají po dvou různé barvy.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $M$ je duhové perfektní párování, tedy $q$ hran s po dvou různými $x$, $y$ i barvami $z$.
+  Barev je $|Z|=q$, takže $M$ obsahuje každou barvu právě jednou. Odpovídající trojice jsou 3DM.
+
+
+  "6. Závěr.".notion $\prob{3DM}$ je NP-úplný a redukce je polynomiální, takže $\prob{Rainbow Matching}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.20 [12 bodů]'
+  label: tu-4-20
+
+  "Ubytování.".notion Na soustředění je $3q$ lidí $U$ a hotel nabízí neomezeně pokojů tří druhů: jednolůžkový (pro
+  jednoho kohokoli), dvoulůžkový (pro dva kohokoli) a trojlůžkový, do kterého smí jen některé trojice z dané
+  rodiny $F$ (třeba kamarádi). Nikdo nemusí bydlet v pokoji plném.
+
+
+  Problém $\prob{Room Assignment}$: lze všechny ubytovat nejvýše do $k$ pokojů?
+
+
+  Například pro lidi $1,\dots,6$ a $F=\{\{1,2,3\},\{3,4,5\}\}$ stačí tři pokoje (třeba $\{1,2,3\},\{4,5\},\{6\}$),
+  ale dva ne: dva pokoje mají nejvýše šest lůžek jen při dvou trojlůžkových a ty by se překrývaly.
+
+
+  Dokažte, že problém $\prob{Room Assignment}$ je NP-úplný. "Nápověda: převádějte z problému X3C.".emphasize
+
+
+.Solution:
+  label: red-tu-4-20
+
+  "Redukce:".notion $\prob{X3C}\redp\prob{Room Assignment}$, instance $(U,\mathcal S)$, $|U|=3q$ $\mapsto$
+  lidé $U$, $F=\mathcal S$, $k=q$.
+
+
+  "Vzor:".notion zobecnění: kapacita ($3q$ lidí do $q$ pokojů po nejvýše třech) vynutí, aby byl "každý pokoj plný".emphasize.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je přiřazení lidí do pokojů. Ověříme, že pokojů je nejvýše $k$, že každý
+  člověk bydlí v jednom, že v pokoji jsou nejvýše tři lidé a že tříčlenný pokoj je v $F$: čas polynomiální.
+
+
+  "2. Konstrukce.".notion Vstup se jen přepíše: lidé jsou prvky $U$, povolené trojice jsou množiny $\mathcal S$ a $k=q=|U|/3$.
+  Je-li $3\nmid|U|$, odpověď X3C je ne a vydáme pevnou ne-instanci (např. dva lidé, $F=\emptyset$, $k=0$).
+
+
+  "3. Polynomialita.".notion Přepis v čase $O(|U|+|\mathcal S|)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\mathcal C\subseteq\mathcal S$ je přesné pokrytí, $|\mathcal C|=q$. Do každého z $q$
+  trojlůžkových pokojů dáme jednu trojici z $\mathcal C$. Trojice jsou disjunktní a pokrývají $U$, každý bydlí
+  právě jednou, pokojů je $q=k$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť jsou všichni ubytováni v $\le q$ pokojích. V každém pokoji jsou nejvýše tři lidé, takže
+  v $\le q$ pokojích je nejvýše $3q$ lidí; protože jich je právě $3q$, je pokojů právě $q$ a v každém bydlí
+  přesně tři. Takový pokoj je trojlůžkový, tedy jeho obyvatelé tvoří trojici z $F=\mathcal S$. Tyto trojice jsou
+  disjunktní a je jich $q$, takže pokrývají $U$ přesně jednou.
+
+
+  "6. Závěr.".notion $\prob{X3C}$ je NP-úplný a redukce je polynomiální, takže $\prob{Room Assignment}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.21 [12 bodů]'
+  label: tu-4-21
+
+  "Vážené dokončení.".notion Je dáno $n$ úloh, úloha $j$ má délku $p_j$ a váhu $w_j$ (kladná celá čísla), a dva stejné
+  stroje. Každá úloha běží celá na jednom stroji, na každém stroji běží jedna úloha po druhé. Je-li $C_j$ okamžik dokončení
+  úlohy $j$, hledáme rozvrh s malým $\sum_j w_jC_j$.
+
+
+  Problém $\prob{Weighted Completion Time}$: existuje rozvrh se $\sum_j w_jC_j\le K$?
+
+
+  Například pro úlohy $(p,w)=(1,1),(2,2),(3,3)$ je odpověď pro $K=16$ ano (úlohy 1, 2 na prvním stroji, úloha 3 na druhém:
+  $(1\cdot1+2\cdot3)+3\cdot3=16$), ale pro $K=15$ ne.
+
+
+  Dokažte, že problém $\prob{Weighted Completion Time}$ je NP-úplný. "Nápověda: převádějte z problému Partition.".emphasize
+
+
+.Solution:
+  label: red-tu-4-21
+
+  "Redukce:".notion $\prob{Partition}\redp\prob{Weighted Completion Time}$, instance $a_1,\dots,a_n$ $\mapsto$ úlohy
+  $p_j=w_j=a_j$ a $K=\tfrac12\sum a_j^2+\tfrac14B^2$, kde $B=\sum a_j$. Je-li $B$ liché, vyrobíme pevnou ne-instanci:
+  jedna úloha $(1,1)$, $K=0$.
+
+
+  "Vzor:".notion díly: jedno číslo hraje dvě role (délka i váha), takže cena závisí jen na zatížení strojů.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je přiřazení úloh strojům a pořadí na každém. Spočteme $C_j$ a součet:
+  čas $O(n)$.
+
+
+  "2. Konstrukce a klíčový vzorec.".notion Uvažme stroj, na němž běží úlohy v nějakém pořadí bez prodlev (prodlevy cenu
+  jen zvětší) a jehož zatížení je $L=\sum p_j$. Pro $w_j=p_j$ je
+
+  .equation:
+
+    \sum_j p_jC_j=\sum_j p_j\sum_{i\le j}p_i=\tfrac12\Bigl(L^2+\sum_j p_j^2\Bigr),
+
+  nezávisle na pořadí (každá dvojice $i<j$ přispěje $p_ip_j$ a každé $j$ ještě $p_j^2$). Pro zatížení strojů $L_1,L_2$,
+  $L_1+L_2=B$, je tedy cena
+
+  .equation:
+
+    \tfrac12\bigl(L_1^2+L_2^2\bigr)+\tfrac12\sum_ja_j^2=\tfrac14B^2+(L_1-\tfrac B2)^2+\tfrac12\sum_ja_j^2,
+
+  protože $L_1^2+L_2^2=\tfrac12B^2+2(L_1-\tfrac B2)^2$. Cena je tedy $\ge K$ a rovná se $K$, právě když $L_1=L_2=B/2$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-70
+      options: 'x=0.7cm,y=1cm'
+
+      \draw[->,thick] (0,-0.7) -- (11,-0.7) node[right,font=\scriptsize] {čas};
+      \foreach \t in {0,1,2,5} { \draw (\t,-0.6) -- (\t,-0.8); \node[font=\scriptsize] at (\t,-1.0) {$\t$}; }
+      \node[left,font=\small] at (0,0.8) {stroj 1}; \node[left,font=\small] at (0,-0.2) {stroj 2};
+      \draw[blokd,rounded corners=0] (0,0.5) rectangle node {$1$} (1,1.1);
+      \draw[blokd,rounded corners=0] (1,0.5) rectangle node {$4$} (5,1.1);
+      \draw[bloka,rounded corners=0] (0,-0.5) rectangle node {$2$} (2,0.1);
+      \draw[bloka,rounded corners=0] (2,-0.5) rectangle node {$3$} (5,0.1);
+      \node[note,text width=40mm,anchor=west] at (6,0.4) {$\sum a=10$, obě zatížení $5$};
+
+
+  Obrázek: $a=(1,2,3,4)$, $B=10$, $K=\tfrac12\cdot30+\tfrac14\cdot100=40$. Rozdělení $\{1,4\},\{2,3\}$ má zatížení $5,5$ a
+  cenu $(1\cdot1+4\cdot5)+(2\cdot2+3\cdot5)=21+19=40=K$.
+
+
+  "3. Polynomialita.".notion Čísla $K$, $B$ spočteme aritmetikou nad $n$ čísly, čas polynomiální v délce vstupu.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $I$ je rozdělení se součty $B/2$. Úlohy z $I$ pošleme na první stroj a ostatní na druhý
+  (v libovolném pořadí): $L_1=L_2=B/2$, cena je $K$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť rozvrh má cenu $\le K$. Podle vzorce je cena aspoň $K$ a rovná se $K$ jen při
+  $L_1=L_2=B/2$ (tedy $B$ je sudé). Úlohy na prvním stroji dávají podmnožinu se součtem $B/2$. Je-li $B$ liché, je naše
+  instance ne a Partition také ne.
+
+
+  "6. Závěr.".notion $\prob{Partition}$ je NP-úplný a redukce je polynomiální, takže $\prob{Weighted Completion Time}$ je
+  NP-těžký; s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.22 [12 bodů]'
+  label: tu-4-22
+
+  "Přiřazení se dvěma rozpočty.".notion Je dán bipartitní graf s částmi $A,B$, $|A|=|B|=n$, a čísla $C,T$. Každá hrana $e$
+  má dvě nezáporné ceny: cenu $c(e)$ a čas $t(e)$. Problém $\prob{Two-Budget Matching}$: existuje perfektní párování $M$
+  s $\sum_{e\in M}c(e)\le C$ "a zároveň".emphasize $\sum_{e\in M}t(e)\le T$?
+
+
+  Například pro hrany $a_1b_1$ s $(c,t)=(1,3)$, $a_1b_2$ s $(2,1)$, $a_2b_1$ s $(3,1)$, $a_2b_2$ s $(1,2)$ a $C=T=4$ je
+  odpověď ne (párování $\{a_1b_1,a_2b_2\}$ má $(2,5)$, druhé $(5,2)$), ale pro $C=T=5$ ano.
+
+
+  Dokažte, že problém $\prob{Two-Budget Matching}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-22
+
+  "Redukce:".notion $\prob{Partition}\redp\prob{Two-Budget Matching}$, instance $a_1,\dots,a_n$ $\mapsto$ graf z $n$ čtyřvrcholových
+  gadgetů a $C=T=\lfloor B/2\rfloor$, $B=\sum a_i$.
+
+
+  "Vzor:".notion gadget: každé číslo $a_i$ je malý graf, který se dá spárovat "dvěma způsoby".emphasize, a ty
+  zaplatí $a_i$ buď v ceně, nebo v čase.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je párování. Ověříme, že je perfektní, a sečteme ceny a časy: čas $O(n)$.
+
+
+  "2. Konstrukce.".notion Pro $i\in[n]$ vzniknou vrcholy $u_i,u_i'\in A$, $v_i,v_i'\in B$ a čtyři hrany (ceny $c,t$):
+
+  .equation:
+
+    u_iv_i:\ (a_i,0),\qquad u_i'v_i':\ (0,0),\qquad u_iv_i':\ (0,a_i),\qquad u_i'v_i:\ (0,0).
+
+  Jiné hrany nejsou, takže párování se rozpadá na gadgety.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17h-dalsi-np-72
+      options: 'x=1cm,y=1cm'
+
+      \foreach \i/\x/\a/\ch in {1/0/3/s,2/4.6/1/o,3/9.2/2/o} {
+        \node[v,minimum size=7mm,font=\scriptsize] (u\i) at (\x,1.2) {$u_\i$};
+        \node[v,minimum size=7mm,font=\scriptsize] (w\i) at (\x,0) {$u_\i'$};
+        \node[v,minimum size=7mm,font=\scriptsize] (p\i) at (\x+3,1.2) {$v_\i$};
+        \node[v,minimum size=7mm,font=\scriptsize] (q\i) at (\x+3,0) {$v_\i'$};
+        \draw[e] (u\i) -- node[wt,pos=0.5,yshift=3pt] {$(\a,0)$} (p\i);
+        \draw[e] (w\i) -- node[wt,pos=0.5,yshift=-3pt] {$(0,0)$} (q\i);
+        \draw[e] (u\i) -- node[wt,pos=0.2] {$(0,\a)$} (q\i);
+        \draw[e] (w\i) -- node[wt,pos=0.2] {$(0,0)$} (p\i);
+      }
+      \draw[esel] (u1)--(p1) (w1)--(q1);
+      \draw[esel] (u2)--(q2) (w2)--(p2) (u3)--(q3) (w3)--(p3);
+
+
+  Obrázek: $a=(3,1,2)$, $B=6$, $C=T=3$. Zeleně párování: číslo 3 platí cenou, čísla 1 a 2 časem; celkem $(3,3)$.
+
+
+  "3. Polynomialita.".notion $4n$ vrcholů, $4n$ hran, čas $O(n)$.
+
+
+  "4. Úvaha o párováních.".notion Perfektní párování vybere v každém gadgetu buď $\{u_iv_i,u_i'v_i'\}$ (platí $(a_i,0)$),
+  nebo $\{u_iv_i',u_i'v_i\}$ (platí $(0,a_i)$). Celková cena $c$ a celkový čas $t$ proto splňují $c+t=B$ a $c$ je součet
+  $a_i$ přes gadgety první volby.
+
+
+  "5. ($\Rightarrow$)".notion Nechť $I$ je množina se součtem $B/2$. V gadgetech $i\in I$ zvolíme první možnost, v ostatních
+  druhou: $c=B/2$, $t=B-c=B/2$, a $B/2=\lfloor B/2\rfloor$ ($B$ je sudé).
+
+
+  "6. ($\Leftarrow$)".notion Nechť párování má $c,t\le\lfloor B/2\rfloor$. Pak $B=c+t\le2\lfloor B/2\rfloor$, tedy $B$ je sudé
+  a $c=t=B/2$. Gadgety s první volbou tvoří $I$ se součtem $c=B/2$.
+
+
+  "7. Závěr.".notion $\prob{Partition}$ je NP-úplný a redukce je polynomiální, takže $\prob{Two-Budget Matching}$ je NP-těžký;
+  s bodem 1 je NP-úplný. "Pozor.".notion S jediným rozpočtem je to obyčejná přiřazovací úloha, která je v P;
+  teprve dva rozpočty umožňují zakódovat rozhodnutí "kam číslo patří".emphasize.
+
+
+.Exercise:
+  title: 'Testová úloha 4.23 [12 bodů]'
+  label: tu-4-23
+
+  "Součin.".notion Jsou dána kladná celá čísla $a_1,\dots,a_n$ a číslo $P$. Problém $\prob{Subset Product}$: existuje
+  množina indexů $I\subseteq[n]$, pro niž $\prod_{i\in I}a_i=P$? (Prázdný součin je $1$.)
+
+
+  Například pro $a=(4,6,15)$ je odpověď pro $P=60$ ano ($4\cdot15$) i pro $P=24$ ($4\cdot6$), ale pro $P=10$ ne.
+
+
+  Dokažte, že problém $\prob{Subset Product}$ je NP-úplný. "Nápověda: převádějte z problému X3C.".emphasize
+
+
+.Solution:
+  label: red-tu-4-23
+
+  "Redukce:".notion $\prob{X3C}\redp\prob{Subset Product}$, instance $(U,\mathcal S)$, $U=\{u_1,\dots,u_{3q}\}$ $\mapsto$
+  čísla $a_S=\prod_{u_i\in S}\pi_i$ pro $S\in\mathcal S$ a $P=\prod_{i=1}^{3q}\pi_i$, kde $\pi_i$ je $i$-té prvočíslo.
+
+
+  "Vzor:".notion díly: prvek vesmíru je prvočíslo, množina je součin tří prvočísel. Z jednoznačnosti rozkladu plyne, že
+  součin dá $P$, jen když se každé prvočíslo použije právě jednou.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát je $I$. Součin čísel z $I$ má nejvýše $\sum_i\log_2a_i$ bitů, spočteme ho
+  postupným násobením a porovnáme s $P$: polynomiální.
+
+
+  "2. Konstrukce.".notion Prvních $3q$ prvočísel najdeme sítem: $\pi_{3q}=O(q\log q)$, tedy $O(\log q)$ bitů každé.
+  Každé $a_S$ je součin tří prvočísel a $P$ je součin $3q$ prvočísel, tedy mají $O(q\log q)$ bitů.
+  Například pro $U=\{1,\dots,6\}$, $\mathcal S=\{123,234,456,156\}$ jsou prvočísla $2,3,5,7,11,13$,
+  $a=(30,105,1001,286)$ a $P=30030$; $30\cdot1001=30030$ odpovídá pokrytí $\{123,456\}$.
+
+
+  "3. Polynomialita.".notion Prvočísla, násobení $O(q)$ čísel a zápis jsou polynomiální v $|U|+|\mathcal S|$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\mathcal C\subseteq\mathcal S$ je přesné pokrytí. Každý prvek leží v právě jedné množině
+  z $\mathcal C$, takže součin $\prod_{S\in\mathcal C}a_S$ obsahuje každé $\pi_i$ právě jednou a je roven $P$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $\prod_{S\in\mathcal C}a_S=P$. Podle jednoznačnosti rozkladu na prvočísla se každé $\pi_i$
+  vyskytuje v součinu právě jednou (v $P$ je v první mocnině). Každé $a_S$ obsahuje tři různá prvočísla, takže $\pi_i$ dělí
+  právě jedno $a_S$, $S\in\mathcal C$: každý $u_i$ je pokryt právě jednou množinou z $\mathcal C$.
+
+
+  "6. Závěr.".notion $\prob{X3C}$ je NP-úplný a redukce je polynomiální, takže $\prob{Subset Product}$ je NP-těžký;
+  s bodem 1 je NP-úplný.
+
+
+.Exercise:
+  title: 'Testová úloha 4.24 [12 bodů]'
+  label: tu-4-24
+
+  "Vážení na vahách.".notion Máme sadu závaží o hmotnostech $w_1,\dots,w_r$ (kladná celá čísla) a předmět o hmotnosti $P$.
+  Každé závaží smíme položit na stranu s předmětem, na protější stranu, nebo vůbec. Problém $\prob{Balance Weighing}$: lze
+  předmět "vyvážit".emphasize, tedy existují $\varepsilon_i\in\{-1,0,1\}$ s $\sum_i\varepsilon_iw_i=P$?
+
+
+  Například pro závaží $(2,5)$ lze vyvážit $P=3$ ($5-2$), ale $P=4$ ne (možné součty jsou $0,\pm2,\pm5,\pm3,\pm7$).
+
+
+  Dokažte, že problém $\prob{Balance Weighing}$ je NP-úplný.
+
+
+.Solution:
+  label: red-tu-4-24
+
+  "Redukce:".notion $\prob{Subset Sum}\redp\prob{Balance Weighing}$, instance $(a_1,\dots,a_n;T)$ $\mapsto$ závaží
+  $w_{2i-1}=D^i+a_i$, $w_{2i}=D^i$ ($i\in[n]$) a $P=\sum_{i=1}^nD^i+T$, kde $A=\sum a_i$ a $D=2A+4$. Je-li $T>A$,
+  vyrobíme pevnou ne-instanci: závaží $(2)$, $P=1$.
+
+
+  "Vzor:".notion díly: dvojice závaží "stejného řádu".emphasize v základu $D$ vynutí, aby se z každé dvojice nasčítalo
+  přesně jedno $D^i$, a rozdíl $a_i$ rozhodne, zda je číslo $a_i$ vybráno.
+
+
+  "1. Příslušnost do $\NP$.".notion Certifikát jsou $\varepsilon_i$. Spočteme $\sum\varepsilon_iw_i$ a porovnáme s $P$:
+  polynomiální.
+
+
+  "2. Konstrukce.".notion $D=2A+4$, čísla $D^i$ mají $O(n\log D)$ bitů, takže vstup roste polynomiálně. Například pro
+  $a=(2,3)$, $T=3$ je $A=5$, $D=14$, závaží $(16,14,199,196)$ a $P=14+196+3=213$. Pro $T=3$ vyhovuje
+  $\varepsilon=(0,1,1,0)$: $14+199=213$.
+
+
+  "Proč ne $a_i$ rovnou.".notion Pro $a=(4,7)$, $T=3$ je odpověď na Subset Sum ne, ale závaží $(4,7)$ s $P=3$ dává
+  $7-4=3$: záporné koeficienty by změnily jazyk.
+
+
+  "3. ($\Rightarrow$)".notion Nechť $\sum_{i\in I}a_i=T$. Pro $i\in I$ vezmeme $\varepsilon_{2i-1}=1$, $\varepsilon_{2i}=0$,
+  pro $i\notin I$ vezmeme $\varepsilon_{2i-1}=0$, $\varepsilon_{2i}=1$. Součet je $\sum_iD^i+\sum_{i\in I}a_i=P$.
+
+
+  "4. ($\Leftarrow$)".notion Nechť $\sum\varepsilon_iw_i=P$. Pro $i\in[n]$ označme $d_i=\varepsilon_{2i-1}+\varepsilon_{2i}\in\{-2,\dots,2\}$
+  a $r=\sum_i\varepsilon_{2i-1}a_i$, $|r|\le A$. Pak $\sum_id_iD^i+r=\sum_iD^i+T$, tedy
+
+  .equation:
+
+    \sum_{i=1}^n(d_i-1)D^i=T-r,\qquad |T-r|\le2A<D.
+
+  Levá strana je násobek $D$ a $|T-r|<D$, takže $T=r$ a $\sum_i(d_i-1)D^i=0$. Kdyby některé $d_i\ne1$, vezměme nejmenší takové
+  $i$: pak $D^{i+1}$ dělí $(d_i-1)D^i$, tedy $D\mid d_i-1$, ale $0<|d_i-1|\le3<D$, spor. Proto $d_i=1$ pro všechna
+  $i$ a $I=\{i\mid\varepsilon_{2i-1}\ne0\}$ splňuje $\sum_{i\in I}\varepsilon_{2i-1}a_i=T$. Z $d_i=1$ plyne
+  $(\varepsilon_{2i-1},\varepsilon_{2i})\in\{(1,0),(0,1)\}$ (součet $-1+2$ nejde), takže $r=\sum_{i\in I}a_i=T$.
+
+
+  "5. Závěr.".notion $\prob{Subset Sum}$ je NP-úplný a redukce je polynomiální, takže $\prob{Balance Weighing}$ je
+  NP-těžký; s bodem 1 je NP-úplný.

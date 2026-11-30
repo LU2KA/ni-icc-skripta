@@ -116,6 +116,10 @@
 .include src/17b-self-redukce.woo
 .include src/17c-ilp-sat.woo
 .include src/17d-np-tezkost.woo
+.include src/17e-dalsi-ts.woo
+.include src/17f-dalsi-sr.woo
+.include src/17g-dalsi-ilp.woo
+.include src/17h-dalsi-np.woo
 .include src/18-ukazkovy-test.woo
 .include src/18a-turinguv-stroj.woo
 .include src/18b-self-redukce.woo

@@ -6,7 +6,7 @@
   var app = document.getElementById("quiz-app");
   if (!app || !window.QUIZ_DATA) return;
   var DATA = window.QUIZ_DATA, TYPES = window.QUIZ_TYPES || {};
-  var SOURCES = ["Typové úlohy", "Ukázkový test", "Cvičení", "Úlohy navíc", "Sbírka"];
+  var SOURCES = ["Typové úlohy", "Testové úlohy", "Ukázkový test", "Cvičení", "Úlohy navíc", "Sbírka"];
   var LEVELS = ["L", "S", "T"], LNAME = { L: "lehká", S: "střední", T: "těžká", "": "bez hodnocení" };
   var LORD = { L: 0, S: 1, T: 2, "": 3 };
   var KEY = "icc-quiz-v1", KEY_UI = "icc-quiz-ui-v2";
@@ -27,6 +27,9 @@
     status: ui.status || "all", group: ui.group || "", sort: ui.sort || "default", seed: ui.seed || 1, q: ""
   };
   var list = [], cur = -1, armed = null;
+  if (ui.sources && !(ui.knownSources || []).length) {   // nový zdroj (Testové úlohy) zapnout i se starým uloženým filtrem
+    SOURCES.forEach(function (x) { if ((ui.sources || []).indexOf(x) < 0 && x === "Testové úlohy") f.sources.push(x); });
+  }
 
   function groups() { return store.__groups; }
   function st(id) { return store[id] || {}; }
@@ -36,7 +39,7 @@
     save(KEY, store);
   }
   function saveUi() {
-    save(KEY_UI, { types: f.types, levels: f.levels, sources: f.sources, status: f.status, group: f.group, sort: f.sort, seed: f.seed });
+    save(KEY_UI, { knownSources: SOURCES, types: f.types, levels: f.levels, sources: f.sources, status: f.status, group: f.group, sort: f.sort, seed: f.seed });
   }
   function addGroup(name) {
     name = name.trim();
