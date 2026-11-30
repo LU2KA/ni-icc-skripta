@@ -84,7 +84,9 @@
   ("klika"#ut-2) je obtížností jako 2.2. Lehčí rozcvičky bez hledání optima, vhodné hned po 2.1: 2.15
   (nesplňující ohodnocení přes $\prob{DNF-TAUT}$, jednotkové termy) $\to$ 2.16 ($\prob{0-1 ILP}$, fixace přidaným
   řádkem) $\to$ 2.17 (latinský čtverec, vyplňování políček) $\to$ 2.18 (kopie podgrafu, mazání hran a vrcholů)
-  $\to$ 2.19 (disjunktní cesty, mazání hran) $\to$ 2.20 (Steinerův strom se zadaným $k$).
+  $\to$ 2.19 (disjunktní cesty, mazání hran) $\to$ 2.20 (Steinerův strom se zadaným $k$). Těžší než test, až nakonec: 2.21
+  (orákulum s pevným prahem $\prob{Half-Clique}$, každý dotaz se doplňuje) a 2.22 (bisekce: mazání hran se snížením
+  prahu a strany z komponent dynamickým programováním).
 
 
   "Za plné body".notion (postup .reference:ch-test-postup-self-redukce): hlavička „Redukce s orákulem: … $\to$ …“;
@@ -93,7 +95,7 @@
   k $n$ a polynomiální velikost dotazů.
 
 
-  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5, 2.7 až 2.9, 2.12 až 2.14 a 2.18 až 2.20 ukazujeme na stejném grafu $G$
+  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5, 2.7 až 2.9, 2.12 až 2.14 a 2.18 až 2.22 ukazujeme na stejném grafu $G$
   s $n=8$ vrcholy a $m=10$ hranami: trojúhelníky $abc$ a $def$ spojené hranou $cd$ a cestou $b-g-h-f$. Vrcholy
   procházíme v abecedním pořadí, hrany v pořadí $ab,ac,bc,cd,de,df,ef,bg,gh,hf$.
 
@@ -216,6 +218,22 @@
       $5$ hran
 
       čtyři, např. $\{ac,bc,cd,de,bg\}$
+
+    .row:
+
+      největší klika $\omega(G)$ (úloha 2.21)
+
+      $3$
+
+      jen $\{a,b,c\}$ a $\{d,e,f\}$
+
+    .row:
+
+      nejmenší bisekce $b^*$ (úloha 2.22)
+
+      $2$
+
+      jediná: $\{a,b,c,g\}\,|\,\{d,e,f,h\}$
 
 
 .Subsection Kde to ve skriptech je
@@ -3244,7 +3262,8 @@
 
   Problém $\prob{Disjoint Paths}$: "Vstup:".notion graf $G=(V,E)$ a dvojice vrcholů $(s_1,t_1),\dots,(s_p,t_p)$,
   všech $2p$ vrcholů navzájem různých. "Otázka:".notion existují cesty $P_1,\dots,P_p$, kde $P_i$ vede z $s_i$ do $t_i$,
-  které jsou po dvou "vrcholově disjunktní".notion? Máte k dispozici orákulum pro tento problém. Pomocí orákula
+  které jsou po dvou "vrcholově disjunktní".notion? (NP-úplnost dokazuje "typová úloha 4.12"#typ-4-12.)
+  Máte k dispozici orákulum pro tento problém. Pomocí orákula
   "najděte".notion takové cesty (vydejte pořadí vrcholů každé z nich), nebo oznamte, že neexistují. Zdůvodněte,
   proč je výstup správný, a odhadněte počet dotazů vzhledem k $m=|E|$. Postup proveďte na vzorovém grafu pro dvojice
   $(a,e)$ a $(g,f)$.
@@ -3453,3 +3472,419 @@
       \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {terminály $a,e,g$ (zeleně), 5 hran};
 
   Výsledný Steinerův strom; Steinerovy vrcholy $b,c,d$ jsou použité, $f,h$ zůstaly izolované.
+
+
+.Exercise:
+  title: 'Typová úloha 2.21 [6 bodů]'
+  label: typ-2-21
+
+  Máte k dispozici orákulum pro problém $\prob{Half-Clique}$ (.reference:cv-3-3): pro graf $H$ s $N$ vrcholy
+  v jednom kroku odpoví, zda $H$ obsahuje "kliku velikosti alespoň $N/2$".notion. Jiný práh orákulu zadat nejde.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Ukažte, jak pomocí jednoho dotazu na orákulum rozhodnout, zda graf $H$ s $n'$ vrcholy má kliku velikosti
+      alespoň $k$, pro libovolné $k$.
+
+    .item:
+
+      Pomocí orákula spočtěte $\omega(G)$ a "najděte".notion některou největší kliku grafu $G$, $n=|V(G)|$.
+
+  U části b) odhadněte počet dotazů vzhledem k $n$ a zdůvodněte, proč je výstup správný. Postup proveďte na
+  vzorovém grafu.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Clique}$ – největší klika $\to$ $\prob{Half-Clique}$. Jak: každý dotaz
+  „klika velikosti alespoň $k$?“ převedeme doplněním grafu z .reference:cv-3-3 na dotaz s prahem „polovina
+  vrcholů“; pak postupujeme jako v úloze 2 ukázkového testu ("klika"#ut-2): $\omega(G)$ binárním vyhledáváním,
+  kliku mazáním vrcholů.
+
+
+  "a) Dotaz s libovolným prahem.".notion Značení: $C(H,k)$ je odpověď na otázku „má $H$ kliku velikosti alespoň
+  $k$?“, $n'=|V(H)|$. Bez orákula: pro $k\le1$ je $C(H,k)=\ANO$, právě když $n'\ge1$, a pro $k>n'$ je $C(H,k)=\NE$.
+  Pro $2\le k\le n'$ sestrojíme $H'$ a zeptáme se orákula na $H'$:
+
+  .itemize:
+
+    .item:
+
+      $2k=n'$: $H':=H$; práh orákula je $n'/2=k$.
+
+    .item:
+
+      $2k<n'$: přidáme $d=n'-2k$ nových "univerzálních".emphasize vrcholů (spojených navzájem i se všemi vrcholy $H$).
+      $H'$ má $N=2n'-2k$ vrcholů, práh $N/2=n'-k=k+d$. Největší klika $H'$ je největší klika $H$ plus všech $d$ nových
+      vrcholů (ty jsou v každé maximální klice), tedy $\omega(H')=\omega(H)+d$, a $\omega(H')\ge k+d\iff\omega(H)\ge k$.
+
+    .item:
+
+      $2k>n'$: přidáme $d=2k-n'$ "izolovaných".emphasize vrcholů. $H'$ má $N=2k$ vrcholů, práh $k$; izolovaný vrchol
+      leží jen v klice velikosti 1, takže pro $k\ge2$ je $\omega(H')\ge k\iff\omega(H)\ge k$.
+
+  $N$ je vždy sudé a nejvýše $2n'$, takže $H'$ je polynomiálně velký a jeden dotaz stačí.
+
+
+  "b) Algoritmus.".notion Pro $n=0$ vydej prázdnou kliku. Jinak:
+
+  .enumerate:
+
+    .item:
+
+      "Hodnota.".notion Odpověď $C(G,k)$ je monotónní v $k$ (podmnožina kliky je klika) a $1\le\omega(G)\le n$.
+      Binární vyhledávání na $[lo,hi]=[1,n]$ s invariantem $lo\le\omega(G)\le hi$: pro $mid=\lceil(lo+hi)/2\rceil$
+      zjisti $C(G,mid)$ podle a); při $\ANO$ polož $lo:=mid$, jinak $hi:=mid-1$. Při $lo=hi$ je $w:=lo=\omega(G)$.
+
+    .item:
+
+      "Klika.".notion $H:=G$. Pro každý vrchol $v$: zjisti $C(H-v,\,w)$ podle a); při $\ANO$ polož $H:=H-v$.
+
+    .item:
+
+      Vydej $V(H)$.
+
+
+  "Invariant:".notion $H$ je indukovaný podgraf $G$ a obsahuje kliku velikosti $w$; na začátku podle 1, mažeme
+  jen při $\ANO$. "Proč zbude právě klika.".notion Výsledné $H$ obsahuje kliku $K$ velikosti $w$. Vrchol $v\notin K$
+  by při svém testu dostal $\ANO$ (tehdejší graf je nadgrafem $H$, takže bez $v$ obsahoval $K$) a byl by smazaný.
+  Tedy $V(H)=K$, klika velikosti $w=\omega(G)$, tedy největší.
+
+
+  "Počet dotazů:".notion každé $C(\cdot,\cdot)$ stojí nejvýše jeden dotaz, celkem nejvýše
+  $\lceil\log_2 n\rceil+n=O(n)$, každý na graf s nejvýše $2n$ vrcholy. Správnost celé části b) stojí na tom, že a)
+  odpovídá přesně na otázku $\prob{Clique}$; zbytek je algoritmus z "úlohy 2 testu"#ut-2.
+
+
+  "Pozor:".notion doplnění se počítá pro "aktuální".emphasize graf. Po smazání vrcholu se $n'$ zmenší o 1, takže se mění
+  počet i druh přidaných vrcholů (viz příklad). Kdo doplní jednou na začátku a pak maže, ptá se na jiný práh.
+
+
+  "Příklad (vzorový graf).".notion $n=8$; největší kliky jsou jen trojúhelníky $abc$ a $def$, $\omega=3$ (ověřeno
+  hrubou silou). a) Na $[1,8]$:
+
+  .table:
+    columns: 'lllll'
+
+    .row:
+      head: true
+
+      otázka
+
+      $n'$
+
+      doplnění
+
+      $N$
+
+      odpověď
+
+    .row:
+
+      $C(G,5)$
+
+      $8$
+
+      $+2$ izolované
+
+      $10$
+
+      $\NE$, $hi:=4$
+
+    .row:
+
+      $C(G,3)$
+
+      $8$
+
+      $+2$ univerzální
+
+      $10$
+
+      $\ANO$, $lo:=3$
+
+    .row:
+
+      $C(G,4)$
+
+      $8$
+
+      beze změny
+
+      $8$
+
+      $\NE$, $w=3$
+
+  b) Vrcholy abecedně, vždy $C(H-v,3)$:
+
+  .table:
+    columns: 'lllll'
+
+    .row:
+      head: true
+
+      vrchol
+
+      $n'$
+
+      doplnění
+
+      $N$
+
+      odpověď
+
+    .row:
+
+      $a$
+
+      $7$
+
+      $+1$ univerzální
+
+      $8$
+
+      $\ANO$ ($def$), smaž
+
+    .row:
+
+      $b$
+
+      $6$
+
+      beze změny
+
+      $6$
+
+      $\ANO$, smaž
+
+    .row:
+
+      $c$
+
+      $5$
+
+      $+1$ izolovaný
+
+      $6$
+
+      $\ANO$, smaž
+
+    .row:
+
+      $d$, $e$, $f$
+
+      $4$
+
+      $+2$ izolované
+
+      $6$
+
+      $\NE$ (bez nich trojúhelník nezbude)
+
+    .row:
+
+      $g$
+
+      $4$
+
+      $+2$ izolované
+
+      $6$
+
+      $\ANO$, smaž
+
+    .row:
+
+      $h$
+
+      $3$
+
+      $+3$ izolované
+
+      $6$
+
+      $\ANO$, smaž
+
+  Zbude klika $\{d,e,f\}$ po $3+8=11$ dotazech.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-18
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[efaint] (a)--(b) (a)--(c) (b)--(c) (c)--(d) (b)--(g) (g)--(h) (h)--(f);
+      \draw[esel] (d)--(e) (d)--(f) (e)--(f);
+      \foreach \n in {a,b,c,g,h} \node[vbad] at (\n) {$\n$};
+      \foreach \n in {d,e,f} \node[vsel] at (\n) {$\n$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{červeně}}: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: klika $\{d,e,f\}$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {každý dotaz doplněn na práh $N/2$};
+
+  Výsledek na vzorovém grafu. "Všimni si:".emphasize trojúhelník $abc$ se smazal, protože ve zbytku zůstal $def$;
+  orákulum hlídá jen to, že "nějaká".emphasize největší klika zůstává.
+
+
+.Exercise:
+  title: 'Typová úloha 2.22 [6 bodů]'
+  label: typ-2-22
+
+  "Bisekce".emphasize grafu se sudým počtem vrcholů $n$ je rozdělení $V=A\cup B$ s $|A|=|B|=n/2$; přeříznuté jsou hrany
+  mezi $A$ a $B$. Máte k dispozici orákulum pro problém $\prob{Min Bisection}$ ("úloha 9.7"#un-9-7): pro graf $H$ se
+  sudým počtem vrcholů a číslo $k$ v jednom kroku odpoví, zda má $H$ bisekci, která přeřízne
+  "nejvýše $k$ hran".notion. Je dán graf $G=(V,E)$, $n$ sudé, $m=|E|$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Pomocí orákula spočtěte nejmenší počet $b^*$ přeříznutých hran bisekce grafu $G$.
+
+    .item:
+
+      Pomocí orákula "najděte".notion bisekci, která přeřízne právě $b^*$ hran. Nápověda: nesnažte se vrcholy
+      přiřazovat stranám; zjistěte, které hrany optimální bisekce přeřízne.
+
+  U obou částí odhadněte počet dotazů vzhledem k $m$ a zdůvodněte, proč je výstup správný. Postup proveďte na
+  vzorovém grafu.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Min Bisection}$ – nejlepší bisekce $\to$ $\prob{Min Bisection}$ – rozhodovací
+  verze. Jak: $b^*$ binárním vyhledáváním; pak hrany po jedné zkusmo mažeme se snížením prahu (jako vrcholy u
+  vrcholového pokrytí, "úloha 2.2"#typ-2-2), čímž najdeme přeříznuté hrany; strany nakonec poskládáme z komponent
+  dynamickým programováním bez orákula.
+
+
+  "Proč ne přímočaře.".notion Slučovat vrcholy (jako u řezu v úloze .reference:un-9-6) nejde: sloučením by vznikl
+  vrchol „váhy 2“ a bisekce počítá vrcholy, takže dotaz by už nebyl instancí téhož problému. Mazat hrany bez změny
+  prahu také nestačí – smazáním hrany se bisekce jen zlepší a orákulum by říkalo $\ANO$ pořád.
+
+
+  "a) Hodnota $b^*$.".notion $0\le b^*\le m$ a odpověď je monotónní v $k$ („nejvýše $k$“). Binární vyhledávání na
+  $[lo,hi]=[0,m]$: pro $mid=\lfloor(lo+hi)/2\rfloor$ při $\ANO$ polož $hi:=mid$, jinak $lo:=mid+1$; při $lo=hi$ je
+  $b^*=lo$. Nejvýše $\lceil\log_2(m+1)\rceil$ dotazů.
+
+
+  "b) Algoritmus.".notion Značení: $O(H,k)$ je odpověď orákula.
+
+  .enumerate:
+
+    .item:
+
+      $G':=G$, $k':=b^*$, $C:=\emptyset$ (nalezené přeříznuté hrany).
+
+    .item:
+
+      Pro každou hranu $e\in E$: je-li $k'=0$, skonči cyklus. Jinak se zeptej $O(G'-e,\ k'-1)$. Při $\ANO$ polož
+      $C:=C\cup\{e\}$, $G':=G'-e$, $k':=k'-1$; při $\NE$ nech vše beze změny.
+
+    .item:
+
+      Bez orákula: najdi komponenty $G'$ s velikostmi $s_1,\dots,s_r$ a dynamickým programováním vyber komponenty
+      se součtem velikostí přesně $n/2$ (tabulka „součet $t$ jde složit z prvních $j$ komponent“, $t\le n$).
+      Jejich vrcholy tvoří $A$, ostatní $B$.
+
+
+  "Invariant:".notion $G'$ má bisekci, která přeřízne nejvýše $k'$ jeho hran, a $|C|+k'=b^*$. Na začátku platí
+  podle a). Krok $\ANO$ ho zachová podle odpovědi orákula, krok $\NE$ nic nemění.
+
+
+  "Klíčové tvrzení.".notion Dostala-li hrana $e$ odpověď $\NE$, žádná bisekce "pozdějšího".emphasize grafu $G'$, která
+  přeřízne nejvýše (pozdější) $k'$ jeho hran, nepřeřízne $e$. V okamžiku testu ($G'_t$, $k'_t$) by totiž bisekce
+  $G'_t$ přeříznoucí $e$ a nejvýše $k'_t$ hran dala bisekci $G'_t-e$ s nejvýše $k'_t-1$ přeříznutými hranami, a to
+  orákulum vyloučilo. Pozdější graf vznikne smazáním $j$ hran a práh klesne o totéž $j$; bisekce pozdějšího grafu
+  přeříznoucí $e$ a nejvýše $k'$ hran by přeřízla nejvýše $k'+j=k'_t$ hran grafu $G'_t$ – spor.
+
+
+  "Proč je výstup optimální bisekce.".notion Na konci (po všech hranách, nebo při $k'=0$) má $G'$ podle invariantu
+  bisekci $(A_0,B_0)$, která přeřízne nejvýše $k'$ hran $G'$. Při $k'=0$ nepřeřízne žádnou; jinak všechny zbylé hrany
+  dostaly $\NE$ a podle tvrzení žádnou z nich nepřeřízne. Každá komponenta $G'$ tedy leží celá v $A_0$, nebo celá
+  v $B_0$, takže komponenty se součtem velikostí $n/2$ existují a krok 3 nějaké najde. Nalezená bisekce
+  $(A,B)$ nepřeřízne žádnou hranu $G'$, v $G$ tedy přeřízne nejvýše hrany z $C$, tj. nejvýše $|C|\le b^*$. Méně než
+  $b^*$ to být nemůže, takže je optimální (a navíc $k'=0$ a přeříznuté jsou přesně hrany $C$).
+
+
+  "Počet dotazů:".notion nejvýše $\lceil\log_2(m+1)\rceil+m=O(n^2)$, každý dotaz je na podgraf $G$ se stejnými
+  vrcholy. Krok 3 je instance $\prob{Subset Sum}$, ale velikosti komponent jsou nejvýše $n$, takže tabulka má
+  $O(n\cdot r)\le O(n^2)$ polí – polynomiální (stejný důvod jako u pseudopolynomiálního algoritmu, definice
+  .reference:def-pseudopoly).
+
+
+  "Příklad (vzorový graf).".notion a) Na $[0,10]$: $O(G,5)=\ANO$, $O(G,2)=\ANO$, $O(G,1)=\NE$, tedy $b^*=2$ po 3
+  dotazech. Optimální bisekce je jediná, $\{a,b,c,g\}\,|\,\{d,e,f,h\}$ s přeříznutými $cd$ a $gh$ (ověřeno všemi
+  70 bisekcemi). b) Hrany v pořadí $ab,ac,\dots$:
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      hrana
+
+      dotaz
+
+      odpověď
+
+    .row:
+
+      $ab$, $ac$, $bc$
+
+      $O(G'-e,1)$
+
+      $\NE$ (optimum je nepřeřízne)
+
+    .row:
+
+      $cd$
+
+      $O(G'-cd,1)$
+
+      $\ANO$: $C=\{cd\}$, $k'=1$
+
+    .row:
+
+      $de$, $df$, $ef$, $bg$
+
+      $O(G'-e,0)$
+
+      $\NE$
+
+    .row:
+
+      $gh$
+
+      $O(G'-gh,0)$
+
+      $\ANO$: $C=\{cd,gh\}$, $k'=0$, konec cyklu
+
+  Hrana $hf$ se už netestuje. $G'$ má komponenty $\{a,b,c,g\}$ a $\{d,e,f,h\}$ velikosti 4 a 4, krok 3 vybere první:
+  bisekce $\{a,b,c,g\}\,|\,\{d,e,f,h\}$ po $3+9=12$ dotazech.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-19
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \fill[tT!25,rounded corners=8pt] (0.15,0.65) rectangle (1.85,3.35);
+      \fill[tF!25,rounded corners=8pt] (2.3,0.65) rectangle (3.95,3.35);
+      \draw[e] (a)--(b) (a)--(c) (b)--(c) (d)--(e) (d)--(f) (e)--(f) (b)--(g) (h)--(f);
+      \draw[ebad] (c)--(d) (g)--(h);
+      \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
+      \node[font=\scriptsize] at (1.0,0.45) {$A$};
+      \node[font=\scriptsize] at (3.1,0.45) {$B$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: $C=\{cd,gh\}$ (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {strany = komponenty $G-C$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {$b^*=2$, 12 dotazů};
+
+  Výsledná bisekce. "Všimni si:".emphasize orákulum vybírá hrany, ne vrcholy; strany vzniknou až z komponent
+  zbylého grafu, a kdyby jich bylo víc, poskládá je dynamické programování.
