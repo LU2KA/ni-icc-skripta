@@ -1871,17 +1871,16 @@
   makro: []
   text: []
 
-- id: pojem-rainbow-matching
-  title: 'Problém $\prob{Rainbow Matching}$ (Rainbow Matching (duhové párování))'
+- id: pojem-min-sum-of-squares
+  title: 'Problém $\prob{Min Sum of Squares}$ (rozdělení s nejmenším součtem čtverců)'
   body: |
-    **Vstup:** bipartitní multigraf s barvami hran.
+    **Vstup:** kladná celá čísla $a_1,\dots,a_n$, počet skupin $m$ a číslo $K$ (binárně).
 
-    **Otázka:** existuje perfektní párování, jehož hrany mají po dvou různé barvy?
+    **Otázka:** lze čísla rozdělit do $m$ skupin se součty $s_1,\dots,s_m$ tak, aby $\sum_j s_j^2\le K$?
   odkaz: tu-4-19
-  prob: [Rainbow Matching]
+  prob: [Min Sum of Squares]
   makro: []
   text: []
-
 - id: pojem-room-assignment
   title: 'Problém $\prob{Room Assignment}$ (Room Assignment (ubytování))'
   body: |

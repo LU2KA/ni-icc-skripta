@@ -1458,9 +1458,9 @@ s voláním orákula (oddíl .reference:ch-graf-redukce-s-orakulem-a-vycisliteln
 
   .row:
 
-    "$\prob{DHC}\redp\prob{Min SCSS}$"#red-tu-4-13
+    "$\prob{HC}\redp\prob{Min SCSS}$"#red-tu-4-13
 
-    $k=n$: silně souvislý podgraf s $n$ hranami je hamiltonovská kružnice
+    každá hrana se změní na dvě opačné orientované hrany, $k=n$
 
     B T4.13
 
@@ -1506,9 +1506,9 @@ s voláním orákula (oddíl .reference:ch-graf-redukce-s-orakulem-a-vycisliteln
 
   .row:
 
-    "$\prob{3DM}\redp\prob{Rainbow Matching}$"#red-tu-4-19
+    "$\prob{3-Partition}\redp\prob{Min Sum of Squares}$"#red-tu-4-19
 
-    trojice $(x,y,z)$ je hrana $xy$ barvy $z$
+    čísla zůstanou, $m=q$ skupin, $K=qB^2$; součet čtverců je $\le qB^2$, právě když mají všechny skupiny součet $B$
 
     B T4.19
 

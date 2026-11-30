@@ -892,23 +892,33 @@ Procvičování.
   je jediným způsobem, jak se dostat z jednoho vrcholu na druhý.
 
 
-  Dokažte, že problém $\prob{Min SCSS}$ je NP-úplný. "Nápověda: převádějte z problému $\prob{DHC}$ (orientovaná hamiltonovská kružnice).".emphasize
+  Dokažte, že problém $\prob{Min SCSS}$ je NP-úplný. "Nápověda: převádějte z problému $\prob{HC}$ (neorientovaná hamiltonovská kružnice).".emphasize
 
 
 .Solution:
   label: red-tu-4-13
 
-  "Redukce:".notion $\prob{DHC} \redp \prob{Min SCSS}$ (orientovaný graf $D$, $n\ge2$ vrcholů) $\mapsto$ $(D,\ k=n)$.
+  "Redukce:".notion $\prob{HC} \redp \prob{Min SCSS}$, neorientovaný graf $G=(V,E)$, $n=|V|\ge3$ $\mapsto$ $(D,\ k=n)$,
+  kde $D=(V,A)$ vznikne nahrazením každé hrany $\{u,v\}\in E$ dvojicí opačných hran $u\to v$, $v\to u$. Pro $n\le2$
+  vydáme pevnou ne-instanci: dva vrcholy bez hran a $k=0$.
 
 
-  "Vzor:".notion speciální případ: silně souvislý podgraf s $n$ hranami je nutně hamiltonovská kružnice.
+  "Vzor:".notion zobecnění (neorientovaný graf je speciální orientovaný: každá hrana obousměrně) a speciální případ:
+  silně souvislý podgraf s $n$ hranami je nutně hamiltonovská kružnice.
 
 
-  "1. Příslušnost do $\NP$.".notion Certifikát je $B$. Ověříme $|B|\le k$ a silnou souvislost dvěma průchody (z vrcholu
+  "1. Příslušnost do $\NP$.".notion Certifikát je $B$. Ověříme $B\subseteq A$, $|B|\le k$ a silnou souvislost dvěma průchody (z vrcholu
   $v_0$ po hranách $B$ a po obrácených hranách $B$): čas $O(|V|+|A|)$.
 
 
-  "2. Konstrukce.".notion Graf $D$ se nemění, $k=n=|V|$.
+  "2. Konstrukce.".notion Pro každou hranu $\{u,v\}\in E$ vzniknou dvě orientované hrany $u\to v$ a $v\to u$, vrcholy se
+  nemění, $k=n=|V|$. "Malá $n$:".notion kružnice v grafu má aspoň tři vrcholy, takže pro $n\le2$ je odpověď na
+  $\prob{HC}$ ne. Obecná konstrukce by tu selhala: z hrany $\{u,v\}$ při $n=2$ vznikne $u\to v$, $v\to u$, což je silně
+  souvislý podgraf s $2=n$ hranami. Proto pro $n\le2$ vydáme dva vrcholy bez hran s $k=0$: prázdná množina hran není
+  silně souvislá, odpověď je ne.
+
+
+  "3. Polynomialita.".notion $D$ má $n$ vrcholů a $2|E|$ hran, vznikne v čase $O(n+|E|)$.
 
 
   .centered:
@@ -917,27 +927,46 @@ Procvičování.
       filename: 17h-dalsi-np-31
       options: 'x=1cm,y=1cm'
 
-      \foreach \n/\ang in {a/90,b/18,c/-54,d/-126,e/162} { \node[v] (\n) at (\ang:1.6) {$\n$}; }
-      \draw[typarc] (a) to[bend left=12] (c); \draw[typarc] (c) to[bend left=12] (a);
-      \draw[typarc] (b) -- (e); \draw[typarc] (d) -- (b);
-      \draw[typarcsel] (a)--(b) (b)--(c) (c)--(d) (d)--(e) (e)--(a);
+      \foreach \n/\ang in {a/90,b/18,c/-54,d/-126,e/162} { \node[v] (g\n) at (\ang:1.5) {$\n$}; }
+      \draw[e] (ga)--(gc) (gb)--(gd);
+      \draw[esel] (ga)--(gb) (gb)--(gc) (gc)--(gd) (gd)--(ge) (ge)--(ga);
+      \node at (0,-2.1) {$G$};
+      \draw[flow] (2.1,0)--(3.3,0);
+      \begin{scope}[xshift=5.6cm]
+        \foreach \n/\ang in {a/90,b/18,c/-54,d/-126,e/162} { \node[v] (\n) at (\ang:1.6) {$\n$}; }
+        \draw[typarc] (a) to[bend left=12] (c); \draw[typarc] (c) to[bend left=12] (a);
+        \draw[typarc] (b) to[bend left=12] (d); \draw[typarc] (d) to[bend left=12] (b);
+        \foreach \x/\y in {a/b,b/c,c/d,d/e,e/a} {
+          \draw[typarc] (\y) to[bend left=12] (\x);
+          \draw[typarcsel] (\x) to[bend left=12] (\y);
+        }
+        \node at (0,-2.1) {$D$};
+      \end{scope}
 
 
-  Obrázek: $D$ má 9 hran a hamiltonovskou kružnici $a\to b\to c\to d\to e\to a$ (zeleně), tedy silně souvislý podgraf
-  s $5=n$ hranami. Podgraf s 4 hranami neexistuje.
+  Obrázek: $G$ má 7 hran a hamiltonovskou kružnici $a,b,c,d,e$ (zeleně). V $D$ je 14 hran; kružnice projitá jedním
+  směrem $a\to b\to c\to d\to e\to a$ je silně souvislý podgraf s $5=n$ hranami. Podgraf se 4 hranami neexistuje.
 
 
-  "3. ($\Rightarrow$)".notion Hamiltonovská kružnice $v_1\to\dots\to v_n\to v_1$ má $n$ hran a je silně souvislá, protože
-  po ní dojdeme z libovolného vrcholu do libovolného.
+  "4. ($\Rightarrow$)".notion Nechť $v_1,v_2,\dots,v_n,v_1$ je hamiltonovská kružnice v $G$ ($n\ge3$). Hrany
+  $\{v_i,v_{i+1}\}$ a $\{v_n,v_1\}$ leží v $E$, takže $D$ obsahuje hrany $v_1\to v_2\to\dots\to v_n\to v_1$. Těch je
+  $n=k$ a tvoří orientovanou kružnici přes všechny vrcholy: z $v_i$ dojdeme do $v_j$ postupem po kružnici. Je tedy silně
+  souvislá.
 
 
-  "4. ($\Leftarrow$)".notion Nechť $(V,B)$ je silně souvislý, $|B|\le n$. Každý vrchol má (při $n\ge2$) aspoň jednu
-  vstupní a aspoň jednu výstupní hranu v $B$. Součet vstupních stupňů je $|B|\le n$, tedy každý má vstupní i výstupní stupeň
-  přesně 1 a $B$ je disjunktní sjednocení orientovaných kružnic. Silná souvislost dovolí jedinou kružnici, a ta
-  prochází všemi vrcholy: hamiltonovská kružnice.
+  "5. ($\Leftarrow$)".notion Nechť $(V,B)$ je silně souvislý, $B\subseteq A$, $|B|\le n$, a $n\ge3$ (pro $n\le2$ je
+  výstupem ne-instance, takže tato implikace platí triviálně). Každý vrchol má v $B$ aspoň jednu výstupní hranu (do
+  ostatních vrcholů se z něj musí dát dojít) a aspoň jednu vstupní. Součet vstupních stupňů je $|B|\le n$, tedy každý
+  vrchol má vstupní i výstupní stupeň přesně 1 a $|B|=n$. Vyjdeme z $v_1$ a jdeme po jediných výstupních hranách:
+  $v_1\to v_2\to v_3\to\cdots$. Protože vstupní stupně jsou 1, vrátíme se poprvé do už navštíveného vrcholu právě do
+  $v_1$, a vznikne kružnice $v_1\to\dots\to v_r\to v_1$. Z ní žádná hrana $B$ nevede ven, a protože $(V,B)$ je silně
+  souvislý, je $r=n$. Vrcholy $v_1,\dots,v_n$ jsou různé a $n\ge3$, takže dvojice
+  $\{v_1,v_2\},\dots,\{v_{n-1},v_n\},\{v_n,v_1\}$ jsou různé hrany grafu $G$ (každá hrana $D$ pochází z hrany $G$)
+  a $v_1,\dots,v_n,v_1$ je hamiltonovská kružnice v $G$.
 
 
-  "5. Závěr.".notion $\prob{DHC}$ je NP-úplný (orientovaná verze, .reference:red-hc), tedy $\prob{Min SCSS}$ je NP-těžký; s bodem 1 je NP-úplný.
+  "6. Závěr.".notion $\prob{HC}$ je NP-úplný (.reference:red-hc), redukce je polynomiální, tedy $\prob{Min SCSS}$ je
+  NP-těžký; s bodem 1 je NP-úplný.
 
 
 .Exercise:
@@ -1294,80 +1323,96 @@ Procvičování.
   title: 'Testová úloha 4.19 [12 bodů]'
   label: tu-4-19
 
-  "Duhové párování.".notion Je dán bipartitní multigraf s částmi $X,Y$, $|X|=|Y|=q$, jehož hrany jsou obarveny
-  barvami z množiny $Z$ (mezi dvěma vrcholy může vést víc hran různých barev). Perfektní párování je "duhové".emphasize,
-  pokud mají jeho hrany po dvou různé barvy.
+  "Nejmenší součet čtverců.".notion Jsou dána kladná celá čísla $a_1,\dots,a_n$, počet skupin $m\ge1$ a číslo $K$
+  (vše zapsané binárně). Problém $\prob{Min Sum of Squares}$: lze indexy $1,\dots,n$ rozdělit do $m$ disjunktních
+  skupin $G_1,\dots,G_m$ (některé mohou být prázdné) tak, aby pro součty $s_j=\sum_{i\in G_j}a_i$ platilo
+  $s_1^2+\dots+s_m^2\le K$?
 
 
-  Problém $\prob{Rainbow Matching}$: má graf duhové perfektní párování?
+  Například pro $a=(1,2,3)$ a $m=2$ dají skupiny $\{3\}$, $\{1,2\}$ hodnotu $3^2+3^2=18$, ostatní rozdělení dají
+  $20$, $26$ nebo $36$. Odpověď je tedy ano pro $K=18$ a ne pro $K=17$.
 
 
-  Například pro $X=\{1,2\}$, $Y=\{1,2\}$ a hrany $11$ (barva 1), $22$ (barva 1), $12$ (barva 2), $21$ (barva 2) je
-  odpověď ne: obě perfektní párování mají dvě hrany téže barvy. Přidáme-li hranu $22$ barvy 2, je odpověď ano
-  (hrany $11$ a $22$ s barvami 1 a 2).
-
-
-  Dokažte, že problém $\prob{Rainbow Matching}$ je NP-úplný. "Nápověda: převádějte z problému 3DM.".emphasize
-  ($\prob{3DM}$: jsou dány disjunktní množiny $X,Y,Z$ po $q$ prvcích a trojice $T\subseteq X\times Y\times Z$; existuje
-  $M\subseteq T$, $|M|=q$, v níž každý prvek $X\cup Y\cup Z$ leží v právě jedné trojici? Je NP-úplný a smíte to použít
-  bez důkazu.)
+  Dokažte, že problém $\prob{Min Sum of Squares}$ je NP-úplný. "Nápověda: převádějte z problému 3-Partition.".emphasize
 
 
 .Solution:
   label: red-tu-4-19
 
-  "Redukce:".notion $\prob{3DM}\redp\prob{Rainbow Matching}$, instance $X,Y,Z$ ($|X|=|Y|=|Z|=q$) a trojice
-  $T\subseteq X\times Y\times Z$ $\mapsto$ bipartitní multigraf s částmi $X,Y$, barvami $Z$ a hranou $\{x,y\}$ barvy $z$
-  pro každou trojici $(x,y,z)\in T$.
+  "Redukce:".notion $\prob{3-Partition}\redp\prob{Min Sum of Squares}$, instance $(a_1,\dots,a_{3q};\ B)$ $\mapsto$
+  $(a_1,\dots,a_{3q};\ m=q,\ K=qB^2)$. Není-li vstup instancí $\prob{3-Partition}$ (počet čísel není násobek tří, součet
+  není $qB$ nebo některé číslo neleží ostře mezi $B/4$ a $B/2$), vydáme pevnou ne-instanci $a=(1)$, $m=1$, $K=0$.
 
 
-  "Vzor:".notion zobecnění: třetí souřadnice trojice se stane "barvou".emphasize hrany.
+  "Vzor:".notion zobecnění: podmínku „všechny skupiny mají součet přesně $B$“ nahradí jediná nerovnost, protože součet
+  čtverců je při pevném celkovém součtu nejmenší "právě při rovnoměrném rozdělení".emphasize.
 
 
-  "1. Příslušnost do $\NP$.".notion Certifikát je $q$ hran. Ověříme, že jsou to hrany grafu, že jejich konce v $X$ a v $Y$ jsou po dvou různé
-  a že barvy jsou po dvou různé: čas $O(q^2)$.
+  "1. Příslušnost do $\NP$.".notion Certifikát je pro každé $i$ číslo skupiny, do níž $a_i$ patří ($n$ čísel z $[m]$).
+  Spočítáme součty neprázdných skupin (nejvýše $n$), umocníme, sečteme a porovnáme s $K$; prázdné skupiny přispějí nulou.
+  Čísla mají polynomiálně mnoho bitů, takže je to polynomiální.
 
 
-  "2. Konstrukce.".notion Pro každou trojici $(x,y,z)\in T$ vznikne jedna hrana. Hran je $|T|$, vznikne v čase $O(|T|)$.
+  "2. Konstrukce.".notion Ověříme podmínky ze vstupu $\prob{3-Partition}$ (součet je $qB$, $4a_i>B$ a $2a_i<B$ pro
+  všechna $i$). Čísla zůstanou, skupin je $m=q$ a $K=qB^2$. Jinak vydáme pevnou ne-instanci: jediné rozdělení čísla
+  $1$ do jedné skupiny dá $1^2=1>0$.
 
 
   .centered:
 
     !tikz:
-      filename: 17h-dalsi-np-64
-      options: 'x=1cm,y=1cm'
+      filename: 17h-dalsi-np-61
+      options: 'x=1cm,y=0.2cm'
 
-      \foreach \i/\y in {1/2,2/1,3/0} {
-        \node[v] (x\i) at (0,\y) {$x_\i$}; \node[v] (y\i) at (4,\y) {$y_\i$};
-      }
-      \draw[e] (x1) to[bend left=12] node[wt,pos=0.3] {1} (y1);
-      \draw[e] (x2) -- node[wt,pos=0.3] {1} (y1);
-      \draw[e] (x1) -- node[wt,pos=0.8] {2} (y2);
-      \draw[e] (x2) -- node[wt,pos=0.5] {1} (y2);
-      \draw[e] (x2) -- node[wt,pos=0.35] {3} (y3);
-      \draw[e] (x3) -- node[wt,pos=0.5] {2} (y3);
-      \draw[e] (x3) -- node[wt,pos=0.85] {2} (y1);
-      \draw[esel] (x1) to[bend right=12] node[wt,pos=0.5] {3} (y1);
-      \draw[esel] (x2) -- (y2); \draw[esel] (x3) -- (y3);
-
-
-  Obrázek: trojice $(1,1,1),(1,2,2),(1,1,3),(2,2,1),(2,3,3),(3,3,2),(3,1,2),(2,1,1)$, $q=3$. Čísla na hranách jsou
-  barvy. Jediné duhové perfektní párování (zeleně) odpovídá trojicím $(1,1,3),(2,2,1),(3,3,2)$.
-
-
-  "3. Polynomialita.".notion Viz bod 2.
+      \foreach \x/\a/\b/\c in {0/4/5/6, 1.6/4/4/7, 4.6/4/4/6, 6.2/4/5/7} {
+        \begin{scope}[xshift=\x cm]
+          \draw[very thick,black!70] (0,17.6)--(0,0)--(1.2,0)--(1.2,17.6);
+          \fill[defc!25,draw=defc] (0.08,0) rectangle (1.12,\a);
+          \fill[intc!30,draw=intc] (0.08,\a) rectangle (1.12,\a+\b);
+          \fill[acc!30,draw=acc!80!black] (0.08,\a+\b) rectangle (1.12,\a+\b+\c);
+          \node[font=\scriptsize] at (0.6,\a/2) {\a};
+          \node[font=\scriptsize] at (0.6,\a+\b/2) {\b};
+          \node[font=\scriptsize] at (0.6,{\a+\b+\c/2}) {\c};
+          \pgfmathtruncatemacro{\s}{\a+\b+\c}
+          \node[font=\scriptsize] at (0.6,18.9) {$s=\s$};
+        \end{scope}}
+      \draw[dashed,gr] (-0.3,15)--(7.7,15) node[right,font=\scriptsize]{$B=15$};
+      \node[font=\scriptsize] at (1.4,-3.5) {$15^2+15^2=450\le K$};
+      \node[font=\scriptsize] at (6.0,-3.5) {$14^2+16^2=452>K$};
 
 
-  "4. ($\Rightarrow$)".notion Nechť $M\subseteq T$ je 3DM, $|M|=q$: všechny $x$, všechny $y$ a všechna $z$ se v $M$ vyskytují
-  právě jednou. Odpovídající hrany tvoří perfektní párování a mají po dvou různé barvy.
+  Obrázek: čísla $4,5,6,4,4,7$, $q=2$, $B=15$, tedy $m=2$ a $K=2\cdot15^2=450$. Vlevo rozdělení na trojice se součtem
+  $B$ dá přesně $K$. Vpravo se součty liší od $B$ o jedna a součet čtverců už je o $2$ větší.
 
 
-  "5. ($\Leftarrow$)".notion Nechť $M$ je duhové perfektní párování, tedy $q$ hran s po dvou různými $x$, $y$ i barvami $z$.
-  Barev je $|Z|=q$, takže $M$ obsahuje každou barvu právě jednou. Odpovídající trojice jsou 3DM.
+  "3. Polynomialita.".notion Kontrola podmínek je sčítání a porovnávání čísel, $K=qB^2$ je jedno násobení. Vše trvá
+  polynomiálně dlouho vůči délce vstupu a $K$ má $O(\text{délka vstupu})$ bitů.
 
 
-  "6. Závěr.".notion $\prob{3DM}$ je NP-úplný a redukce je polynomiální, takže $\prob{Rainbow Matching}$ je NP-těžký;
-  s bodem 1 je NP-úplný.
+  "Klíčová rovnost.".notion Pro libovolná čísla $s_1,\dots,s_q$ se součtem $qB$ platí
+  $\sum_{j=1}^q(s_j-B)^2=\sum_j s_j^2-2B\sum_j s_j+qB^2=\sum_j s_j^2-qB^2$, tedy
+
+  .equation:
+
+    \sum_{j=1}^q s_j^2=qB^2+\sum_{j=1}^q(s_j-B)^2\ \ge\ qB^2,
+
+  s rovností právě tehdy, když $s_j=B$ pro všechna $j$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť se čísla dají rozdělit na trojice $T_1,\dots,T_q$ se součtem $B$. Za skupiny vezmeme
+  $G_j=T_j$. Pak $s_j=B$ pro všechna $j$ a $\sum_j s_j^2=qB^2=K$.
+
+
+  "5. ($\Leftarrow$)".notion Pevná ne-instance odpověď ano nemá, stačí tedy uvažovat výstup $(a;\ q,\ qB^2)$ pro instanci
+  $\prob{3-Partition}$. Nechť skupiny $G_1,\dots,G_q$ mají $\sum_j s_j^2\le qB^2$. Součty dávají dohromady
+  $\sum_j s_j=\sum_i a_i=qB$, takže podle klíčové rovnosti $\sum_j(s_j-B)^2\le0$, a proto $s_j=B$ pro každé $j$.
+  Každá skupina má přesně tři čísla: dvě nebo méně čísel dají součet $<2\cdot B/2=B$ (prázdná skupina $0<B$), čtyři nebo
+  více dají $>4\cdot B/4=B$. Skupiny jsou tedy trojice se součtem $B$ a odpověď na $\prob{3-Partition}$ je ano.
+
+
+  "6. Závěr.".notion $\prob{3-Partition}$ je NP-úplný a redukce je polynomiální, takže $\prob{Min Sum of Squares}$ je
+  NP-těžký; s bodem 1 je NP-úplný. Čísla se nemění a $K=qB^2$ je polynomiální v jejich hodnotách, takže redukce zachová
+  i unární zápis: $\prob{Min Sum of Squares}$ je dokonce silně NP-úplný.
 
 
 .Exercise:
