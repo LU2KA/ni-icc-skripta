@@ -438,7 +438,7 @@ Procvičování.
   vrcholů, z první uděláme kliku, druhá je nezávislá a „kontroluje“ dominaci.
 
 
-  "Vzor:".notion gadget z dvou „vrstev“ (dvojitý nosič) pro $G$; jedna vrstva vynutí kliku, druhá nese podmínku dominace.
+  "Vzor:".notion gadget ze dvou „vrstev“ (dvojitý nosič) pro $G$; jedna vrstva vynutí kliku, druhá nese podmínku dominace.
 
 
   "1. Příslušnost do $\NP$.".notion Certifikát je $K$. Ověříme $|K|\le k$, že každé dva vrcholy $K$ sousedí, a že každý vrchol
@@ -493,8 +493,9 @@ Procvičování.
 
 
   "6. Závěr.".notion $\prob{Dominating Set}\redp\prob{Dominující klika}$, tedy problém je NP-těžký; s bodem 1 je NP-úplný.
-  "Proč dvě vrstvy.".notion V jediné kopii by množina musela být kliku a dominovat zároveň, tj. stačilo by hledat
-  sousední vrcholy v $G$; vrstva 1 je „zadarmo“ klika a požadavek dominace nese nezávislá vrstva 2.
+  "Proč dvě vrstvy.".notion Identita $G'=G$ nefunguje: nejmenší dominující množina $G$ obecně není klika (třeba
+  $\{b,c\}$ v cestě $a-b-c-d-e-f$ nedominuje, $\{b,e\}$ ano). Vrstva 1 je „zadarmo“ klika a požadavek dominace
+  nese nezávislá vrstva 2.
 
 
 .Exercise:
@@ -508,7 +509,7 @@ Procvičování.
   Problém $\prob{Totální dominující množina}$: existuje totální dominující $S$ s $|S|\le k$?
 
 
-  Například cesta $a-b-c$ má totální dominující množinu $\{a,b\}$ (je $|S|=2$), cesta $a-b-c-d-e$ ji má s třemi
+  Například cesta $a-b-c$ má totální dominující množinu $\{a,b\}$ se dvěma vrcholy, cesta $a-b-c-d-e$ ji má s třemi
   vrcholy $\{b,c,d\}$ a graf s izolovaným vrcholem žádnou.
 
 
@@ -590,7 +591,8 @@ Procvičování.
   label: red-tu-4-8
 
   "Redukce:".notion $\prob{Clique} \redp \prob{2-klub}$, instance $(G,k)$ $\mapsto$ $(G',\ k+m)$: každou hranu $e$ rozdělíme novým
-  vrcholem $w_e$ a nové vrcholy spojíme do kliky.
+  vrcholem $w_e$ a nové vrcholy spojíme do kliky. Pro $k\le1$ je odpověď $\prob{Clique}$ triviální (ano, právě když
+  $n\ge k$) a vydáme pevnou instanci se stejnou odpovědí; dál je $k\ge2$.
 
 
   "Vzor:".notion lokální náhrada hrany (subdivize) plus "klika nad novými vrcholy".emphasize, která je vždy součástí 2-klubu a doplňuje
@@ -890,13 +892,13 @@ Procvičování.
   je jediným způsobem, jak se dostat z jednoho vrcholu na druhý.
 
 
-  Dokažte, že problém $\prob{Min SCSS}$ je NP-úplný. "Nápověda: převádějte z problému HC (orientovaná hamiltonovská kružnice).".emphasize
+  Dokažte, že problém $\prob{Min SCSS}$ je NP-úplný. "Nápověda: převádějte z problému $\prob{DHC}$ (orientovaná hamiltonovská kružnice).".emphasize
 
 
 .Solution:
   label: red-tu-4-13
 
-  "Redukce:".notion $\prob{HC} \redp \prob{Min SCSS}$ (orientovaný graf $D$, $n\ge2$ vrcholů) $\mapsto$ $(D,\ k=n)$.
+  "Redukce:".notion $\prob{DHC} \redp \prob{Min SCSS}$ (orientovaný graf $D$, $n\ge2$ vrcholů) $\mapsto$ $(D,\ k=n)$.
 
 
   "Vzor:".notion speciální případ: silně souvislý podgraf s $n$ hranami je nutně hamiltonovská kružnice.
@@ -935,7 +937,7 @@ Procvičování.
   prochází všemi vrcholy: hamiltonovská kružnice.
 
 
-  "5. Závěr.".notion $\prob{HC}$ je NP-úplný, tedy $\prob{Min SCSS}$ je NP-těžký; s bodem 1 je NP-úplný.
+  "5. Závěr.".notion $\prob{DHC}$ je NP-úplný (orientovaná verze, .reference:red-hc), tedy $\prob{Min SCSS}$ je NP-těžký; s bodem 1 je NP-úplný.
 
 
 .Exercise:
@@ -1195,7 +1197,7 @@ Procvičování.
   množinách leží, a ověříme, že aspoň ve dvou: čas $O(m\,|U|)$.
 
 
-  "2. Konstrukce.".notion K systému přidáme jedinou množinu $S_0=U$ (i když už v systému podobná je) a zvýšíme $k$ o jedna.
+  "2. Konstrukce.".notion K systému přidáme jedinou množinu $S_0=U$ (i když už $U$ v systému je) a zvýšíme $k$ o jedna.
 
 
   .centered:
@@ -1268,7 +1270,7 @@ Procvičování.
   Čísla mají $O(\text{délka vstupu})$ bitů, takže je to polynomiální.
 
 
-  "2. Konstrukce.".notion Čísla $a_i$ zůstanou, spočítáme $A=\sum a_i$ (sčítání $n$ čísel) a položíme $m=A+1$, $t=T$.
+  "2. Konstrukce.".notion Čísla $a_i$ zůstanou, spočítáme $A=\sum a_i$ (sčítání $n$ čísel) a položíme $m=A+1$, $t=T$ ($A\ge1$, protože čísla jsou kladná, takže $m\ge2$).
   Pro $T>A$ vydáme pevnou ne-instanci: součty podmnožin jsou $0,2$, žádný není $\equiv1\pmod4$. Čas je polynomiální.
 
 
@@ -1306,6 +1308,9 @@ Procvičování.
 
 
   Dokažte, že problém $\prob{Rainbow Matching}$ je NP-úplný. "Nápověda: převádějte z problému 3DM.".emphasize
+  ($\prob{3DM}$: jsou dány disjunktní množiny $X,Y,Z$ po $q$ prvcích a trojice $T\subseteq X\times Y\times Z$; existuje
+  $M\subseteq T$, $|M|=q$, v níž každý prvek $X\cup Y\cup Z$ leží v právě jedné trojici? Je NP-úplný a smíte to použít
+  bez důkazu.)
 
 
 .Solution:
@@ -1319,7 +1324,7 @@ Procvičování.
   "Vzor:".notion zobecnění: třetí souřadnice trojice se stane "barvou".emphasize hrany.
 
 
-  "1. Příslušnost do $\NP$.".notion Certifikát je $q$ hran. Ověříme, že jejich konce v $X$ a v $Y$ jsou po dvou různé
+  "1. Příslušnost do $\NP$.".notion Certifikát je $q$ hran. Ověříme, že jsou to hrany grafu, že jejich konce v $X$ a v $Y$ jsou po dvou různé
   a že barvy jsou po dvou různé: čas $O(q^2)$.
 
 
@@ -1399,7 +1404,7 @@ Procvičování.
 
 
   "2. Konstrukce.".notion Vstup se jen přepíše: lidé jsou prvky $U$, povolené trojice jsou množiny $\mathcal S$ a $k=q=|U|/3$.
-  Je-li $3\nmid|U|$, odpověď X3C je ne a vydáme pevnou ne-instanci (např. dva lidé, $F=\emptyset$, $k=0$).
+  Je-li $3\nmid|U|$, odpověď X3C je ne a vydáme pevnou ne-instanci (např. tři lidé, $F=\emptyset$, $k=0$).
 
 
   "3. Polynomialita.".notion Přepis v čase $O(|U|+|\mathcal S|)$.
@@ -1491,7 +1496,8 @@ Procvičování.
   cenu $(1\cdot1+4\cdot5)+(2\cdot2+3\cdot5)=21+19=40=K$.
 
 
-  "3. Polynomialita.".notion Čísla $K$, $B$ spočteme aritmetikou nad $n$ čísly, čas polynomiální v délce vstupu.
+  "3. Polynomialita.".notion Čísla $K$, $B$ spočteme aritmetikou nad $n$ čísly, čas polynomiální v délce vstupu. Pro sudé $B$ je $K$ celé:
+  $B^2$ je dělitelné čtyřmi a $\sum a_j^2\equiv\sum a_j=B\pmod 2$ je sudé.
 
 
   "4. ($\Rightarrow$)".notion Nechť $I$ je rozdělení se součty $B/2$. Úlohy z $I$ pošleme na první stroj a ostatní na druhý
@@ -1511,7 +1517,7 @@ Procvičování.
   title: 'Testová úloha 4.22 [12 bodů]'
   label: tu-4-22
 
-  "Přiřazení se dvěma rozpočty.".notion Je dán bipartitní graf s částmi $A,B$, $|A|=|B|=n$, a čísla $C,T$. Každá hrana $e$
+  "Přiřazení se dvěma rozpočty.".notion Je dán bipartitní graf s částmi $A,B$, $|A|=|B|$, a čísla $C,T$. Každá hrana $e$
   má dvě nezáporné ceny: cenu $c(e)$ a čas $t(e)$. Problém $\prob{Two-Budget Matching}$: existuje perfektní párování $M$
   s $\sum_{e\in M}c(e)\le C$ "a zároveň".emphasize $\sum_{e\in M}t(e)\le T$?
 
@@ -1694,8 +1700,8 @@ Procvičování.
 
   Levá strana je násobek $D$ a $|T-r|<D$, takže $T=r$ a $\sum_i(d_i-1)D^i=0$. Kdyby některé $d_i\ne1$, vezměme nejmenší takové
   $i$: pak $D^{i+1}$ dělí $(d_i-1)D^i$, tedy $D\mid d_i-1$, ale $0<|d_i-1|\le3<D$, spor. Proto $d_i=1$ pro všechna
-  $i$ a $I=\{i\mid\varepsilon_{2i-1}\ne0\}$ splňuje $\sum_{i\in I}\varepsilon_{2i-1}a_i=T$. Z $d_i=1$ plyne
-  $(\varepsilon_{2i-1},\varepsilon_{2i})\in\{(1,0),(0,1)\}$ (součet $-1+2$ nejde), takže $r=\sum_{i\in I}a_i=T$.
+  $i$, a protože $\varepsilon_j\in\{-1,0,1\}$, je $(\varepsilon_{2i-1},\varepsilon_{2i})\in\{(1,0),(0,1)\}$ (součet $-1+2$
+  nejde). Pro $I=\{i\mid\varepsilon_{2i-1}=1\}$ je tedy $\sum_{i\in I}a_i=r=T$.
 
 
   "5. Závěr.".notion $\prob{Subset Sum}$ je NP-úplný a redukce je polynomiální, takže $\prob{Balance Weighing}$ je

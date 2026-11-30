@@ -1594,8 +1594,8 @@ Procvičování.
   $O(G,mid)=\ANO$ je $hi=mid$, jinak $lo=mid+1$) skončí po $\lceil\log_2 n\rceil$ dotazech.
 
 
-  "b) Nalezení množiny".notion Mazání vrcholu s dotazem $(G-v,\,k-1)$ jako u vrcholového pokrytí nestačí: ve hvězdě je
-  $i=1$, ale po smazání středu $i=3$. Po vložení $v$ do množiny je ale vyřízeno celé $N[v]$.
+  "b) Nalezení množiny".notion Mazání vrcholu s dotazem $(G-v,\,k-1)$ jako u vrcholového pokrytí nestačí: ve hvězdě se
+  třemi listy je $i=1$, ale po smazání středu $i=3$. Po vložení $v$ do množiny je ale vyřízeno celé $N[v]$.
 
   .enumerate:
 
@@ -2719,7 +2719,7 @@ Procvičování.
   $[0,n-1]$ ($\ANO\Rightarrow hi=mid$, jinak $lo=mid+1$) skončí po nejvýše $\lceil\log_2 n\rceil$ dotazech.
 
 
-  "b) Dva lemmatá".notion Nechť $\tau=\tau(G)$.
+  "b) Dvě lemmata".notion Nechť $\tau=\tau(G)$.
 
   .itemize:
 
@@ -2734,7 +2734,7 @@ Procvičování.
       "$v$ leží mimo některé nejmenší pokrytí $\iff\tau(G-N[v])\le\tau-\deg v$.".notion ($\Rightarrow$) Pokrytí
       $C\not\ni v$ musí obsahovat všechny sousedy $v$; $C\setminus N(v)$ pokrývá všechny hrany grafu $G-N[v]$ a má
       $\le\tau-\deg v$ vrcholů. ($\Leftarrow$) Pokrytí $D$ grafu $G-N[v]$ spolu s $N(v)$ pokrývá všechny hrany
-      ($v$ i jejich sousedi jsou v $N[v]$ pokryti přes $N(v)$) a má $\le\tau$ vrcholů, tedy právě $\tau$; neobsahuje $v$.
+      (hrany s koncem v $N[v]$ pokrývá $N(v)$, protože hrany z $v$ vedou do $N(v)$; ostatní leží v $G-N[v]$) a má $\le\tau$ vrcholů, tedy právě $\tau$; neobsahuje $v$.
 
 
   "Algoritmus.".notion Pro každé $v$ polož $q_1:=O(G-v,\,\tau-1)$ a $q_2:=O(G-N[v],\,\tau-\deg v)$. Vrchol $v$ je
@@ -2905,7 +2905,7 @@ Procvičování.
   vrchol, ale $\alpha(H)\ge w>0$), a při $w=0$ je $I$ hledaná množina.
 
 
-  "Počet dotazů:".notion $\lceil\log_2 n\rceil+n=O(n)$ (pro $v$ už smazaná z $H$ se neptáme).
+  "Počet dotazů:".notion $\lceil\log_2 n\rceil+n=O(n)$ (na vrchol $v$ už smazaný z $H$ se neptáme).
 
 
   "Průběh".notion ($n=7$, $\alpha=3$; maximální nezávislé množiny jsou $ceg$, $cfg$, $deg$, $dfg$, nejmenší $ceg$):
@@ -3059,8 +3059,8 @@ Procvičování.
 
     .item:
 
-      $H:=A$. Pro každou hranu $a\in A$ (v libovolném, ale pevném pořadí): je-li odpověď orákula na $(V,H\setminus\{a\})$
-      $\ANO$, polož $H:=H\setminus\{a\}$.
+      $H:=A$. Pro každou hranu $e\in A$ (v libovolném, ale pevném pořadí): je-li odpověď orákula na $(V,H\setminus\{e\})$
+      $\ANO$, polož $H:=H\setminus\{e\}$.
 
     .item:
 
@@ -3068,7 +3068,7 @@ Procvičování.
 
   "Invariant:".notion $(V,H)$ má orientovanou hamiltonovskou kružnici. Na začátku platí podle prvního dotazu, krok
   s odpovědí $\ANO$ ho zachová, krok s odpovědí $\NE$ hranu nemaže. "Proč zbude právě kružnice.".notion Podle invariantu
-  výsledné $H$ obsahuje hamiltonovskou kružnici $K$. Hrana $a\notin K$ by při svém testu dostala $\ANO$ (tehdejší graf
+  výsledné $H$ obsahuje hamiltonovskou kružnici $K$. Hrana $e\notin K$ by při svém testu dostala $\ANO$ (tehdejší graf
   je nadgrafem $H$, takže $K$ v něm zůstává) a byla by smazaná. Proto $H=K$: zbude právě $n$ hran.
 
   "Počet dotazů:".notion $1+|A|\le 1+n(n-1)=O(n^2)$, každý dotaz na graf s $n$ vrcholy a nejvýše $|A|$ hranami,
@@ -3753,15 +3753,19 @@ Procvičování.
   jinak $lo:=mid$; na konci $f(D)=hi$. Délka intervalu $m+1$ se halví, tedy $\le\lceil\log_2(m+1)\rceil$ dotazů.
   Zde $m=7$: $O(D,3)=\ANO$, $O(D,1)=\NE$, $O(D,2)=\ANO$, tedy $f(D)=2$ po třech dotazech.
 
-  "b) Množina.".notion $H:=D$, $F:=\emptyset$, $f:=f(D)$. Pro každou hranu $a$ v pevném pořadí, dokud $f>0$: je-li
-  $O(H-a,\,f-1)=\ANO$, polož $H:=H-a$, $F:=F\cup\{a\}$, $f:=f-1$. Vydej $F$.
+  "b) Množina.".notion $H:=D$, $F:=\emptyset$, $f:=f(D)$. Pro každou hranu $e$ v pevném pořadí, dokud $f>0$: je-li
+  $O(H-e,\,f-1)=\ANO$, polož $H:=H-e$, $F:=F\cup\{e\}$, $f:=f-1$. Vydej $F$.
 
   "Invariant:".notion $f=f(H)$ a $F\cup F'$ je zpětnovazební množina hran grafu $D$ pro každou zpětnovazební množinu $F'$
-  grafu $H$ (smazali jsme $F$ a tím $F$ započítali). Krok: $O(H-a,f-1)=\ANO$ $\iff$ $a$ leží v nějaké nejmenší
-  zpětnovazební množině hran grafu $H$. Je-li $F'$ taková množina, $F'\setminus\{a\}$ je zpětnovazební množina $H-a$
-  velikosti $f-1$; naopak zpětnovazební množina $F''$ grafu $H-a$ velikosti $\le f-1$ dá $F''\cup\{a\}$ pro $H$ velikosti
-  $\le f$, takže $f(H-a)=f-1$ a invariant platí po smazání. Při $\NE$ $a$ v žádné nejmenší množině není, $H$ se nemění.
-  Když $f=0$, je $H$ acyklický a $F$ je zpětnovazební množina hran velikosti $f(D)$, tedy nejmenší.
+  grafu $H$ (smazali jsme $F$ a tím $F$ započítali). Krok: $O(H-e,f-1)=\ANO$ $\iff$ $e$ leží v nějaké nejmenší
+  zpětnovazební množině hran grafu $H$. Je-li $F'$ taková množina, $F'\setminus\{e\}$ je zpětnovazební množina $H-e$
+  velikosti $f-1$; naopak zpětnovazební množina $F''$ grafu $H-e$ velikosti $\le f-1$ dá $F''\cup\{e\}$ pro $H$ velikosti
+  $\le f$, takže $f(H-e)=f-1$ a invariant platí po smazání. Při $\NE$ $e$ v žádné nejmenší množině není, $H$ se nemění.
+  Cyklus skončí s $f=0$: kdyby po projití všech hran bylo $f>0$, vezmi nejmenší zpětnovazební množinu $S$ výsledného
+  $H$ a hranu $e\in S$. Při testu $e$ byl tehdejší graf $H'$ a výsledné $H$ vzniklo z $H'$ smazáním později vybraných
+  hran $F_2$; $S\cup F_2$ je tedy zpětnovazební množina $H'$ velikosti $f(H)+|F_2|=f(H')$, nejmenší a obsahuje $e$,
+  takže orákulum by na $e$ odpovědělo $\ANO$ – spor.
+  Při $f=0$ je $H$ acyklický a $F$ je zpětnovazební množina hran velikosti $f(D)$, tedy nejmenší.
 
   "Počet dotazů:".notion $\lceil\log_2(m+1)\rceil+m=O(m)$, každý dotaz na podgraf $D$.
 
@@ -3781,7 +3785,7 @@ Procvičování.
 
     .row:
 
-      $D-ab$, $k=1$
+      $H-ab$, $k=1$
 
       $\ANO$
 
@@ -3789,7 +3793,7 @@ Procvičování.
 
     .row:
 
-      $D-bc$, $k=0$
+      $H-bc$, $k=0$
 
       $\NE$
 
@@ -3797,7 +3801,7 @@ Procvičování.
 
     .row:
 
-      $D-bd$, $k=0$
+      $H-bd$, $k=0$
 
       $\NE$
 
@@ -3805,7 +3809,7 @@ Procvičování.
 
     .row:
 
-      $D-ca$, $k=0$
+      $H-ca$, $k=0$
 
       $\NE$
 
@@ -3813,7 +3817,7 @@ Procvičování.
 
     .row:
 
-      $D-cd$, $k=0$
+      $H-cd$, $k=0$
 
       $\NE$
 
@@ -3821,7 +3825,7 @@ Procvičování.
 
     .row:
 
-      $D-da$, $k=0$
+      $H-da$, $k=0$
 
       $\NE$
 
@@ -3829,7 +3833,7 @@ Procvičování.
 
     .row:
 
-      $D-db$, $k=0$
+      $H-db$, $k=0$
 
       $\ANO$
 
@@ -3843,7 +3847,7 @@ Procvičování.
   title: 'Testová úloha 2.29 [6 bodů]'
   label: tu-2-29
 
-  Úplný graf s vrcholy $a,b,c,d$ má hrany s celočíselnými váhami $w(ab)=3$, $w(ac)=1$, $w(ad)=6$, $w(bc)=4$,
+  Hrany grafu mají kladné celočíselné váhy zapsané binárně. Úplný graf s vrcholy $a,b,c,d$ má hrany s váhami $w(ab)=3$, $w(ac)=1$, $w(ad)=6$, $w(bc)=4$,
   $w(bd)=2$, $w(cd)=5$. Úloha "Path TSP".notion: najít hamiltonovskou cestu (konce libovolné) s nejmenším součtem vah
   hran. Máte k dispozici orákulum, které pro vážený graf $(G,w)$ a číslo $B$ v jednom kroku odpoví, zda v $G$ existuje
   hamiltonovská cesta s celkovou vahou nejvýše $B$.
@@ -4357,7 +4361,7 @@ Procvičování.
       Pomocí orákula najděte orientovanou hamiltonovskou cestu z $s$ do $t$ v $D$ (vydejte její hrany), pokud existuje.
 
   U obou částí odhadněte počet dotazů vzhledem k $n=|V|$ a $m=|A|$ a velikost dotazů. Postup proveďte pro graf na obrázku
-  (hrany po dotazech v pořadí $at,ab,ba,bt,sa,sb,ts$ abecedně podle dvojic).
+  (hrany po dotazech v pořadí $ab,at,ba,bt,sa,sb,ts$, tj. abecedně podle dvojic).
 
   .centered:
 
@@ -4410,10 +4414,10 @@ Procvičování.
   $v_{i,out}v_{i+1,in}\in E(G_D)$, tedy $v_i\to v_{i+1}\in A$.
 
   "b) Hledání.".notion Je-li odpověď orákula na $(G_D,s_{in},t_{out})$ $\NE$, cesta neexistuje. Jinak $B:=A$ a pro každou hranu
-  $a\in A$ v pevném pořadí: je-li odpověď na $G_{(V,B\setminus\{a\})}$ (se stejnými $x,y$) $\ANO$, polož $B:=B\setminus\{a\}$. Vydej $B$.
+  $e\in A$ v pevném pořadí: je-li odpověď na $G_{(V,B\setminus\{e\})}$ (se stejnými $x,y$) $\ANO$, polož $B:=B\setminus\{e\}$. Vydej $B$.
 
   "Invariant:".notion $(V,B)$ má orientovanou hamiltonovskou cestu $s\to t$ (a)). Výsledné $B$ obsahuje takovou cestu $P$ a hrana
-  $a\notin P$ by byla smazaná, takže $B=P$ s $n-1$ hranami.
+  $e\notin P$ by byla smazaná, takže $B=P$ s $n-1$ hranami.
 
   "Počet dotazů:".notion $1+m\le1+n(n-1)=O(n^2)$, každý na graf s $3n$ vrcholy a nejvýše $2n+m$ hranami.
 
@@ -4425,7 +4429,7 @@ Procvičování.
     .row:
       head: true
 
-      dotaz na $G(\cdot)$
+      dotaz na $G_{(V,\cdot)}$
 
       odpověď
 
@@ -4433,7 +4437,7 @@ Procvičování.
 
     .row:
 
-      $D-ab$
+      $B-ab$
 
       $\ANO$
 
@@ -4441,7 +4445,7 @@ Procvičování.
 
     .row:
 
-      $D-at$
+      $B-at$
 
       $\NE$
 
@@ -4449,7 +4453,7 @@ Procvičování.
 
     .row:
 
-      $D-ba$
+      $B-ba$
 
       $\NE$
 
@@ -4457,7 +4461,7 @@ Procvičování.
 
     .row:
 
-      $D-bt$
+      $B-bt$
 
       $\ANO$
 
@@ -4465,7 +4469,7 @@ Procvičování.
 
     .row:
 
-      $D-sa$
+      $B-sa$
 
       $\ANO$
 
@@ -4473,7 +4477,7 @@ Procvičování.
 
     .row:
 
-      $D-sb$
+      $B-sb$
 
       $\NE$
 
@@ -4481,7 +4485,7 @@ Procvičování.
 
     .row:
 
-      $D-ts$
+      $B-ts$
 
       $\ANO$
 
@@ -4552,7 +4556,7 @@ Procvičování.
 
   "Správnost.".notion Invariant „$H$ má řešení“ platí po kroku 1 a hranu mažeme jen po odpovědi $\ANO$. Každá hrana $f$,
   která v $H$ zůstala, byla zamítnuta v okamžiku, kdy byl graf $H_f\supseteq H$: graf $H_f-f$ řešení neměl. Řešení grafu
-  $H-f$ by ale bylo i řešením $H_f-f$ (konflikty v $H-f$ jsou jen některé z těch v $H_f-f$), takže $H-f$ řešení nemá.
+  $H-f$ by ale bylo i řešením $H_f-f$ (graf $H-f\subseteq H_f-f$ má tytéž vrcholy a konflikt z $K_{H_f-f}$, jehož obě hrany řešení obsahuje, leží i v $K_{H-f}$), takže $H-f$ řešení nemá.
   Každé řešení grafu $H$ tedy obsahuje všechny jeho hrany, a protože nějaké existuje, je $H$ samo řešením: perfektní
   párování o $n/2$ hranách bez konfliktu. Je to i řešení původní instance, protože $H\subseteq G$ a konflikty z $K$
   uvnitř $H$ jsou v $K_H$.
@@ -4642,8 +4646,8 @@ Procvičování.
   "Hranové $k$-obarvení".notion grafu $G$ přiřazuje hranám barvy $1,\dots,k$ tak, že hrany se společným vrcholem mají různé
   barvy. Nejmenší $k$, pro které existuje, je "chromatický index".notion $\chi'(G)$. Podle Vizingovy věty platí
   $\Delta(G)\le\chi'(G)\le\Delta(G)+1$, kde $\Delta$ je největší stupeň. Máte orákulum, které pro graf $G$, číslo $k$
-  a částečné obarvení $c$ některých hran barvami $1,\dots,k$ (sousední hrany mají různé barvy) v jednom kroku odpoví,
-  zda jde $c$ rozšířit na hranové $k$-obarvení celého $G$. Např. pro cestu $1$–$2$–$3$ a $k=2$ je při $c(12)=1$ odpověď
+  a částečné obarvení $c$ některých hran barvami $1,\dots,k$ v jednom kroku odpoví, zda jde $c$ rozšířit na hranové
+  $k$-obarvení celého $G$ (dává-li už $c$ dvěma sousedním hranám stejnou barvu, je odpověď $\NE$). Např. pro cestu $1$–$2$–$3$ a $k=2$ je při $c(12)=1$ odpověď
   $\ANO$ (hraně $23$ dáme barvu $2$), při $k=1$ je $\NE$.
 
   .enumerate:
@@ -4685,7 +4689,7 @@ Procvičování.
 
   "b) Algoritmus.".notion $K:=\chi'$, $c:=\emptyset$. Pro každou hranu $e$ (po řadě): pro $j=1,\dots,K-1$ se zeptej
   $O(K,c\cup\{e\mapsto j\})$ a při prvním $\ANO$ polož $c(e):=j$. Když jsou všechny odpovědi $\NE$, polož $c(e):=K$
-  bez dotazu.
+  bez dotazu. (Barvy, které už má některá sousední obarvená hrana, by šlo přeskočit bez dotazu, orákulum na ně odpoví $\NE$.)
 
 
   "Správnost.".notion Invariant „$c$ jde rozšířit na $K$-obarvení“ platí na začátku, protože $K=\chi'$. Pro hranu $e$ existuje
@@ -5325,7 +5329,7 @@ Procvičování.
   s řezem $H$ je řez $G$). Zbývá $K=0$ na konci. Kdyby $K>0$, má optimální řez $F'$ grafu $H$ váhu $K\ge1$, tedy nějakou hranu $e$.
   V okamžiku, kdy jsme $e$ zkoušeli, byl graf $H_e\supseteq H$ s rozpočtem $K_e=K+w(F_{\text{později}})$ a množina
   $F'\cup F_{\text{později}}$ je jeho řez o váze $K_e$ obsahující $e$. Bez hrany $e$ by tedy $H_e-e$ měl řez o váze
-  $K_e-w(e)$, orákulum by odpovědělo $\ANO$ a $e$ bychom vzali, spor. Proto $K=0$, v $H$ jsou terminály už oddělené
+  $K_e-w(e)$, a protože $w(e)\le K\le K_e$, na $e$ jsme se opravdu ptali. Orákulum by odpovědělo $\ANO$ a $e$ bychom vzali, spor. Proto $K=0$, v $H$ jsou terminály už oddělené
   a $F$ je řez o váze $\mathrm{OPT}$.
 
 
@@ -5656,9 +5660,9 @@ Procvičování.
 
   Je dán graf $G=(V,E)$ a číslo $s\ge1$. "Rozklad na části velikosti nejvýše $s$".notion dělí $V$ na libovolný počet částí,
   z nichž žádná nemá víc než $s$ vrcholů; jeho cena je počet hran mezi různými částmi. Např. cesta $a$–$b$–$c$–$d$ a $s=2$
-  mají rozklad $\{a,b\},\{c,d\}$ o ceně $1$. Máte orákulum, které pro vážený vstup $(G,a,c,s,k)$ v jednom kroku odpoví,
-  zda jde vrcholy rozdělit do částí, v nichž je součet vah vrcholů $a(v)\ge1$ nejvýše $s$ a součet vah hran $c(e)\ge1$
-  mezi různými částmi nejvýše $k$ (pro $a\equiv1$, $c\equiv1$ jde o původní úlohu).
+  mají rozklad $\{a,b\},\{c,d\}$ o ceně $1$. Máte orákulum, které pro vážený vstup $(G,\alpha,\gamma,s,k)$ v jednom kroku odpoví,
+  zda jde vrcholy rozdělit do částí, v nichž je součet vah vrcholů $\alpha(v)\ge1$ nejvýše $s$ a součet vah hran $\gamma(e)\ge1$
+  mezi různými částmi nejvýše $k$ (pro $\alpha\equiv1$, $\gamma\equiv1$ jde o původní úlohu).
 
   .enumerate:
     type: a
@@ -5693,7 +5697,7 @@ Procvičování.
 
 
   "Stažení.".notion Stažení hrany $uv$ sloučí vrcholy (nebo už stažené skupiny) $X\ni u$ a $Y\ni v$ do jednoho vrcholu s váhou
-  $a(X)+a(Y)$; hrany mezi $X$ a $Y$ zmizí, rovnoběžné hrany se sečtou. Rozklady staženého grafu jsou přesně rozklady původního
+  $\alpha(X)+\alpha(Y)$; hrany mezi $X$ a $Y$ zmizí, rovnoběžné hrany se sečtou. Rozklady staženého grafu jsou přesně rozklady původního
   grafu, v nichž $X$ a $Y$ leží v téže části. $O(H,k)$ je odpověď orákula, monotónní v $k$, $O(G,m)=\ANO$ (každý vrchol zvlášť,
   cena $\le m$, části mají $1\le s$ vrcholů).
 
@@ -5838,7 +5842,7 @@ Procvičování.
   $u\to v$ přičte "zátěži".notion vrcholu $v$, do kterého hrana míří; zátěž vrcholu je součet vah hran, které do něj míří.
   Úkolem je orientace s co nejmenší největší zátěží (Graph Balancing). Např. cesta $a$–$b$–$c$ s váhami $3$ a $2$ se dá
   zorientovat jako $b\to a$, $b\to c$, a pak mají vrcholy $a,b,c$ zátěže $3,0,2$ a největší je $3$ (opačně $a\to b\leftarrow c$ dá $b$ zátěž $5$). Máte orákulum, které pro vážený
-  graf (rovnoběžné hrany se sčítají) a jedno číslo $k$ v jednom kroku odpoví, zda jde všechny hrany zorientovat
+  graf (smí mít i rovnoběžné hrany) a jedno číslo $k$ v jednom kroku odpoví, zda jde všechny hrany zorientovat
   tak, aby zátěž každého vrcholu byla nejvýše $k$. Orákulum nedovolí předepsat směr jednotlivých hran.
 
   .enumerate:
@@ -6225,7 +6229,7 @@ Procvičování.
 
   Máte k dispozici orákulum, které pro předměty s váhami $w_j$ a cenami $c_j$, batohy s nosnostmi $W_1,\dots,W_m$ a
   číslo $C$ v jednom kroku odpoví, zda lze některé předměty rozmístit do batohů (každý předmět do nejvýše jednoho) tak,
-  aby žádný batoh nepřetekl a celková cena přesahovala nebo rovnala se $C$ (problém $\prob{Multiple Knapsack}$,
+  aby žádný batoh nepřetekl a celková cena byla aspoň $C$ (problém $\prob{Multiple Knapsack}$,
   jeden batoh je $\prob{Knapsack}$, viz .reference:prob-knapsack). Např. pro předměty $(w,c)=(3,4),(2,3)$ a batohy
   $W=(3,2)$ jde dosáhnout ceny $7$ (každý předmět do jednoho batohu), ale ne $8$.
 
@@ -6600,7 +6604,8 @@ Procvičování.
   $R$ proto používá všechna čísla, tj. je rozdělením $R$ na dvě části s rovnými součty.
 
   Slučovací dotaz je $\ANO$, právě když nějaké řešení má $B\cup\{r_j\}$ celé na jedné straně (sloučené číslo vložíme do
-  jedné množiny, resp. rozdělíme zpět). Invariant: nějaké řešení má $B$ na jedné straně. Při $\ANO$ platí pro
+  jedné množiny, resp. rozdělíme zpět; řešení sloučené instance sloučené číslo použít musí, jinak by bylo řešením
+  vlastní podmnožiny $R$, a ta žádné nemá). Invariant: nějaké řešení má $B$ na jedné straně. Při $\ANO$ platí pro
   $B\cup\{r_j\}$. Při $\NE$ je $r_j$ v každém řešení s $B$ (i s dřívějším menším $B$) na opačné straně než $B$, a
   stejně i každé dřívější číslo z $D$. Po všech krocích tedy existuje řešení s $B$ na jedné straně a všemi
   ostatními čísly $R$ na opačné straně, tj. $(B,D)$.
@@ -8234,7 +8239,7 @@ Procvičování.
   rovno $w$, a nahrazená slova dávají hledané dosazení.
 
   "Počet dotazů:".notion pro každou proměnnou nejvýše $|w|$ pokusů, celkem nejvýše $1+v\,|w|$. Dotazy jsou na vzory
-  nejvýše délky $|w|$.
+  délky nejvýše $|p|\cdot|w|$.
 
   "Průběh.".notion První dotaz na $(xyxz,aababaa)$: $\ANO$. Pak:
 
@@ -8270,7 +8275,7 @@ Procvičování.
 
       $y$
 
-      $ab$ (vzor $aabaabz$)
+      $ab$ (vzor $aabaz$)
 
       $\ANO$
 
@@ -8278,7 +8283,7 @@ Procvičování.
 
       $z$ (začíná na pozici 5)
 
-      $b$ (vzor $aababb$)
+      $b$ (vzor $aabab$)
 
       $\NE$
 
@@ -8286,7 +8291,7 @@ Procvičování.
 
       $z$
 
-      $ba$ (vzor $aababba$)
+      $ba$ (vzor $aababa$)
 
       $\NE$
 
@@ -8472,7 +8477,7 @@ Procvičování.
 
   "Počet dotazů:".notion a) $\lceil\log_2(N-\ell+1)\rceil$; b) jedno slévání stojí nejvýše $m(m-1)\ell$ dotazů (dvojice
   krát překryvy), slévání je nejvýše $m-1$, celkem $O(m^3\ell+\log(m\ell))$. Dotazy jsou na množiny nejvýše $m$ slov
-  délky nejvýše $L$.
+  délky nejvýše $N$.
 
   "Průběh.".notion a) $\ell=4$, $N=10$: $O(6)=\ANO$ ($hi=6$), $O(4)=\NE$ ($lo=4$), $O(5)=\NE$ ($lo=5$), tedy $L=6$.
   b) $S=\{aab,abab,baa\}$ (žádné není podslovem jiného), dvojice v abecedním pořadí, překryvy od nejdelšího:
@@ -8487,7 +8492,7 @@ Procvičování.
 
       překryv $o$
 
-      sloučené slovo $s\cdot t[o..]$
+      sloučené slovo $s\cdot t[o+1..]$
 
       odpověď orákula
 

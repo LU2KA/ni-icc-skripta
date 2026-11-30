@@ -1458,7 +1458,7 @@ s voláním orákula (oddíl .reference:ch-graf-redukce-s-orakulem-a-vycisliteln
 
   .row:
 
-    "$\prob{HC}\redp\prob{Min SCSS}$"#red-tu-4-13
+    "$\prob{DHC}\redp\prob{Min SCSS}$"#red-tu-4-13
 
     $k=n$: silně souvislý podgraf s $n$ hranami je hamiltonovská kružnice
 

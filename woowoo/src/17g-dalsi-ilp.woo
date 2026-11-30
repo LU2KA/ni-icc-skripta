@@ -2051,7 +2051,8 @@ Procvičování.
   "právě $k$ vrcholy".notion, která "maximalizuje počet hran".notion grafu $G$ ležících celé uvnitř $S$.
 
 
-  Např. pro graf na obrázku a $k=4$ je nejlepší $S=\{a,b,c,d\}$, v němž leží $4$ hrany ($ab,ac,bc,cd$).
+  Např. pro graf na obrázku a $k=4$ je jednou z nejlepších množin $S=\{a,b,c,d\}$, v níž leží $4$ hrany ($ab,ac,bc,cd$);
+  stejně dobrá je např. $\{d,e,f,h\}$.
 
 
   .centered:
@@ -2516,7 +2517,7 @@ Procvičování.
       binárnost.
 
 
-  "Správnost.".notion Součet v (3) je nejvýše $1$ a je $\ge1$ právě tehdy, když platí aspoň jedna ze tří možností,
+  "Správnost.".notion Levá strana (3) je $\ge1$ právě tehdy, když platí aspoň jedna ze tří možností,
   tj. když $(a,b)$ není blokující. Přípustná řešení jsou tedy přesně stabilní párování a účelová funkce je jejich
   součet pořadí. Stabilní párování existuje vždy (Gale–Shapley), program je tedy vždy přípustný.
 
@@ -2538,7 +2539,7 @@ Procvičování.
 
 
   Např. $S=\{\text{backend},\text{frontend},\text{test}\}$ s $r=(2,1,1)$: tým bez dvou lidí s dovedností backend
-  není přípustný, a tým s juniorem Evou bez jejího mentora také ne.
+  není přípustný, a tým s juniorem bez žádného z jeho mentorů také ne.
 
 
   Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, všechna omezení (u každé
@@ -2788,7 +2789,7 @@ Procvičování.
     .item:
 
       Některá políčka $P$ mají předepsanou barvu. Jak formuli upravíte? Rozhodněte jednotkovou propagací, co plyne pro
-      políčko $(2,2)$ ve čtyřech řádcích a sloupcích, jsou-li černá políčka $(1,1)$, $(1,2)$ a $(2,1)$.
+      políčko $(2,2)$ na tabuli $4\times4$, jsou-li černá políčka $(1,1)$, $(1,2)$ a $(2,1)$.
 
 
 .Solution:
@@ -3403,7 +3404,8 @@ Procvičování.
       \foreach \n in {c,f,g} \node[c2] at (\n) {$\n$};
 
   "Příklad (vzorový graf).".notion $k=2$, $d=1$: stupně jsou $2,3,3,3,2,3,2,2$, takže $\sum\binom{\deg v}2=16$,
-  formule má $16$ proměnných a $8+2\cdot16=40$ klauzulí a $26$ modelů (ověřeno). Obarvení na obrázku: $\{a,b,d,e,h\}$
+  formule má $16$ proměnných a $8+2\cdot16=40$ klauzulí. Dobrých obarvení je $26$, modelů formule $44$: bez
+  klauzulí „nejvýše jedna barva“ smí mít vrchol obě barvy, viz b) (ověřeno hrubou silou). Obarvení na obrázku: $\{a,b,d,e,h\}$
   a $\{c,f,g\}$; např. $b$ má stejnobarevný jen souseda $a$, $d$ jen $e$, a $c,f,g$ žádného. Pro $d=2$ jsou klauzule
   skupiny 2 jen u vrcholů stupně $3$ ($\binom33=1$ pro každou barvu) a formule má $8+2\cdot4=16$ klauzulí.
 
@@ -4316,7 +4318,7 @@ Procvičování.
 
 
   "b) Instance.".notion $64$ proměnných a $8+448+2+8\cdot7=514$ klauzulí. Rozlosování z obrázku je model:
-  nasazení platí a 1. kolo tvoří dvojice So–Sp, Sp–So, Sl–So, Sl–Sp, tedy žádná dvojice z $K$. Má-li klub pět členů,
+  nasazení platí a 1. kolo tvoří dvojice So–Sp, So–Sp, Sl–So, Sl–Sp, tedy žádná dvojice z $K$. Má-li klub pět členů,
   formule je nesplnitelná podle Dirichletova principu: v 1. kole jsou jen $4$ zápasy, takže dva z pěti členů
   skončí v téže dvojici, což skupina 5 zakazuje (přidané dvojice klubu dají $|K|=11$ a formule nesplnitelná, ověřeno
   skriptem).

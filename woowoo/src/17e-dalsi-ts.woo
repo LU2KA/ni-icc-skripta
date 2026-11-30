@@ -505,9 +505,10 @@ Procvičování.
   Teď čteme úsek hlavou 1 doleva a hlavou 2 doprava: palindrom, právě když se všech $k$ dvojic shoduje.
 
 
-  "Fáze.".notion (1) $1^k$ na značky $X$ a hlava 1 za $\#$; (2) hlava 2 na začátek značek; (3) hádání začátku (hlava 1
+  "Fáze.".notion (1) $1^k$ na značky $X$ a hlava 1 za $\#$ (bez jedniček, tj. $k=0$, zamítne); (2) hlava 2 na začátek značek; (3) hádání začátku (hlava 1
   jde doprava nebo se rozhodne); (4) opis $k$ písmen; (5) návrat hlavy 2 na začátek a kontrola palindromu;
-  (6) po kontrole dojedeme hlavou 1 na konec vstupu a přijmeme.
+  (6) po kontrole dojedeme hlavou 1 na konec vstupu a přijmeme. Ve fázích (3), (4) a (6) čte hlava 1 jen $a,b$;
+  jiný symbol za $\#$ znamená špatný tvar a zamítnutí.
 
 
   "Proč stroj rozhoduje $L$.".notion Některá větev uhodne začátek $s$ s $s+k-1\le |w|$ a podslovo $w_s\dots w_{s+k-1}$
@@ -585,12 +586,12 @@ Procvičování.
   "b) Logaritmický pracovní prostor".notion
 
 
-  "Algoritmus.".notion Spočteme délku $L$ prvního bloku a ověříme, že všechny bloky mají délku $L$ (čítač délky
-  aktuálního bloku). Pak pro každý blok $j\ge2$ a každé $t=1,\dots,L$ porovnáme $t$-té písmeno bloku $j$ s $(L+1-t)$-tým
-  písmenem bloku $j-1$; pozice bloku $j$ je $(j-1)(L+1)+1$, takže je zadána aritmeticky a najdeme ji počítáním.
+  "Algoritmus.".notion Spočteme délku $\ell$ prvního bloku a ověříme, že všechny bloky mají délku $\ell$ (čítač délky
+  aktuálního bloku). Pak pro každý blok $j\ge2$ a každé $t=1,\dots,\ell$ porovnáme $t$-té písmeno bloku $j$ s $(\ell+1-t)$-tým
+  písmenem bloku $j-1$; pozice bloku $j$ je $(j-1)(\ell+1)+1$, takže je zadána aritmeticky a najdeme ji počítáním.
 
 
-  "Prostor.".notion Čítače $L$, $j$, $t$ a pozice mají hodnoty $\le n+1$: $O(\log n)$ bitů.
+  "Prostor.".notion Čítače $\ell$, $j$, $t$ a pozice mají hodnoty $\le n+1$: $O(\log n)$ bitů.
 
 
 .Exercise:
@@ -780,7 +781,8 @@ Procvičování.
 
 
   "Myšlenka.".notion Úsek $1^k$ přepíšeme na pásku 2 do $k$ značek $X$, tím máme „měřítko“ délky $k$. Pak opakujeme
-  pro každý blok: přes značky $X$ opíšeme $k$ písmen z pásky 1 (nezbudou-li písmena, $k\nmid|w|$, zamítnutí),
+  pro každý blok: přes $k$ neprázdných buněk pásky 2 (značky $X$, od druhého bloku písmena minulého bloku) opíšeme
+  $k$ písmen z pásky 1 (nezbudou-li písmena, $k\nmid|w|$, zamítnutí),
   vrátíme hlavu 2 na začátek, a hlavou 1 couvající a hlavou 2 postupující srovnáme blok sám se sebou obráceně
   (palindrom). Pak hlavu 1 posuneme dopředu na začátek dalšího bloku a hlavu 2 vrátíme. Přijmeme, když na pásce 1
   začíná $\blank$ (všechny bloky ověřeny).
@@ -1180,8 +1182,8 @@ Procvičování.
   je smažou, přijme.
 
 
-  "Čas.".notion Hlava 1 se vždy posune doprava, kromě dvou přepnutí ($A\to B$, $B/B'\to C_{L/R}$ a poslední krok na
-  $\blank$): nejvýše $n+3$ kroků, $O(n)$.
+  "Čas.".notion Hlava 1 se vždy posune doprava, kromě dvou přepnutí ($A\to B$, $B/B'\to C_{L/R}$); poslední krok čte
+  $\blank$: nejvýše $n+3$ kroků, $O(n)$.
 
 
   "b) Logaritmický pracovní prostor".notion
@@ -1192,8 +1194,7 @@ Procvičování.
   čítače (binární sčítání po bitech s přenosem), porovnáme s $i$, případně totéž pro $i+k$ a $j$.
 
 
-  "Prostor.".notion Všechna čísla jsou nejvýše $n$ a součty $j+k,\ i+k\le n$ (jinak by se čítače nemohly rovnat
-  a stačí zamítnout). Čtyři čítače po $\lfloor\log_2 n\rfloor+2$ bitech a konstantně mnoho buněk navíc dají
+  "Prostor.".notion Všechna čísla jsou nejvýše $n$ a také součty $j+k,\ i+k\le i+j+k=n$. Čtyři čítače po $\lfloor\log_2 n\rfloor+2$ bitech a konstantně mnoho buněk navíc dají
   $O(\log n)$.
 
 
@@ -1646,18 +1647,18 @@ Procvičování.
 
     .item:
 
-      $B$: $b$ posune hlavu 2 doprava ($\Rgt,\Rgt$). Čte-li hlava 2 $\blank$ (přetekla kruh), vrátí se $RW$ a $p=0$.
-      První $c$ nebo $\blank$ (konec bloku $b$): $C$.
+      $B$: $b$ posune hlavu 2 doprava ($\Rgt,\Rgt$). Čte-li hlava 2 $\blank$ (přetekla kruh), vrátí se nejdřív
+      (bez ohledu na hlavu 1) $RW$ a $p=0$. První $c$ nebo $\blank$ (konec bloku $b$) s hlavou 2 v kruhu: $C$.
 
     .item:
 
-      $C$: $c$ s $X$ pod hlavou 2: $(\Rgt,\Lft)$. $c$ s $Z$: $p=0\to p=i-1$: stav $FF$.
+      $C$: $c$ s $X$ pod hlavou 2: $(\Rgt,\Lft)$. $c$ s $Z$: $p=0\to p=i-1$, hlava 1 $\Rgt$, stav $FF$.
       $(\blank,Z)$: přijme.
 
     .item:
 
-      $FF$: hlava 2 běží doprava přes celý kruh na $\blank$ (hlava 1 stojí), pak jedno místo zpět na poslední $X$
-      a stav $C$.
+      $FF$: hlava 2 běží doprava přes celý kruh na $\blank$ (hlava 1 stojí), pak jedno místo zpět na poslední buňku
+      kruhu ($X$, pro $i=1$ je to $Z$) a stav $C$.
 
 
   "Správnost.".notion Invariant: po přečtení $a^ib^{j'}$ je $p=j'\bmod i$ a po dalších $c^{k'}$ je
@@ -2070,7 +2071,7 @@ Procvičování.
   nový, vyšší bit rozdíl přepíše, jen když se bity liší. Po přečtení všech bitů pak stav říká, zda $(x)_2\le(y)_2$.
 
 
-  "Fáze a stavy.".notion Stav $\mathit{cp}$ (počáteční) kopíruje $x$ na pásku 2; $y_0$ a $\mathit{ye}$ posunou hlavu 1
+  "Fáze a stavy.".notion Stavy $q_0$ (počáteční) a $\mathit{cp}$ kopírují $x$ na pásku 2; $y_0$ a $\mathit{ye}$ posunou hlavu 1
   na konec $y$ (hlava 2 stojí na posledním bitu kopie $x$); $\mathit{le}$ znamená, že dosud porovnané nižší bity
   splňují $x\le y$, $\mathit{gt}$ znamená $x>y$. V obou stavech hlavy couvají po bitech doleva, hlava, jejíž číslo
   už skončilo ($\#$ na pásce 1, $\blank$ na pásce 2), stojí a čte $0$.
@@ -2102,7 +2103,7 @@ Procvičování.
       \node[note,anchor=north west,text width=62mm,align=left] at (6.4,-5.0) {$b,s\in\{0,1\}$ (bit na pásce 1 a 2). V $\mathit{le},\mathit{gt}$ jsou $x,y$ aktuální bity (na pásce 2 a 1), $\blank$ a $\#$ čtou jako $0$; hlavy couvají $\Lft$. Nevypsané situace vedou do $\qR$};
 
   "Proč stroj rozhoduje $L$.".notion Poslední rozdílný pár bitů (od vyššího konce) určuje výsledek, a to je právě to, co
-  stav po průchodu drží. Prázdné $x$ nebo $y$ stroj zamítne ($y_0$ nemá přechod). Na $0011\#11$ se porovnávají
+  stav po průchodu drží. Prázdné $x$ nebo $y$ stroj zamítne ($q_0$ nemá přechod na $\#$, $y_0$ na $\blank$). Na $0011\#11$ se porovnávají
   páry $(1,1),(1,1),(0,0),(0,0)$, žádný rozdíl, stav zůstane $\mathit{le}$ a přijme; na $100\#11$ je poslední rozdílný pár
   $(1,0)$ vpředu, výsledek $\mathit{gt}$, stroj zamítne.
 
@@ -2207,7 +2208,7 @@ Procvičování.
   "Algoritmus.".notion Délku $m$ prvního bloku spočteme čítačem. Druhým průchodem ověříme, že každý blok má délku
   $m$ (čítač aktuální délky). Pak pro $p=1,\dots,n-m-1$ porovnáváme symbol na pozici $p$ se symbolem na pozici $p+m+1$
   (tentýž bit v dalším bloku) a s jedním bitem stavu $E/F$ (na začátku bloku $E$): v $E$ je shoda, nebo $(0,1)$
-  přejde do $F$; ve $F$ se musí vyskytnout $(1,0)$; na $\#$ musí být stav $F$ a pak se vrátí do $E$.
+  přejde do $F$; ve $F$ smí přijít už jen dvojice $(1,0)$; na $\#$ musí být stav $F$ a pak se vrátí do $E$.
   Přijmeme, když na konci každého bloku byl stav $F$.
 
 
@@ -2366,7 +2367,7 @@ Procvičování.
   "Přechody ověříme na součtu $s=b+k$.".notion Z $k_0$: $d=b$, nový přenos $b$ ($0\to k_0$, $1\to k_1$). Z $k_1$: $s=b+1$; $b=0$ dá bit $1$
   a přenos $0$, $b=1$ dá bit $0$ a přenos $2$. Z $k_2$: $s=b+2$; $b=0$ dá bit $0$ a přenos $1$, $b=1$ dá bit $1$ a přenos $2$.
   Přijmeme jen v $k_0$, jsou-li obě části vyčerpané (v $k_1,k_2$ by zbývající přenos udělal další bit $1$).
-  Na $11\#1001$ jdou páry $(d,b)$ zprava $(1,1),(0,1),(0,0)^2$: $k_0\to k_1\to k_2\to k_1\to k_0$, a pak $(\#,\blank)$, přijmeme.
+  Na $11\#1001$ jdou páry $(d,b)$ zprava $(1,1),(0,1),(0,0),(1,0)$: $k_0\to k_1\to k_2\to k_1\to k_0$, a pak $(\#,\blank)$, přijmeme.
 
 
   "Odhad času.".notion Kopie $\le|x|$, přesun na konec $y$ $\le|y|+1$, couvání $\le\max(|x|,|y|)+1$.
@@ -2604,7 +2605,9 @@ Procvičování.
     .item:
 
       Stejně vybere $x_j$ v pozdější části vstupu (stav pamatuje, že $x_i$ je už vybrané, a takový blok
-      po výběru $x_j$ nenabízí, aby $i<j$). U $x_j$ hlava 1 dojede na konec bloku a couvá zpět přes $x_j$ s hlavou 2
+      po výběru $x_j$ nenabízí, aby $i<j$). Blok vybraný jako $x_j$ musí končit symbolem $\#$, tedy nesmí to být
+      poslední blok $t$; jinak větev zamítne (bez této kontroly by např. $0\#11\#1\notin L$ přijala větev
+      s $x_i=0$ a „$x_j$“ $=t=1$). U $x_j$ hlava 1 dojede na konec bloku a couvá zpět přes $x_j$ s hlavou 2
       jdoucí zleva doprava po $x_i$ a přičítá bity s přenosem ve stavu; výsledek $S=x_i+x_j$ přepíše na pásku 2.
 
     .item:
@@ -2770,7 +2773,7 @@ Procvičování.
 
 
   "Algoritmus.".notion Najdeme pozici $h$ znaku $\#$ a pozice $f_x,f_y$ prvních jedniček v $x$ a v $y$ (0, pokud
-  žádná není). Je-li $f_x=0$ ($x=0$), přijmeme právě když $f_y=0$. Jinak zjistíme, že délky bez úvodních nul jsou
+  žádná není). Je-li $f_x=0$ ($x=0$), přijmeme právě když $f_y=0$. Je-li $f_x\ne0$ a $f_y=0$, zamítneme. Jinak zjistíme, že délky bez úvodních nul jsou
   $\ell_x=h-f_x$ a $\ell_y=n+1-f_y$, a požadujeme $\ell_y=\ell_x+1$, poslední symbol $y$ je $0$, a pro $i=0,\dots,\ell_x-1$
   platí, že symbol na pozici $f_x+i$ se rovná symbolu na pozici $f_y+i$.
 
@@ -3116,7 +3119,7 @@ Procvičování.
 
 
   "Stavy.".notion $p$ kopíruje $x$ na pásku 2; $q_Z$ vrací hlavu 2 na začátek $x$; $m$ srovnává aktuální blok
-  s $x$; $q_N$ vrací hlavu 2 po neshodě; $k$ dojede hlavou 1 na konec bloku s neshodou.
+  s $x$; $q_N$ vrací hlavu 2 po neshodě; $t$ dojede hlavou 1 na konec bloku s neshodou.
 
 
   .centered:
@@ -3128,29 +3131,29 @@ Procvičování.
       \node[st] (z) at (4.4,0) {$q_Z$};
       \node[st] (m) at (8.8,0) {$m$};
       \node[st] (n) at (8.8,-3.4) {$q_N$};
-      \node[st] (k) at (4.4,-3.4) {$k$};
+      \node[st] (k) at (4.4,-3.4) {$t$};
       \node[stacc] (acc) at (8.8,3) {\qA};
-      \draw[tr] (p) edge[loop above] node[lab]{$(x,\blank)/(x,x),\Rgt,\Rgt$} (p);
+      \draw[tr] (p) edge[loop above] node[lab]{$(\sigma,\blank)/(\sigma,\sigma),\Rgt,\Rgt$} (p);
       \draw[tr] (p) -- node[lab,above]{$(\#,\blank),\Rgt,\Lft$} (z);
-      \draw[tr] (z) edge[loop above] node[lab]{$(\cdot,x),\Stay,\Lft$} (z);
+      \draw[tr] (z) edge[loop above] node[lab]{$(\cdot,\sigma),\Stay,\Lft$} (z);
       \draw[tr] (z) -- node[lab,above]{$(\cdot,\blank),\Stay,\Rgt$} (m);
-      \draw[tr] (m) edge[loop right] node[lab]{$(x,x),\Rgt,\Rgt$} (m);
+      \draw[tr] (m) edge[loop right] node[lab]{$(\sigma,\sigma),\Rgt,\Rgt$} (m);
       \draw[tr] (m) -- node[lab,right]{$(\#,\blank),(\blank,\blank)$} (acc);
       \draw[tr] (m) -- node[lab,right]{jinak: $\Stay,\Lft$} (n);
-      \draw[tr] (n) edge[loop below] node[lab]{$(\cdot,x),\Stay,\Lft$} (n);
+      \draw[tr] (n) edge[loop below] node[lab]{$(\cdot,\sigma),\Stay,\Lft$} (n);
       \draw[tr] (n) -- node[lab,above]{$(\cdot,\blank),\Stay,\Rgt$} (k);
-      \draw[tr] (k) edge[loop below] node[lab]{$(x,\cdot),\Rgt,\Stay$} (k);
+      \draw[tr] (k) edge[loop below] node[lab]{$(\sigma,\cdot),\Rgt,\Stay$} (k);
       \draw[tr] (k) -- node[lab,above left,pos=0.3]{$(\#,\cdot),\Rgt,\Stay$} (m);
-      \node[note,anchor=north west,text width=44mm] at (-1.2,-2.2) {$x\in\{a,b\}$, „$\cdot$“ je libovolný symbol. $k$ na $\blank$ a ostatní nevypsané situace vedou do $\qR$};
+      \node[note,anchor=north west,text width=44mm] at (-1.2,-2.2) {$\sigma\in\{a,b\}$, „$\cdot$“ je libovolný symbol. $t$ na $\blank$ a ostatní nevypsané situace vedou do $\qR$};
 
   Příklad: na $ab\#b\#ab\#a$ se $x=ab$ opíše na pásku 2; blok $b$ se neshodne hned (v $m$ vidí $b$ proti $a$), $q_N$ vrátí
-  hlavu 2, $k$ přejde na $\#$; blok $ab$ se shoduje a $m$ přečte $\#$ proti $\blank$: přijetí.
+  hlavu 2, $t$ přejde na $\#$; blok $ab$ se shoduje a $m$ přečte $\#$ proti $\blank$: přijetí.
 
 
   "Proč stroj rozhoduje $L$.".notion Po opsání je na pásce 2 přesně $x$. V $m$ se blok shoduje s $x$ právě tehdy, když
   všechny symboly sedí a blok skončí ($\#$ nebo $\blank$ na pásce 1) ve chvíli, kdy $x$ skončilo ($\blank$ na pásce 2).
   Při jakékoli jiné situaci (jiný symbol, blok je kratší nebo delší než $x$) je blok různý od $x$ a stroj ho přeskočí.
-  Vyčerpají-li se všechny bloky bez shody, $k$ narazí na $\blank$ a zamítne. Bez znaku $\#$ ($a$) zamítne už $p$.
+  Vyčerpají-li se všechny bloky bez shody, $t$ narazí na $\blank$ a zamítne. Bez znaku $\#$ ($a$) zamítne už $p$.
 
 
   "Odhad času.".notion Opsání a návrat: $\le 2|x|+2$. Každý blok $w_j$: porovnání nejvýše $|w_j|+1$ kroků, návrat hlavy 2
@@ -3255,7 +3258,7 @@ Procvičování.
 
   "Algoritmus.".notion Jedním průchodem ověříme, že vstup obsahuje jen $1$ a $\#$, a spočteme $k$ jako počet $\#$ plus 1.
   Pak pro každé $r=1,\dots,k$ projdeme bloky, čítačem $\ell$ změříme délku každého z nich a čítačem $\mathit{cnt}$ spočteme
-  bloky délky přesně $r$. Zamítneme, pokud $\mathit{cnt}\ne1$ pro nějaké $r$. Jinak přijmeme. Pro jedno $r$ je počet bloků
+  bloky délky přesně $r$. Zamítneme, pokud $\mathit{cnt}\ne1$ pro nějaké $r$. Jinak přijmeme. Pro každé $r$ je počet bloků
   délky $r$ právě 1, a tak mají bloky délky $1,\dots,k$ bez opakování, což je permutace.
 
 
@@ -3425,7 +3428,7 @@ Procvičování.
       \node[note,anchor=north west,text width=40mm] at (-1.2,-2.2) {$x\in\{a,b\}$, $y\in\{a,b,X,\#\}$. Nevypsané situace vedou do $\qR$};
 
   "Proč stroj rozhoduje $L$.".notion V $m_x$ musí být první neoznačený symbol posledního bloku roven $x$, jinak stroj
-  zamítne (blok má jiný symbol, nebo je kratší: $m_x$ vidí $\blank$ nebo $\#$ v původně označeném pásmu). Když $q_0$ narazí
+  zamítne (blok má jiný symbol, nebo je kratší: $m_x$ za jeho označenými symboly vidí $\blank$). Když $q_0$ narazí
   na $\#$, první blok je vyčerpán a $g$ přijme, jen když poslední blok obsahuje už jen $X$ (jinak je delší). Bez $\#$
   stroj zamítne, protože $l_x$ dojde na $\blank$ vlevo od vstupu. Např. $ab\#b\#ab$: dvě kola označí $a$ a $b$ na obou
   koncích, pak $q_0$ přečte $\#$ a $g$ vidí samé $X$, přijetí. $a\#ab$: po prvním kole $X\#Xb$, $q_0$ přečte $\#$ a $g$
@@ -3486,7 +3489,7 @@ Procvičování.
   takže tam je potom nový blok.
 
 
-  "Stavy.".notion $C$ opíše první blok na pásku 2; $Z$ vrací hlavu 2 na začátek; $P$ srovnává nový blok s pásku 2:
+  "Stavy.".notion $C$ opíše první blok na pásku 2; $Z$ vrací hlavu 2 na začátek; $P$ srovnává nový blok s páskou 2:
   symbol proti stejnému symbolu pokračuje; nový symbol proti $\blank$ (předchozí blok skončil) je připsané písmeno, stroj ho
   zapíše a přejde do $A$; $A$ požaduje, aby hned následovalo $\#$ (pak do $Z$) nebo konec vstupu (přijetí). Cokoli jiného
   ($\#$ v $P$, jiný symbol, další písmeno v $A$) vede do $\qR$.
@@ -3961,7 +3964,7 @@ Procvičování.
 
 
   "Algoritmus.".notion Spočteme $\#$ (právě jedno, na pozici $p$), $m=p-1$ a $k=n-p$; zamítneme, když $m>k$. Pro
-  $i=1,\dots,m$ ověříme $x_i=w_i$, tj. symbol na pozici $i$ je roven symbolu na pozici $p+i$, a $x_i=w_{k-m+i}$, tj.
+  $i=1,\dots,m$ ověříme $u_i=w_i$, tj. symbol na pozici $i$ je roven symbolu na pozici $p+i$, a $u_i=w_{k-m+i}$, tj.
   symbol na pozici $i$ je roven symbolu na pozici $n-m+i$.
 
 
@@ -4013,7 +4016,8 @@ Procvičování.
   současně s koncem opisu.
 
 
-  "Odhad času.".notion Pět průchodů po nejvýše $n$ buňkách, celkem $\le 4n+7$ kroků, čas $O(n)$.
+  "Odhad času.".notion Fáze (1) a (2) jsou po nejvýše $n+1$ krocích, fáze (3)–(5) včetně návratů hlavy 2 projedou
+  jen $k=n/3$ buněk, každá nejvýše $k+1$ kroků. Celkem $\le 2n+2+5(k+1)\le 4n+7$ kroků, čas $O(n)$.
 
 
   "Proč stroj rozhoduje $L$.".notion $3\mid n$ ověří fáze (1), pak je $k=n/3$ a fáze (3)–(5) ověřují
@@ -4180,13 +4184,13 @@ Procvičování.
       \draw[tr] (s1) -- node[lab,above]{$(\#,\blank),\Rgt,\Stay$} (k);
       \draw[tr] (k) edge[loop above] node[lab]{$(y,\blank)/(y,y),\Rgt,\Rgt$} (k);
       \draw[tr] (k) -- node[lab,right]{$(\blank,\blank),\Lft,\Lft$} (b);
-      \draw[tr] (b) edge[loop right] node[lab]{$(x,z),\Lft,\Lft$} (b);
+      \draw[tr] (b) edge[loop right] node[lab,align=left]{$(x,y),\Lft,\Lft$\\$(x,\blank),\Lft,\Stay$} (b);
       \draw[tr] (b) -- node[lab,above]{$(\blank,\blank),\Rgt,\Rgt$} (o);
       \draw[tr] (o) edge[loop below] node[lab]{$(1,z),\Rgt,\Rgt$} (o);
       \draw[tr] (o) -- node[lab,above]{$(\#,z),\Rgt,\Stay$} (c);
       \draw[tr] (c) edge[loop left] node[lab]{$(y,y),\Rgt,\Rgt$} (c);
-      \draw[tr] (c) -- node[lab,left]{$(x,\blank)$} (acc);
-      \node[note,anchor=west,text width=52mm] at (5.2,-6.2) {$y\in\{a,b\}$, $x\in\{1,\#,a,b,\blank\}$, $z\in\{a,b,\blank\}$; v $B$ hlava 2 po dosažení $\blank$ stojí a hlava 1 couvá dál; nevypsané situace vedou do $\qR$};
+      \draw[tr] (c) -- node[lab,left]{$(z,\blank)$} (acc);
+      \node[note,anchor=west,text width=52mm] at (5.2,-6.2) {$y\in\{a,b\}$, $x\in\{1,\#,a,b\}$, $z\in\{a,b,\blank\}$; v $B$ hlava 2 po dosažení $\blank$ stojí a hlava 1 couvá dál; nevypsané situace vedou do $\qR$};
 
   Příklad $11\#ababa$: opis $ababa$; po fázi $O$ stojí hlava 1 na $\#$ a hlava 2 na $w_3$; $C$ srovná $w_1w_2w_3$ s
   $w_3w_4w_5=aba$ a hlava 2 vyjede na $\blank$: přijme. Na $11\#abba$ srovná $C$ $w_1=a$ s $w_3=b$ a zamítne.
@@ -4472,23 +4476,26 @@ Procvičování.
   "a) Nedeterministický dvoupáskový stroj v čase $O(n)$".notion
 
 
-  "Myšlenka.".notion Stroj uhodne $d$ s $1\le d<n$ (kandidát na délku $|u|$) a ověří dvě věci: (i) $w_i=w_{i+d}$ pro
-  $1\le i\le n-d$ ($d$ je perioda) a (ii) posledních $d$ písmen $w$ se rovná prvním $d$ písmenům. Celé $w$ opíšeme na pásku 2.
+  "Myšlenka.".notion Stroj uhodne slovo $u$ jako předponu $w_1\dots w_d$ vstupu ($1\le d<n$) a opíše ji na pásku 2.
+  Zbytek vstupu pak čte po písmenech a srovnává s opisem cyklicky jako ve stroji pro $x\#y$, $y=x^j$
+  (úloha .reference:tu-1-52): kdykoli hlava 2 vyjede za konec opisu, vrátí se na jeho začátek. Přijme, když vstup
+  skončí právě v okamžiku, kdy je opis přečten celý.
 
 
-  "Fáze.".notion $K$ opíše $w$ na pásku 2; $BK$ vrátí obě hlavy na začátek; $S$ posune hlavu 1 o $d$ písmen (volba $d$:
-  nedeterministicky přestane posouvat); $C_1$ srovná $w_{d+1}\dots w_n$ s $w_1\dots w_{n-d}$, tím je ověřeno (i);
-  hlava 1 se vrátí na začátek a $C_2$ srovná $w_1\dots w_d$ s dosud nepřečtenými písmeny $w_{n-d+1}\dots w_n$ pásky 2,
-  tím je ověřeno (ii); přijmeme, když tam hlava 2 narazí na $\blank$.
+  "Stavy.".notion $U_0$ opíše první písmeno (tím $d\ge1$); $U$ opisuje další písmena a v kterémkoli kroku, kdy hlava 1
+  stojí na písmenu, smí nedeterministicky přestat (tím $d<n$); $B$ vrací hlavu 2 na začátek opisu (hlava 1 stojí);
+  $C$ srovnává vstup s opisem (pro $y\in\{a,b\}$): $(y,y)$ posune obě hlavy, $(y,\blank)$ znamená dočtenou kopii a přechod do $B$,
+  $(\blank,\blank)$ přijme. Vstup skončený uprostřed kopie ($(\blank,y)$) nebo neshoda vedou do $\qR$.
 
 
-  "Proč stroj rozhoduje $L$.".notion Je-li $w=u^k$, $k\ge2$, volba $d=|u|$ splňuje (i) i (ii). Naopak: (i) znamená, že $d$ je perioda
-  $w$, (ii) znamená, že $w$ má hranici délky $d$, tedy i $n-d$ je perioda. Protože $d+(n-d)-\gcd(d,n)\le n$, plyne z věty
-  Fine–Wilfa, že $g=\gcd(d,n)$ je perioda $w$. Pak $g\mid n$, $g\le d<n$ a $w=(w_1\dots w_g)^{n/g}$ s $n/g\ge2$, tedy $w\in L$.
+  "Proč stroj rozhoduje $L$.".notion Je-li $w=u^k$, $k\ge2$, větev s $d=|u|$ srovná zbytek $u^{k-1}$ s opisem
+  po celých kopiích a přijme. Naopak přijímající větev ověřila, že zbytek $w_{d+1}\dots w_n$ je složen z celých
+  kopií $u=w_1\dots w_d$, a protože hlava 1 stála po opisu na písmenu, je aspoň jedna kopie; tedy $w=u^k$ s $k\ge2$.
+  Na $abab$ přijme větev $d=2$; na $aba$ větev $d=1$ narazí na $(b,a)$ a větev $d=2$ skončí uprostřed kopie.
 
 
-  "Odhad času.".notion Opis $\le n$, návrat $\le n$, posun $\le n$, $C_1$ a návrat a $C_2$ jsou po $\le n$ krocích,
-  celkem $\le 5n+4$ na každé větvi, čas $O(n)$.
+  "Odhad času.".notion Opis má $d$ kroků. Při srovnání se hlava 1 posune o každé písmeno jednou a každý návrat hlavy 2
+  o $d$ buněk se zaplatí $d$ právě přečtenými písmeny. Každá větev má nejvýše $4n$ kroků, čas $O(n)$.
 
 
   "b) Logaritmický pracovní prostor".notion
@@ -4841,7 +4848,7 @@ Procvičování.
 
   "Správnost.".notion Přijímající větev uhodla začátek $s$ a v $q_0,q_1$ porovnala všech $|x|$ písmen kopie s $y_{s+1}\dots$
   s nejvýše jednou neshodou; $q_t$ vynucuje tvar $x\#y$. Naopak pro podslovo s nejvýše jednou neshodou ho příslušná
-  větev najde. Na $ab\#bba$: začátek u druhého $b$ dá neshodu $(b,a)$ a shodu $(b,b)$, přijme. Pro $x=\varepsilon$
+  větev najde. Na $ab\#bba$: začátek na prvním $b$ (podslovo $bb$) dá neshodu $(b,a)$ a shodu $(b,b)$, přijme. Pro $x=\varepsilon$
   je kopie prázdná a přijmeme hned.
 
 
@@ -4917,11 +4924,11 @@ Procvičování.
 
 
   "Algoritmus.".notion Spočteme $k$, $|x|$, $|y|$ a ověříme tvar. Pro každou dvojici začátků $(s,t)$,
-  $0\le s\le|x|-k$, $0\le t\le|y|-k$, porovnáme pro $u=1,\dots,k$ písmeno $x_{s+u}$ s $y_{t+u}$ (pozice
+  $0\le s\le|x|-k$, $0\le t\le|y|-k$, porovnáme pro $r=1,\dots,k$ písmeno $x_{s+r}$ s $y_{t+r}$ (pozice
   ve vstupu vypočteme z čítačů). Při úplné shodě přijmeme.
 
 
-  "Prostor.".notion Čítače $k,s,t,u$ mají $O(\log n)$ bitů.
+  "Prostor.".notion Čítače $k,s,t,r$ mají $O(\log n)$ bitů.
 
 
 .Exercise:
@@ -5139,7 +5146,8 @@ Procvičování.
   ze samých jedniček existuje taková větev. Na $10\#01$ uhodne $c=1$ a v druhém řádku vidí $0$.
 
 
-  "Délka větví.".notion Každý řádek: jedno projetí hlavou 1 a jeden návrat hlavy 2 o $c-1\le n$ buněk, dohromady $O(n)$.
+  "Délka větví.".notion Každý řádek délky $\ell$: jedno projetí hlavou 1 a jeden návrat hlavy 2 o $c-1<\ell$ buněk,
+  tedy $O(\ell)$ kroků. Součet délek řádků je nejvýše $n$, dohromady $O(n)$.
 
 
   "b) Logaritmický pracovní prostor".notion
