@@ -1365,6 +1365,50 @@
   makro: []
   text: ['[Pp]odposloupnost\w*']
 
+- id: pojem-disjoint-paths
+  title: 'Problém $\prob{Disjoint Paths}$ (vrcholově disjunktní cesty)'
+  body: |
+    **Vstup:** graf $G$ a dvojice navzájem různých vrcholů $(s_1,t_1),\dots,(s_p,t_p)$.
+
+    **Otázka:** existují po dvou vrcholově disjunktní cesty, $i$-tá z $s_i$ do $t_i$?
+  odkaz: typ-4-12
+  prob: [Disjoint Paths]
+  makro: []
+  text: []
+
+- id: pojem-rozsireni-predbarveni
+  title: 'Problém $\prob{Rozšíření předbarvení}$'
+  body: |
+    **Vstup:** graf $G$, číslo $k$ a předbarvení $p$ části vrcholů barvami $1,\dots,k$.
+
+    **Otázka:** lze $p$ rozšířit na vlastní obarvení celého grafu $k$ barvami?
+  odkaz: typ-4-10
+  prob: [Rozšíření předbarvení]
+  makro: []
+  text: []
+
+- id: pojem-max-leaf-spanning-tree
+  title: 'Problém $\prob{Max Leaf Spanning Tree}$ (kostra s mnoha listy)'
+  body: |
+    **Vstup:** souvislý graf $H$ a číslo $k$.
+
+    **Otázka:** má $H$ kostru s aspoň $k$ listy?
+  odkaz: typ-4-11
+  prob: [Max Leaf Spanning Tree]
+  makro: []
+  text: []
+
+- id: pojem-rozmenovani
+  title: 'Problém $\prob{Rozměňování}$ (mince bez omezení počtu)'
+  body: |
+    **Vstup:** kladná celá čísla $a_1,\dots,a_n$ (hodnoty mincí) a částka $T$, binárně.
+
+    **Otázka:** lze zaplatit přesně $T$, je-li mincí každé hodnoty neomezeně, tj. existují $c_i\ge0$ se $\sum c_ia_i=T$?
+  odkaz: typ-4-13
+  prob: [Rozměňování]
+  makro: []
+  text: []
+
 - id: pojem-weighted-is
   title: 'Problém $\prob{Weighted IS}$ (vážená nezávislá množina)'
   body: |

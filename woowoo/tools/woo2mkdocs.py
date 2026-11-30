@@ -1019,8 +1019,9 @@ def write_site(chapters):
     (DOCS / "procvicovani" / "index.md").write_text(
         "# Procvičování\n\n"
         "Úlohy k zápočtovému testu ze všech částí skript (typové úlohy, ukázkový test, cvičení, úlohy navíc a sbírka) "
-        "podle čtyř typů úloh testu. Vyfiltruj si, co chceš procvičit, a procházej úlohy jednu po druhé. "
-        "U každé si můžeš označit, že je hotová, a napsat poznámku.\n\n"
+        "podle čtyř typů úloh testu a podle obtížnosti (střední = úroveň ukázkového testu). Vyfiltruj si, co chceš "
+        "procvičit, a procházej úlohy jednu po druhé. U každé si můžeš označit, že je splněná, napsat poznámku "
+        "a zařadit ji do vlastních skupin (třeba „zopakovat“ nebo „nechápu“).\n\n"
         '<div id="quiz-app"><p>Načítám úlohy…</p></div>\n'
         '<script src="../javascripts/quiz-data.js"></script>\n', encoding="utf-8")
     for g, chs in groups:

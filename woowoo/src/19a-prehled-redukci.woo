@@ -1327,3 +1327,35 @@ s voláním orákula (oddíl .reference:ch-graf-redukce-s-orakulem-a-vycisliteln
     ke každé hraně $uv$ nový vrchol $w_{uv}$ spojený s $u$ i $v$, $k$ beze změny
 
     B 4.9
+
+  .row:
+
+    "$\prob{3-SAT}\redp\prob{Rozšíření předbarvení}$"#red-typ-4-10
+
+    barvy = literály, povolené barvy vynucené předbarvenými listy; graf je bipartitní
+
+    B 4.10
+
+  .row:
+
+    "$\prob{Vertex Cover}\redp\prob{Max Leaf Spanning Tree}$"#red-typ-4-11
+
+    $V$ doplnit na kliku, za každou hranu $uv$ vrchol $w_{uv}$; přes souvislou dominující množinu
+
+    B 4.11
+
+  .row:
+
+    "$\prob{3-SAT}\redp\prob{Disjoint Paths}$"#red-typ-4-12
+
+    dvojice terminálů za proměnnou se dvěma řetězci výskytů, dvojice za klauzuli napojená na své literály
+
+    B 4.12
+
+  .row:
+
+    "$\prob{X3C}\redp\prob{Rozměňování}$"#red-typ-4-13
+
+    číslice za prvek v základu $q+1$ a počítací číslice, která zakáže přenosy
+
+    B 4.13

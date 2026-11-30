@@ -99,6 +99,8 @@ def title_of(div):
 def main():
     site = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "skripta" / "html")
     un = un_types()
+    lv_file = ROOT / "src" / "obtiznost.json"     # štítek úlohy -> L / S / T (S = úroveň ukázkového testu)
+    levels = json.loads(lv_file.read_text(encoding="utf-8")) if lv_file.exists() else {}
     items = []
     for page in sorted(site.glob("*/*.html")):
         s = page.read_text(encoding="utf-8")
@@ -131,6 +133,7 @@ def main():
             items.append({
                 "id": lab, "type": t, "source": src, "title": title_of(div),
                 "url": f"../{page.parent.name}/{page.name}#{lab}",
+                "level": levels.get(lab, ""),
                 "snippet": snippet(body),
                 "task": fix_links(body, page),
                 "solution": fix_links("".join(sols), page),
@@ -147,7 +150,8 @@ def main():
                    + json.dumps(TYPES, ensure_ascii=False) + ";\nwindow.QUIZ_DATA = "
                    + json.dumps(items, ensure_ascii=False) + ";\n", encoding="utf-8")
     counts = {t: sum(1 for i in items if i["type"] == t) for t in TYPES}
-    print(f"quiz: úloh {len(items)} " + ", ".join(f"typ {t}: {c}" for t, c in counts.items()))
+    print(f"quiz: úloh {len(items)} " + ", ".join(f"typ {t}: {c}" for t, c in counts.items())
+          + f"; bez obtížnosti {sum(1 for i in items if not i['level'])}")
 
 
 if __name__ == "__main__":

@@ -143,7 +143,7 @@ v oddílu .reference:ch-test-postup-np.
 
       je formule v KNF se třemi literály v každé klauzuli splnitelná?
 
-      4.1, 4.6
+      4.1, 4.6, 4.10, 4.12
 
     .row:
 
@@ -167,7 +167,7 @@ v oddílu .reference:ch-test-postup-np.
 
       nejvýše $k$ vrcholů, které zasáhnou každou hranu?
 
-      4.4, 4.8, 4.9
+      4.4, 4.8, 4.9, 4.11
 
     .row:
 
@@ -199,7 +199,7 @@ v oddílu .reference:ch-test-postup-np.
 
       lze z trojic vybrat $k$ tak, aby pokryly $3k$ prvků každý právě jednou?
 
-      ~
+      4.13
 
 
   "Jak najít redukci ve čtyřech krocích".notion "(nad rámec přednášky)".emphasize – návod, jak k redukci dojít;
@@ -430,6 +430,46 @@ v oddílu .reference:ch-test-postup-np.
 
       vrchol $w_{uv}$ udělá z hrany trojúhelník
 
+    .row:
+
+      "4.10"#typ-4-10 rozšíření předbarvení (těžší)
+
+      $\prob{3-SAT}$
+
+      díly ze SATu
+
+      barvy = literály, seznam barev nahradí předbarvené listy
+
+    .row:
+
+      "4.11"#typ-4-11 kostra s mnoha listy (těžší)
+
+      $\prob{VC}$
+
+      dvě redukce za sebou
+
+      klika na $V$ a $w_{uv}$ za hranu; vnitřní vrcholy kostry = souvislá dominující množina
+
+    .row:
+
+      "4.12"#typ-4-12 disjunktní cesty (těžší)
+
+      $\prob{3-SAT}$
+
+      díly ze SATu
+
+      dvojice za proměnnou se dvěma řetězci výskytů, dvojice za klauzuli
+
+    .row:
+
+      "4.13"#typ-4-13 rozměňování (těžší)
+
+      $\prob{X3C}$
+
+      číslice za prvek
+
+      číslice za prvek a počítací číslice, která zakáže přenosy
+
 
   "Nejčastější chyby".notion (podrobně u postupu .reference:ch-test-postup-np): opačný směr ($Q\redp\prob{SAT}$
   o těžkosti $Q$ nic neříká); chybí ($\Leftarrow$) nebo normalizace; exponenciální konstrukce nebo konstrukce,
@@ -438,8 +478,9 @@ v oddílu .reference:ch-test-postup-np.
 
 
   "Doporučené pořadí".notion (od nejlehčí): 4.2 $\to$ 4.5 $\to$ 4.8 $\to$ 4.9 (listy a trojúhelníky) $\to$ 4.7
-  $\to$ 4.3 (čísla) $\to$ 4.1 $\to$ 4.4 $\to$ 4.6 (z 3-SAT a rozdělení vrcholu); nakonec úloha 4 ukázkového testu
-  ("jádro grafu"#ut-4).
+  $\to$ 4.3 (čísla) $\to$ 4.1 $\to$ 4.4 $\to$ 4.6 (z 3-SAT a rozdělení vrcholu); pak úloha 4 ukázkového testu
+  ("jádro grafu"#ut-4). Nad úroveň testu (těžší, na trénink): 4.11 (dvě redukce za sebou) $\to$ 4.13 (číslice
+  a přenosy) $\to$ 4.10 (barvy jako literály) $\to$ 4.12 (disjunktní cesty).
 
 
   "Za plné body".notion (šablona, kterou mají všechna řešení níže; hlavička redukce viz oddíl
@@ -1622,3 +1663,602 @@ v oddílu .reference:ch-test-postup-np.
   tady stačí, že nemá trojúhelník. Z bodu 4 dokonce plyne, že $G'-S$ je bipartitní (části $V\setminus C$
   a $W$), takže tatáž redukce dokazuje NP-těžkost i problému „odebrat nejvýše $k$ vrcholů, aby zbyl
   bipartitní graf“ "(nad rámec přednášky)".emphasize.
+
+
+.Exercise:
+  title: 'Typová úloha 4.10 [12 bodů]'
+  label: typ-4-10
+
+  "Rozšíření předbarvení.".notion Je dán neorientovaný graf $G=(V,E)$, číslo $k$, množina $P\subseteq V$
+  a "předbarvení".emphasize $p\colon P\to\{1,\dots,k\}$, při kterém mají sousední vrcholy z $P$ různé barvy.
+
+
+  Problém $\prob{Rozšíření předbarvení}$: lze $p$ rozšířit na obarvení celého grafu $k$ barvami, tj. obarvit
+  i vrcholy mimo $P$ tak, aby každé dva sousední vrcholy měly různé barvy a vrcholy z $P$ si barvu podle $p$
+  ponechaly?
+
+
+  Například cestu $u,v,w$ s $k=2$ a předbarvením $p(u)=1$, $p(w)=2$ rozšířit nelze ($v$ nesmí mít barvu 1
+  ani 2), s $p(u)=p(w)=1$ ano ($v$ dostane 2).
+
+
+  Dokažte, že problém je NP-úplný, i když je graf $G$ "bipartitní".emphasize. (Bez předbarvení je bipartitní
+  graf obarvitelný dvěma barvami vždy.) "Nápověda: převádějte z problému 3-SAT; barvy ať jsou literály.".emphasize
+  "Nejdřív si představte, že každý vrchol má seznam povolených barev,".emphasize
+  "a seznam pak nahraďte předbarvenými sousedy.".emphasize
+
+
+.Solution:
+  label: red-typ-4-10
+
+  "Redukce:".notion $\prob{3-SAT} \redp \prob{Rozšíření předbarvení}$, formule $\Phi$ ($n$ proměnných,
+  $m$ klauzulí) $\mapsto$ bipartitní graf $G_\Phi$ s $k=2n$ barvami $x_1,\lnot x_1,\dots,x_n,\lnot x_n$,
+  vrcholem $a_i$ za proměnnou, vrcholem $c_j$ za klauzuli a předbarvenými listy, které zakážou nežádoucí barvy.
+
+
+  "1. Problém je v $\NP$.".notion Certifikát je barva každého vrcholu mimo $P$ (čísla $1,\dots,k$, každé
+  zapsané $O(\log k)$ bity). Ověříme, že barvy jsou v rozsahu, že vrcholy z $P$ mají barvu podle $p$
+  a že žádná hrana nemá konce stejné barvy. Čas $O(|V|+|E|)$ operací s čísly délky $O(\log k)$.
+
+
+  "2. Konstrukce.".notion Nechť $\Phi=C_1\land\dots\land C_m$ nad $x_1,\dots,x_n$ a $L(C_j)$ je množina literálů
+  klauzule $C_j$. Barev je $k=2n$ a pojmenujeme je literály: $x_1,\lnot x_1,\dots,x_n,\lnot x_n$.
+
+  .itemize:
+
+    .item:
+
+      "Vrchol proměnné".notion $a_i$ ($i=1,\dots,n$) má mít barvu $x_i$, nebo $\lnot x_i$. Barva $a_i$ bude
+      "nepravdivý".emphasize literál proměnné $x_i$.
+
+    .item:
+
+      "Vrchol klauzule".notion $c_j$ ($j=1,\dots,m$) má mít barvu z $L(C_j)$. Barva $c_j$ bude pravdivý literál
+      klauzule.
+
+    .item:
+
+      "Hrany:".notion $\{a_i,c_j\}$, právě když klauzule $C_j$ obsahuje $x_i$ nebo $\lnot x_i$.
+
+    .item:
+
+      "Seznamy předbarvením:".notion pro každou barvu $\gamma\notin\{x_i,\lnot x_i\}$ přidáme nový list
+      sousedící jen s $a_i$ a předbarvený barvou $\gamma$ ($2n-2$ listů u $a_i$); pro každou barvu
+      $\gamma\notin L(C_j)$ přidáme nový list sousedící jen s $c_j$, předbarvený $\gamma$. Množina $P$ jsou
+      právě tyto listy.
+
+  Graf je bipartitní: jedna část jsou vrcholy $a_i$ a listy vrcholů $c_j$, druhá vrcholy $c_j$ a listy vrcholů
+  $a_i$; každá hrana vede mezi částmi. Předbarvení je přípustné, protože žádné dva listy nesousedí.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17d-np-tezkost-12
+      options: 'x=1cm,y=1cm'
+
+      \tikzset{pl/.style={rectangle,rounded corners=1pt,draw=black!50,fill=black!8,font=\scriptsize,inner sep=1.5pt,minimum height=4.2mm,minimum width=6.5mm}}
+      \tikzset{barva/.style={font=\scriptsize\bfseries,text=acc!70!black}}
+      \node[vsel] (a1) at (0,2) {$a_1$}; \node[vsel] (a2) at (3.2,2) {$a_2$}; \node[vsel] (a3) at (6.4,2) {$a_3$};
+      \node[vsel] (c1) at (1.6,0) {$c_1$}; \node[vsel] (c2) at (4.8,0) {$c_2$};
+      \foreach \a in {a1,a2,a3} \foreach \c in {c1,c2} \draw[e] (\a)--(\c);
+      \foreach \x/\t [count=\i] in {-1.1/$x_2$,-0.37/$\lnot x_2$,0.37/$x_3$,1.1/$\lnot x_3$} {\node[pl] (p\i) at (\x,3.3) {\t}; \draw[efaint,draw=black!45] (p\i)--(a1);}
+      \foreach \x/\t [count=\i] in {2.1/$x_1$,2.83/$\lnot x_1$,3.57/$x_3$,4.3/$\lnot x_3$} {\node[pl] (q\i) at (\x,3.3) {\t}; \draw[efaint,draw=black!45] (q\i)--(a2);}
+      \foreach \x/\t [count=\i] in {5.3/$x_1$,6.03/$\lnot x_1$,6.77/$x_2$,7.5/$\lnot x_2$} {\node[pl] (r\i) at (\x,3.3) {\t}; \draw[efaint,draw=black!45] (r\i)--(a3);}
+      \foreach \x/\t [count=\i] in {0.85/$\lnot x_1$,1.6/$x_2$,2.35/$\lnot x_3$} {\node[pl] (s\i) at (\x,-1.3) {\t}; \draw[efaint,draw=black!45] (s\i)--(c1);}
+      \foreach \x/\t [count=\i] in {4.05/$x_1$,4.8/$\lnot x_2$,5.55/$\lnot x_3$} {\node[pl] (t\i) at (\x,-1.3) {\t}; \draw[efaint,draw=black!45] (t\i)--(c2);}
+      \node[barva,anchor=east] at (-0.38,2) {$\lnot x_1$};
+      \node[barva,anchor=west] at (3.58,2) {$\lnot x_2$};
+      \node[barva,anchor=west] at (6.78,2) {$x_3$};
+      \node[barva,anchor=east] at (1.22,0) {$x_1$};
+      \node[barva,anchor=west] at (5.18,0) {$x_2$};
+      \node[font=\scriptsize,defc,anchor=west] at (-1.4,-2.1) {$C_1=(x_1\lor\lnot x_2\lor x_3)$};
+      \node[font=\scriptsize,thmc,anchor=west] at (3.3,-2.1) {$C_2=(\lnot x_1\lor x_2\lor x_3)$};
+
+
+  Obrázek: $\Phi=(x_1\lor\lnot x_2\lor x_3)\land(\lnot x_1\lor x_2\lor x_3)$, $k=6$. Šedé obdélníky jsou
+  předbarvené listy (napsaná je jejich barva): $a_1$ nesmí dostat žádnou barvu proměnných $x_2,x_3$, $c_1$
+  žádnou barvu mimo $\{x_1,\lnot x_2,x_3\}$. Graf má $3+2+12+6=23$ vrcholů a $6+18=24$ hran. Zeleně rozšíření
+  pro ohodnocení $x_1=1$, $x_2=1$, $x_3=0$: vrcholy proměnných nesou nepravdivé literály $\lnot x_1$, $\lnot x_2$,
+  $x_3$, vrcholy klauzulí pravdivé literály $x_1\in C_1$ a $x_2\in C_2$.
+
+
+  "3. Polynomialita.".notion $G_\Phi$ má $n+m$ vrcholů proměnných a klauzulí, $n(2n-2)+\sum_j(2n-|L(C_j)|)\le2n^2+2nm$
+  listů a nejvýše $3m$ hran mezi $a_i$ a $c_j$; číslo $k=2n$ zapíšeme binárně. Vše sestrojíme v čase
+  $O(n^2+nm)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\alpha$ splňuje $\Phi$. Vrchol $a_i$ obarvíme literálem proměnné $x_i$,
+  který je při $\alpha$ nepravdivý, a vrchol $c_j$ některým pravdivým literálem $\ell\in L(C_j)$ (existuje, $C_j$ je
+  splněná). Kontrola hran:
+
+  .itemize:
+
+    .item:
+
+      list u $a_i$ má barvu mimo $\{x_i,\lnot x_i\}$, list u $c_j$ barvu mimo $L(C_j)$ – obě různé od barvy
+      souseda;
+
+    .item:
+
+      hrana $\{a_i,c_j\}$: je-li $\ell$ literál jiné proměnné než $x_i$, liší se od barvy $a_i$ triviálně; je-li
+      $\ell\in\{x_i,\lnot x_i\}$, je $\ell$ pravdivý a $a_i$ má nepravdivý literál $x_i$, tedy jinou barvu.
+
+  Je to rozšíření předbarvení na vlastní obarvení $k$ barvami.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $q$ je rozšíření předbarvení. Vrchol $a_i$ sousedí s listy všech barev kromě
+  $x_i$ a $\lnot x_i$, takže $q(a_i)\in\{x_i,\lnot x_i\}$. Definujme $\alpha$ tak, aby literál $q(a_i)$ byl
+  nepravdivý: $\alpha(x_i)=1\iff q(a_i)=\lnot x_i$. Stejně $q(c_j)\in L(C_j)$; označme $\ell=q(c_j)$ a $x_r$ jeho
+  proměnnou. Klauzule $C_j$ obsahuje $x_r$ nebo $\lnot x_r$, takže $c_j$ sousedí s $a_r$, a proto
+  $\ell\ne q(a_r)$. Z dvojice $\{x_r,\lnot x_r\}$ je $q(a_r)$ ten nepravdivý literál, takže $\ell$ je pravdivý
+  a $C_j$ je splněná. Ohodnocení $\alpha$ splňuje $\Phi$.
+
+
+  "6. Závěr.".notion $\prob{3-SAT}$ je NP-úplný a $\prob{3-SAT}\redp\prob{Rozšíření předbarvení}$, přičemž
+  výstupní graf je vždy bipartitní. Problém je tedy NP-těžký i na bipartitních grafech a podle bodu 1 NP-úplný.
+
+
+  "Proč to funguje (dva triky).".notion (1) Barvy nejsou čísla, ale literály, takže jediná hrana $\{a_i,c_j\}$
+  zakáže klauzuli přesně ten literál, který proměnná prohlásila za nepravdivý; literály jiných proměnných
+  nekolidují. (2) Seznam povolených barev se do zadání vejde jen přes předbarvené sousedy: list s barvou $\gamma$
+  zakáže sousedovi barvu $\gamma$. Těžkost tedy nepřináší struktura grafu (bipartitní graf je snadný), ale
+  předbarvení. Je známo, že problém zůstane NP-úplný na bipartitních grafech i pro pevné $k=3$; tam už barvy
+  literály být nemohou a důkaz je složitější "(nad rámec přednášky)".emphasize.
+
+
+.Exercise:
+  title: 'Typová úloha 4.11 [12 bodů]'
+  label: typ-4-11
+
+  "Kostra s mnoha listy.".notion Je dán souvislý neorientovaný graf $H$ a číslo $k$. List kostry je vrchol,
+  který má v kostře stupeň 1.
+
+
+  Problém $\prob{Max Leaf Spanning Tree}$: má $H$ kostru s aspoň $k$ listy?
+
+
+  Například hvězda $K_{1,4}$ má kostru se 4 listy (sebe), kdežto kružnice na 5 vrcholech má každou kostru cestou,
+  tedy se 2 listy.
+
+
+  Dokažte, že problém je NP-úplný. "Nápověda:".emphasize množina $D$ je "souvislá dominující".notion, když každý vrchol
+  mimo $D$ má souseda v $D$ a podgraf indukovaný $D$ je souvislý. (a) Ukažte, že pro souvislý graf $H$
+  s $N\ge3$ vrcholy a $c\ge1$ má $H$ kostru s aspoň $N-c$ listy, právě když má souvislou dominující množinu
+  velikosti nejvýše $c$. (b) Převádějte z problému Vrcholové pokrytí: vrcholy grafu spojte do kliky a za
+  každou hranu přidejte nový vrchol.
+
+
+.Solution:
+  label: red-typ-4-11
+
+  "Redukce:".notion $\prob{Vertex Cover} \redp \prob{Max Leaf Spanning Tree}$, instance $(G,c)$ $\mapsto$
+  $(G',\ k=n+m-c)$, kde $G'$ vznikne z $G$ doplněním $V$ na kliku a přidáním vrcholu $w_{uv}$ spojeného s $u$
+  a $v$ za každou hranu $\{u,v\}$. Uvnitř redukce vystupuje "souvislá dominující množina".emphasize
+  (connected dominating set, CDS).
+
+
+  "1. Problém je v $\NP$.".notion Certifikát je množina $N-1$ hran grafu $H$ ($N=|V(H)|$). Ověříme, že jsou to
+  hrany $H$ a že tvoří souvislý graf na všech vrcholech (prohledáním; souvislý graf s $N-1$ hranami je strom),
+  spočítáme stupně a počet vrcholů stupně 1 porovnáme s $k$. Čas $O(N+|E(H)|)$.
+
+
+  "2. Lemma (a): listy kostry a souvislá dominující množina.".notion Nechť $H$ je souvislý, $N\ge3$, $c\ge1$.
+
+  .itemize:
+
+    .item:
+
+      ($\Rightarrow$) Nechť kostra $T$ má množinu listů $L$, $|L|\ge N-c$, a $D=V(H)\setminus L$ jsou její vnitřní
+      vrcholy, $|D|\le c$. Protože $N\ge3$, strom $T$ není jediná hrana, má vnitřní vrchol a soused každého listu
+      je vnitřní (dva listy spojené hranou by tvořily celý strom). Takže $D$ dominuje. Odebráním listů ze stromu
+      zbude strom, tedy $T-L$ je souvislý podgraf na $D$ a $D$ je souvislá v $H$.
+
+    .item:
+
+      ($\Leftarrow$) Nechť $D$ je souvislá dominující množina, $|D|\le c$ ($D\ne\emptyset$, jinak by nic
+      nedominovala). Vezmeme kostru $T_D$ podgrafu indukovaného $D$ a každý vrchol $v\notin D$ připojíme hranou
+      k jednomu jeho sousedovi v $D$. Vznikne kostra $H$, v níž je každý vrchol mimo $D$ list, tedy má aspoň
+      $N-|D|\ge N-c$ listů.
+
+
+  "3. Konstrukce.".notion Je dán graf $G=(V,E)$ s $n$ vrcholy a $m$ hranami a číslo $c$. Je-li $m=0$, odpověď je
+  $\ANO$ (prázdné pokrytí) a vypíšeme pevnou $\ANO$-instanci, např. cestu na třech vrcholech s $k=2$. Jinak
+  sestrojíme $G'$:
+
+  .itemize:
+
+    .item:
+
+      vrcholy $V\cup W$, kde $W=\{w_{uv}\mid\{u,v\}\in E\}$, celkem $N=n+m$;
+
+    .item:
+
+      hrany: všechny dvojice vrcholů z $V$ (klika $K_n$; původní hrany $E$ jsou mezi nimi) a $\{u,w_{uv}\}$,
+      $\{v,w_{uv}\}$ pro každou hranu $\{u,v\}\in E$;
+
+    .item:
+
+      $k=N-c=n+m-c$.
+
+  Graf $G'$ je souvislý (klika na $V$ a každý $w_{uv}$ visí na $u$) a $N\ge3$ (jedna hrana dává $n\ge2$, $m\ge1$).
+
+
+  "4. Lemma (b): $G$ má vrcholové pokrytí velikosti $\le c$, právě když $G'$ má souvislou dominující množinu".notion
+  "velikosti $\le c$.".notion
+
+  .itemize:
+
+    .item:
+
+      ($\Rightarrow$) Nechť $C$ je vrcholové pokrytí, $|C|\le c$; $C\ne\emptyset$, protože $m\ge1$. Položme
+      $D=C$. Množina je souvislá, protože $V$ je v $G'$ klika. Vrchol $v\in V\setminus C$ sousedí se všemi vrcholy
+      $V$, tedy i s nějakým z $C$. Vrchol $w_{uv}$ sousedí s $u$ a $v$, z nichž aspoň jeden je v $C$.
+
+    .item:
+
+      ($\Leftarrow$) Nechť $D$ je souvislá dominující množina v $G'$, $|D|\le c$. "Normalizace:".notion každý
+      $w_{uv}\in D$ nahradíme vrcholem $u$. Velikost nevzroste. Dominance zůstane: $w_{uv}$ dominoval jen
+      $w_{uv}$, $u$, $v$ a vrchol $u$ sousedí s $w_{uv}$ i s $v$ (klika). Výsledná množina $D'\subseteq V$ je
+      neprázdná a souvislá, protože $V$ je klika. Každý $w_{uv}\notin D'$ musí mít souseda v $D'$ a jeho jedinými
+      sousedy jsou $u,v$, takže $D'$ obsahuje $u$ nebo $v$: $D'$ je vrcholové pokrytí $G$ velikosti $\le c$.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17d-np-tezkost-13
+      options: 'x=1.5cm,y=1.5cm'
+
+      \tikzset{vw/.style={circle,draw=black!80,fill=intc!45,thick,minimum size=3mm,inner sep=0pt}}
+      \tikzset{eklika/.style={draw=acc!80!black,line width=2pt,dash pattern=on 4pt off 2pt}}
+      \node[vsel] (a) at (1.0,3) {$a$}; \node[vsel] (b) at (0.5,2) {$b$}; \node[v] (c) at (1.5,2) {$c$};
+      \node[vsel] (d) at (2.6,2) {$d$}; \node[vsel] (e) at (3.1,3) {$e$}; \node[v] (f) at (3.6,2) {$f$};
+      \node[v] (g) at (1.0,1) {$g$}; \node[vsel] (h) at (3.1,1) {$h$};
+      \foreach \u/\v/\p in {a/b/{(0.45,2.65)},a/c/{(1.55,2.65)},b/c/{(1.0,1.62)},c/d/{(2.05,2.38)},d/e/{(2.55,2.65)},
+        e/f/{(3.65,2.65)},d/f/{(3.1,1.62)},b/g/{(0.45,1.35)},g/h/{(2.05,0.62)},h/f/{(3.65,1.35)}}
+        {\node[vw] (w\u\v) at \p {}; \draw[efaint] (w\u\v)--(\u) (w\u\v)--(\v);}
+      \draw[efaint] (b)--(c) (c)--(d) (e)--(f) (g)--(h) (h)--(f);
+      \draw[esel] (a)--(b) (d)--(e) (a)--(c) (d)--(f) (b)--(g);
+      \draw[eklika] (a) to[bend left=35] (e);
+      \draw[eklika] (d) to[bend right=30] (h);
+      \draw[esel] (a)--(wab) (a)--(wac) (b)--(wbc) (d)--(wcd) (d)--(wde) (d)--(wdf) (e)--(wef) (b)--(wbg) (h)--(wgh) (h)--(whf);
+      \node[font=\small,align=center] at (2.05,0.15) {$G'$ (klika na $V$ jen zčásti):\\ kostra se $13=18-5$ listy};
+
+
+  Obrázek: $G'$ pro vzorový graf ($N=8+10=18$ vrcholů, $\binom82+2\cdot10=48$ hran). Z 28 hran kliky jsou
+  nakresleny jen hrany $G$ (šedě) a dvě hrany kliky, které leží v kostře (zeleně čárkovaně: $\{a,e\}$, $\{d,h\}$).
+  Vrcholové pokrytí $C=\{a,b,d,e,h\}$ (zeleně) je souvislá dominující množina; kostra z bodu 2 spojí $C$ hranami
+  $\{a,b\}$, $\{a,e\}$, $\{d,e\}$, $\{d,h\}$ a připojí $c$, $f$, $g$ a všech deset vrcholů $w_{uv}$ jako listy.
+  Má $3+10=13=N-\tau(G)$ listů. Hrubou silou: nejmenší souvislá dominující množina $G'$ má 5 vrcholů, takže
+  víc listů kostra $G'$ mít nemůže.
+
+
+  "5. Polynomialita.".notion $G'$ má $n+m$ vrcholů a $\binom n2+2m$ hran, sestrojíme ho v čase $O(n^2+m)$; číslo
+  $k=n+m-c$ spočítáme odečtením. (Je-li $c\ge N$, je $k\le0$ a obě instance jsou $\ANO$; nic zvláštního řešit
+  nemusíme.)
+
+
+  "6. Korektnost.".notion Pro $m\ge1$ je $G'$ souvislý s $N\ge3$. Pro $c\ge1$ podle lemmat (b) a (a):
+  $G$ má vrcholové pokrytí velikosti $\le c$ $\iff$ $G'$ má souvislou dominující množinu velikosti $\le c$
+  $\iff$ $G'$ má kostru s aspoň $N-c=k$ listy. Pro $c=0$ je $G$ (s hranou) $\NE$-instance a $G'$ také: kostra
+  s $N$ listy neexistuje, protože strom na $N\ge3$ vrcholech má vnitřní vrchol.
+
+
+  "7. Závěr.".notion $\prob{Vertex Cover}$ je NP-úplný a $\prob{Vertex Cover}\redp\prob{Max Leaf Spanning Tree}$,
+  tedy problém je NP-těžký; s bodem 1 NP-úplný. Mimochodem jsme dokázali i NP-úplnost problému „má graf souvislou
+  dominující množinu velikosti nejvýše $c$?“ (lemma (b)).
+
+
+  "Proč klika.".notion Bez kliky by množina $C$ nemusela být souvislá: ve vzorovém grafu pokrytí
+  $\{a,b,d,e,h\}$ indukuje jen hrany $\{a,b\}$ a $\{d,e\}$. Klika zajistí souvislost zadarmo a současně to, že
+  každý vrchol $V$ je dominovaný, jakmile je $D$ neprázdná. Celou práci tedy dělají vrcholy $w_{uv}$, stejně
+  jako v "typové úloze 4.9"#typ-4-9 a u "$\prob{Dominating Set}$"#cv-3-6. Příbuzná je
+  "typová úloha 4.2"#typ-4-2 s kostrou omezeného stupně: tam se chce listů "málo".emphasize (kostra se stupni
+  nejvýše 2 je hamiltonovská cesta), tady co nejvíc.
+
+
+.Exercise:
+  title: 'Typová úloha 4.12 [12 bodů]'
+  label: typ-4-12
+
+  "Disjunktní cesty (Disjoint Paths).".notion Je dán neorientovaný graf $G=(V,E)$ a dvojice vrcholů $(s_1,t_1),\dots,(s_p,t_p)$;
+  všech $2p$ vrcholů (terminálů) je navzájem různých.
+
+
+  Problém $\prob{Disjoint Paths}$: existují cesty $R_1,\dots,R_p$, kde $R_r$ vede z $s_r$ do $t_r$, které jsou
+  "vrcholově disjunktní".emphasize (žádný vrchol neleží na dvou z nich)?
+
+
+  Například v cestě $s_1,s_2,t_1,t_2$ disjunktní cesty neexistují (cesta z $s_1$ do $t_1$ projde $s_2$),
+  v kružnici $s_1,s_2,t_2,t_1,s_1$ ano ($R_1=s_1,t_1$, $R_2=s_2,t_2$).
+
+
+  Dokažte, že problém je NP-úplný. "Nápověda: převádějte z problému 3-SAT.".emphasize
+  "Za proměnnou $x_i$ dvojici $(s_i,t_i)$ se dvěma možnými trasami, jednou přes výskyty $x_i$".emphasize
+  "a druhou přes výskyty $\lnot x_i$; za klauzuli dvojici, která smí projít jen výskytem svého literálu.".emphasize
+
+
+.Solution:
+  label: red-typ-4-12
+
+  "Redukce:".notion $\prob{3-SAT} \redp \prob{Disjoint Paths}$, formule $\Phi$ ($n$ proměnných, $m$ klauzulí)
+  $\mapsto$ graf $G_\Phi$ s $p=n+m$ dvojicemi: za proměnnou dvojici $(s_i,t_i)$ se dvěma řetězci výskytů, za
+  klauzuli dvojici $(p_j,q_j)$ spojenou přes výskyty svých literálů.
+
+
+  "1. Problém je v $\NP$.".notion Certifikát jsou cesty $R_1,\dots,R_p$ jako posloupnosti vrcholů (dohromady
+  nejvýše $|V|$ vrcholů). Ověříme, že $R_r$ začíná v $s_r$ a končí v $t_r$, že po sobě jdoucí vrcholy jsou spojené
+  hranou a že se žádný vrchol neopakuje ani v jedné cestě, ani mezi cestami (pole navštívených vrcholů). Čas
+  $O(|V|+|E|)$.
+
+
+  "2. Konstrukce.".notion Nechť $\Phi=C_1\land\dots\land C_m$ nad $x_1,\dots,x_n$. Pro každý "výskyt".emphasize
+  literálu (literál $\ell$ na pozici $r$ v klauzuli $C_j$) vytvoříme vrchol $o_{j,r}$.
+
+  .itemize:
+
+    .item:
+
+      "Proměnná $x_i$:".notion terminály $s_i,t_i$ a dva "řetězce".emphasize. Kladný řetězec $Z_i^+$ je cesta
+      $s_i,o,o',\dots,t_i$ přes všechny výskyty literálu $x_i$ (v pořadí klauzulí), záporný $Z_i^-$ přes všechny
+      výskyty $\lnot x_i$. Nemá-li literál žádný výskyt, dostane řetězec jeden pomocný vrchol, aby byl cestou
+      $s_i,d,t_i$.
+
+    .item:
+
+      "Klauzule $C_j$:".notion terminály $p_j,q_j$ a hrany $\{p_j,o_{j,r}\}$, $\{o_{j,r},q_j\}$ pro každý výskyt
+      $o_{j,r}$ v $C_j$.
+
+  Dvojice jsou $(s_1,t_1),\dots,(s_n,t_n),(p_1,q_1),\dots,(p_m,q_m)$. Význam: cesta proměnné $x_i$ projde řetězcem
+  "nepravdivého".emphasize literálu a řetězec pravdivého nechá volný; klauzule projde výskytem pravdivého literálu.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17d-np-tezkost-14
+      options: 'x=1cm,y=1cm'
+
+      \tikzset{vt/.style={v,minimum size=6mm,font=\scriptsize}, vo/.style={v,minimum size=6mm,font=\scriptsize,fill=black!6}}
+      \tikzset{ec1/.style={draw=defc!70,thick}, ec2/.style={draw=thmc!70,thick}}
+      \foreach \i/\y in {1/0,2/-2.4,3/-4.8} {
+        \node[vt] (s\i) at (0,\y) {$s_\i$}; \node[vt] (t\i) at (8,\y) {$t_\i$};
+        \node[font=\scriptsize,gr,anchor=east] at (-0.4,{\y+0.55}) {$Z_\i^+$};
+        \node[font=\scriptsize,gr,anchor=east] at (-0.4,{\y-0.55}) {$Z_\i^-$};}
+      \node[vo] (o10) at (2.5,0.55) {$x_1$}; \node[vo] (o20) at (5.5,-0.55) {$\lnot x_1$};
+      \node[vo] (o21) at (5.5,-1.85) {$x_2$}; \node[vo] (o11) at (2.5,-2.95) {$\lnot x_2$};
+      \node[vo] (o12) at (2.5,-4.25) {$x_3$}; \node[vo] (o22) at (5.5,-4.25) {$x_3$}; \node[vo] (d3) at (4,-5.35) {$d$};
+      \draw[e] (s1)--(o10)--(t1); \draw[e] (s1)--(o20)--(t1);
+      \draw[e] (s2)--(o21)--(t2); \draw[e] (s2)--(o11)--(t2);
+      \draw[e] (s3)--(o12)--(o22)--(t3); \draw[e] (s3)--(d3)--(t3);
+      \node[vt,draw=defc,very thick] (p1) at (1.3,1.9) {$p_1$}; \node[vt,draw=defc,very thick] (q1) at (3.5,1.9) {$q_1$};
+      \node[vt,draw=thmc,very thick] (p2) at (4.6,1.9) {$p_2$}; \node[vt,draw=thmc,very thick] (q2) at (6.7,1.9) {$q_2$};
+      \begin{scope}[on background layer]
+        \foreach \o in {o10,o11,o12} {\draw[ec1] (p1)--(\o); \draw[ec1] (\o)--(q1);}
+        \foreach \o in {o20,o21,o22} {\draw[ec2] (p2)--(\o); \draw[ec2] (\o)--(q2);}
+        \draw[esel] (s1)--(o20)--(t1); \draw[esel] (s2)--(o11)--(t2); \draw[esel] (s3)--(o12)--(o22)--(t3);
+        \draw[esel] (p1)--(o10)--(q1); \draw[esel] (p2)--(o21)--(q2);
+      \end{scope}
+
+
+  Obrázek: $\Phi=(x_1\lor\lnot x_2\lor x_3)\land(\lnot x_1\lor x_2\lor x_3)$; vrcholy výskytů jsou popsané svým
+  literálem, modré hrany patří klauzuli $C_1$, fialové $C_2$. Graf má $2\cdot3+2\cdot2+6+1=17$ vrcholů,
+  $13+12=25$ hran a $p=5$ dvojic. Zeleně disjunktní cesty pro ohodnocení $x_1=1$, $x_2=1$, $x_3=0$: cesty
+  proměnných jdou řetězci nepravdivých literálů $\lnot x_1$, $\lnot x_2$, $x_3$, klauzule $C_1$ projde výskytem
+  $x_1$, klauzule $C_2$ výskytem $x_2$. Pomocný vrchol $d$ zůstal nepoužitý.
+
+
+  "3. Polynomialita.".notion Vrcholů je $2n+2m$ terminálů, nejvýše $3m$ výskytů a nejvýše $2n$ pomocných vrcholů;
+  hran je nejvýše $3m+4n$ v řetězcích a nejvýše $6m$ u klauzulí. Konstrukce projde formuli jednou, čas $O(n+m)$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $\alpha$ splňuje $\Phi$. Cesta $R_i$ proměnné $x_i$ projde celým řetězcem
+  literálu proměnné $x_i$, který je při $\alpha$ nepravdivý. V každé klauzuli $C_j$ zvolíme výskyt $o_{j,r}$
+  pravdivého literálu a vezmeme cestu $p_j,o_{j,r},q_j$. Cesty jsou disjunktní: terminály jsou různé, každý výskyt
+  patří jediné klauzuli, takže cesty klauzulí se nepotkají, a zvolený výskyt leží v řetězci pravdivého literálu,
+  kterým žádná cesta proměnné nejde.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $R_1,\dots,R_n$ (proměnné) a $Q_1,\dots,Q_m$ (klauzule) jsou disjunktní cesty.
+
+  .enumerate:
+
+    .item:
+
+      "Terminál leží jen na své cestě.".notion Je koncem své cesty, a cesty jsou disjunktní. Vnitřní vrcholy
+      všech cest jsou tedy jen výskyty a pomocné vrcholy.
+
+    .item:
+
+      "Cesta proměnné je celý řetězec.".notion Vrchol řetězce $Z_i^\pm$ má za sousedy jen své sousedy v řetězci
+      (případně $s_i$, $t_i$) a terminály $p_j,q_j$. Cesta $R_i$ vyjde z $s_i$ do prvního vrcholu jednoho
+      z řetězců a terminály jiných dvojic projít nesmí, takže postupuje po řetězci až do $t_i$. Je to tedy právě
+      jeden z řetězců $Z_i^+$, $Z_i^-$.
+
+    .item:
+
+      "Cesta klauzule zůstane v jednom volném řetězci.".notion $Q_j$ vyjde z $p_j$ do výskytu $o_{j,r}$ klauzule
+      $C_j$. Odtud může jít jen po řetězci (terminály $s_i,t_i$ a cizí $p,q$ jsou zakázané), dokud neskončí v $q_j$.
+      Řetězec, na kterém $o_{j,r}$ leží, tedy nepoužívá cesta proměnné.
+
+    .item:
+
+      "Ohodnocení.".notion Položme $\alpha(x_i)=1$, právě když $R_i=Z_i^-$. Pak je volný řetězec každé proměnné
+      řetězcem jejího "pravdivého".emphasize literálu. Výskyt $o_{j,r}$ z bodu 3 leží ve volném řetězci, je to
+      tedy výskyt pravdivého literálu klauzule $C_j$ a $C_j$ je splněná.
+
+  Ohodnocení $\alpha$ splňuje $\Phi$.
+
+
+  "6. Závěr.".notion $\prob{3-SAT}$ je NP-úplný a $\prob{3-SAT}\redp\prob{Disjoint Paths}$, tedy problém je
+  NP-těžký; s bodem 1 NP-úplný.
+
+
+  "Kde je těžkost.".notion Gadgety jsou jednoduché, ale ($\Leftarrow$) potřebuje pečlivý argument, že cesty
+  nemohou „zkratovat“: cesta klauzule by mohla jet po řetězci přes několik výskytů a cesta proměnné by mohla
+  přeskočit do jiného řetězce. Obojí zakazuje to, že terminály smí ležet jen na své cestě. Pro jedinou dvojici
+  je problém obyčejná dosažitelnost a je známo, že pro každý pevný počet dvojic v neorientovaném grafu je
+  polynomiální, kdežto v orientovaném grafu je NP-úplný už pro dvě dvojice "(nad rámec přednášky)".emphasize.
+  Těžkost tedy přináší počet dvojic, který roste s formulí.
+
+
+.Exercise:
+  title: 'Typová úloha 4.13 [12 bodů]'
+  label: typ-4-13
+
+  "Rozměňování.".notion Jsou dány hodnoty mincí $a_1,\dots,a_n$ (kladná celá čísla) a částka $T$, vše zapsané
+  binárně. Mincí každé hodnoty je k dispozici "libovolně mnoho".emphasize.
+
+
+  Problém $\prob{Rozměňování}$: lze zaplatit přesně $T$, tj. existují celá čísla $c_1,\dots,c_n\ge0$
+  s $\sum_i c_ia_i=T$?
+
+
+  Například s mincemi $3$ a $5$ lze zaplatit $11=2\cdot3+5$, ale ne $7$.
+
+
+  Dokažte, že problém $\prob{Rozměňování}$ je NP-úplný. Pozor na důkaz příslušnosti do $\NP$: počty $c_i$ nejsou
+  omezené jedničkou. "Nápověda: převádějte z problému X3C podobně jako v redukci $\prob{X3C}\redp\prob{Subset Sum}$".emphasize
+  "(číslice za prvek univerza) a přidejte číslici, která počítá použité mince.".emphasize
+
+
+.Solution:
+  label: red-typ-4-13
+
+  "Redukce:".notion $\prob{X3C} \redp \prob{Rozměňování}$, instance $U=\{u_1,\dots,u_{3q}\}$,
+  $\mathcal S=\{S_1,\dots,S_r\}$ $\mapsto$ mince $a_i=b^{3q}+\sum_{u_t\in S_i}b^{t-1}$ a částka
+  $T=q\,b^{3q}+\sum_{t=1}^{3q}b^{t-1}$ v soustavě o základu $b=q+1$.
+
+
+  "1. Problém je v $\NP$.".notion Certifikát jsou počty $c_1,\dots,c_n$. V každém přijatém certifikátu je
+  $c_ia_i\le T$, tedy $c_i\le T$, a stačí uvažovat certifikáty, kde každé $c_i$ má nejvýše tolik bitů jako $T$;
+  dohromady $O(n\log T)$ bitů, polynomiálně vzhledem k délce vstupu. Verifikátor spočítá $\sum_i c_ia_i$
+  ($n$ násobení a sčítání čísel s $O(\log T+\log\max a_i)$ bity) a porovná s $T$. (Počty zapisujeme
+  binárně; unárně by certifikát mohl být exponenciálně dlouhý.)
+
+
+  "2. Konstrukce.".notion Je dána instance $\prob{X3C}$: univerzum $U=\{u_1,\dots,u_{3q}\}$ a trojice
+  $S_1,\dots,S_r\subseteq U$. (Není-li $|U|$ dělitelné třemi, vypíšeme pevnou $\NE$-instanci, např. minci 2
+  a $T=1$; je-li $U=\emptyset$, pevnou $\ANO$-instanci, např. minci 1 a $T=1$.) Zvolíme základ $b=q+1$
+  a čísla zapíšeme v soustavě o základu $b$ s $3q+1$ číslicemi:
+
+  .itemize:
+
+    .item:
+
+      číslice na pozici $t-1$ ($t=1,\dots,3q$) patří prvku $u_t$; mince $a_i$ tam má 1, právě když $u_t\in S_i$;
+
+    .item:
+
+      nejvyšší "počítací".emphasize číslice (pozice $3q$) je u každé mince 1 a u částky $T$ rovna $q$;
+
+    .item:
+
+      částka $T$ má na všech pozicích prvků číslici 1.
+
+
+  "Příklad.".notion $U=\{u_1,\dots,u_6\}$ ($q=2$, $b=3$) a $\mathcal S=\{S_1,\dots,S_4\}$ se $S_1=\{u_1,u_2,u_3\}$,
+  $S_2=\{u_2,u_3,u_4\}$, $S_3=\{u_4,u_5,u_6\}$, $S_4=\{u_1,u_5,u_6\}$. Číslice ve trojkové soustavě (vlevo nejvyšší, pak $u_6,\dots,u_1$):
+
+  .table:
+    columns: 'llr'
+
+    .row:
+      head: true
+
+      číslo
+
+      trojkově (počet, $u_6\dots u_1$)
+
+      desítkově
+
+    .row:
+
+      $a_1$ ($\{u_1,u_2,u_3\}$)
+
+      $1\ 000111$
+
+      742
+
+    .row:
+
+      $a_2$ ($\{u_2,u_3,u_4\}$)
+
+      $1\ 001110$
+
+      768
+
+    .row:
+
+      $a_3$ ($\{u_4,u_5,u_6\}$)
+
+      $1\ 111000$
+
+      1080
+
+    .row:
+
+      $a_4$ ($\{u_1,u_5,u_6\}$)
+
+      $1\ 110001$
+
+      1054
+
+    .row:
+
+      $T$
+
+      $2\ 111111$
+
+      1822
+
+  Přesné pokrytí $\{S_1,S_3\}$ dává $742+1080=1822=T$.
+
+
+  "3. Polynomialita.".notion Čísla mají $3q+1$ číslic v základu $b=q+1$, tedy $O(q\log q)$ bitů; mincí je $r$.
+  Mocniny $b^t$ spočítáme postupným násobením, vše v čase polynomiálním v $q+r$.
+
+
+  "4. ($\Rightarrow$)".notion Nechť $S_{i_1},\dots,S_{i_q}$ je přesné pokrytí. Položme $c_i=1$ pro tyto množiny
+  a $c_i=0$ jinak. Součet má na počítací pozici $q$ (bez přenosu, $q<b$) a na každé pozici prvku 1 (každý prvek
+  leží v právě jedné vybrané množině), je to tedy $T$.
+
+
+  "5. ($\Leftarrow$)".notion Nechť $\sum_ic_ia_i=T$ a $N=\sum_ic_i$ je počet použitých mincí.
+
+  .enumerate:
+
+    .item:
+
+      "Mincí je nejvýše $q$.".notion Každá mince je aspoň $b^{3q}$, takže $T\ge N\,b^{3q}$. Přitom
+      $\sum_{t=1}^{3q}b^{t-1}=\frac{b^{3q}-1}{b-1}<b^{3q}$, tedy $T<(q+1)b^{3q}$ a $N\le q$.
+
+    .item:
+
+      "Žádný přenos.".notion Rozepišme $\sum_ic_ia_i=N\,b^{3q}+\sum_{t=1}^{3q}e_t\,b^{t-1}$, kde
+      $e_t=\sum_{i:\,u_t\in S_i}c_i$. Platí $e_t\le N\le q<b$ a $N<b$, takže je to přímo zápis v soustavě o základu
+      $b$ s číslicemi $e_1,\dots,e_{3q},N$.
+
+    .item:
+
+      "Porovnání číslic.".notion Zápis v soustavě o základu $b$ je jednoznačný, proto $e_t=1$ pro všechna $t$
+      a $N=q$. Kdyby některé $c_i\ge2$, měl by každý prvek $S_i$ číslici aspoň 2. Tedy $c_i\in\{0,1\}$ a množiny
+      s $c_i=1$ pokrývají každý prvek právě jednou: přesné pokrytí.
+
+
+  "6. Závěr.".notion $\prob{X3C}$ je NP-úplný a $\prob{X3C}\redp\prob{Rozměňování}$, tedy problém je NP-těžký;
+  s bodem 1 NP-úplný.
+
+
+  "Proč počítací číslice.".notion Bez ní nepomůže žádný základ: mince se smí opakovat, a $b$ kopií jedné mince
+  udělá přenos do vyšší číslice. Pro $q=2$ a libovolné $b$ vezměme $S_1=\{u_2,u_3,u_4\}$ a $S_2=\{u_1,u_2,u_6\}$,
+  tedy $a_1=b+b^2+b^3$ a $a_2=1+b+b^5$. Pak $b\cdot a_1+a_2=1+b+b^2+b^3+b^4+b^5=T$, ačkoli přesné pokrytí
+  neexistuje ($u_2$ je v obou množinách a $u_5$ v žádné); pro $b=3$ je to $3\cdot39+247=364$. S počítací číslicí
+  by $b$ kopií mince $a_1$ přispělo $b\cdot b^{3q}>T$. Číslice tedy omezí počet mincí na $q<b$, a tím vyloučí
+  přenosy.
+
+
+  "Poznámka.".notion Dynamické programování „které částky $0,\dots,T$ umím zaplatit“ řeší problém v čase
+  $O(nT)$, tedy pseudopolynomiálně, stejně jako u $\prob{Subset Sum}$. Problém je proto jen slabě NP-úplný
+  a redukce nutně vyrábí exponenciálně velká čísla (zapsaná binárně polynomiálně dlouze).

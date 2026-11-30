@@ -1,54 +1,83 @@
-// Procvičování (stránka procvicovani/index.html): filtr úloh podle typu testu a zdroje, průchod jednu po druhé,
-// odškrtnutí „hotovo“ a poznámka ke každé úloze. Data (window.QUIZ_DATA) generuje tools/build_quiz.py.
-// Stav (hotovo, poznámky, filtry) se ukládá jen v tomto prohlížeči (localStorage); záloha přes export/import JSON.
+// Procvičování (stránka procvicovani/index.html): filtr úloh podle typu testu, obtížnosti, zdroje, stavu a vlastních
+// skupin, průchod jednu po druhé, odškrtnutí „hotovo“, poznámka a zařazení do skupin u každé úlohy.
+// Data (window.QUIZ_DATA, u každé úlohy level L/S/T) generuje tools/build_quiz.py ze src/obtiznost.json.
+// Stav se ukládá jen v tomto prohlížeči (localStorage); záloha přes export/import JSON.
 (function () {
   var app = document.getElementById("quiz-app");
   if (!app || !window.QUIZ_DATA) return;
   var DATA = window.QUIZ_DATA, TYPES = window.QUIZ_TYPES || {};
   var SOURCES = ["Typové úlohy", "Ukázkový test", "Cvičení", "Úlohy navíc", "Sbírka"];
-  var KEY = "icc-quiz-v1", KEY_UI = "icc-quiz-ui-v1";
-  var byId = {};
-  DATA.forEach(function (u) { byId[u.id] = u; });
+  var LEVELS = ["L", "S", "T"], LNAME = { L: "lehká", S: "střední", T: "těžká", "": "bez hodnocení" };
+  var LORD = { L: 0, S: 1, T: 2, "": 3 };
+  var KEY = "icc-quiz-v1", KEY_UI = "icc-quiz-ui-v2";
+  var byId = {}, order = {};
+  DATA.forEach(function (u, i) { byId[u.id] = u; order[u.id] = i; u.level = u.level || ""; });
 
   function load(k, def) {
     try { var v = JSON.parse(localStorage.getItem(k)); return v || def; } catch (e) { return def; }
   }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-  var store = load(KEY, {});            // id -> {done: bool, note: string, t: čas změny}
+  // store: id -> {done, note, groups: [...], t}; store.__groups = seznam názvů skupin (kvůli pořadí a prázdným skupinám)
+  var store = load(KEY, {});
+  if (!Array.isArray(store.__groups)) store.__groups = [];
   var ui = load(KEY_UI, {});
   var f = {
-    types: ui.types || [1, 2, 3, 4], sources: ui.sources || SOURCES.slice(), status: ui.status || "all",
-    q: "", shuffle: !!ui.shuffle, seed: ui.seed || 1
+    types: ui.types || [1, 2, 3, 4], levels: ui.levels || ["L", "S", "T", ""], sources: ui.sources || SOURCES.slice(),
+    status: ui.status || "all", group: ui.group || "", sort: ui.sort || "default", seed: ui.seed || 1, q: ""
   };
-  var list = [];
+  var list = [], cur = -1, armed = null;
 
+  function groups() { return store.__groups; }
   function st(id) { return store[id] || {}; }
   function setSt(id, patch) {
     var s = Object.assign({}, st(id), patch, { t: Date.now() });
-    if (!s.done && !s.note) delete store[id]; else store[id] = s;
+    if (!s.done && !s.note && !(s.groups && s.groups.length)) delete store[id]; else store[id] = s;
     save(KEY, store);
   }
-  function saveUi() { save(KEY_UI, { types: f.types, sources: f.sources, status: f.status, shuffle: f.shuffle, seed: f.seed }); }
+  function saveUi() {
+    save(KEY_UI, { types: f.types, levels: f.levels, sources: f.sources, status: f.status, group: f.group, sort: f.sort, seed: f.seed });
+  }
+  function addGroup(name) {
+    name = name.trim();
+    if (name && groups().indexOf(name) < 0) { groups().push(name); save(KEY, store); }
+    return name;
+  }
+  function delGroup(name) {
+    store.__groups = groups().filter(function (g) { return g !== name; });
+    Object.keys(store).forEach(function (id) {
+      if (id !== "__groups" && store[id].groups) setSt(id, { groups: store[id].groups.filter(function (g) { return g !== name; }) });
+    });
+    if (f.group === name) f.group = "";
+    save(KEY, store); saveUi();
+  }
+  function toggleMember(id, name) {
+    var g = (st(id).groups || []).slice(), k = g.indexOf(name);
+    if (k >= 0) g.splice(k, 1); else g.push(name);
+    setSt(id, { groups: g });
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function plain(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent || ""; }
   var TEXT = {};
   function text(u) { return TEXT[u.id] || (TEXT[u.id] = (u.title + " " + plain(u.task)).toLowerCase()); }
-
   function rnd(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
 
   function compute() {
     var q = f.q.trim().toLowerCase();
     list = DATA.filter(function (u) {
-      if (f.types.indexOf(u.type) < 0 || f.sources.indexOf(u.source) < 0) return false;
+      if (f.types.indexOf(u.type) < 0 || f.sources.indexOf(u.source) < 0 || f.levels.indexOf(u.level) < 0) return false;
       var s = st(u.id);
       if (f.status === "todo" && s.done) return false;
       if (f.status === "done" && !s.done) return false;
       if (f.status === "note" && !s.note) return false;
+      if (f.group === "__none" && s.groups && s.groups.length) return false;
+      if (f.group && f.group !== "__none" && (!s.groups || s.groups.indexOf(f.group) < 0)) return false;
       return !q || text(u).indexOf(q) >= 0;
     });
-    if (f.shuffle) {
+    if (f.sort === "level") {
+      list.sort(function (a, b) { return LORD[a.level] - LORD[b.level] || a.type - b.type || order[a.id] - order[b.id]; });
+    } else if (f.sort === "random") {
       var r = rnd(f.seed);
       for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = list[i]; list[i] = list[j]; list[j] = x; }
     }
@@ -60,64 +89,106 @@
     }
   }
 
+  function lvl(l) { return '<span class="quiz-lvl quiz-lvl-' + (l || "x") + '" title="obtížnost: ' + LNAME[l] + '">' + esc(LNAME[l]) + "</span>"; }
+
   function progress() {
     var h = '<div class="quiz-progress">';
     Object.keys(TYPES).forEach(function (t) {
       var all = DATA.filter(function (u) { return u.type == t; });
       var done = all.filter(function (u) { return st(u.id).done; }).length;
       var pct = all.length ? Math.round(100 * done / all.length) : 0;
+      var per = LEVELS.map(function (l) {
+        var a = all.filter(function (u) { return u.level === l; });
+        return '<span class="quiz-lvl-mini quiz-lvl-' + l + '">' + l + " " + a.filter(function (u) { return st(u.id).done; }).length + "/" + a.length + "</span>";
+      }).join(" ");
       h += '<button class="quiz-prog' + (f.types.length === 1 && f.types[0] == t ? " is-on" : "") + '" data-only="' + t + '">' +
-        '<span class="quiz-prog-name">' + t + " · " + esc(TYPES[t]) + '</span><span class="quiz-prog-num">' + done + " / " + all.length +
-        '</span><span class="quiz-bar"><span style="width:' + pct + '%"></span></span></button>';
+        '<span class="quiz-prog-name">' + t + " · " + esc(TYPES[t]) + '</span><span class="quiz-prog-num">hotovo ' + done + " / " + all.length +
+        '</span><span class="quiz-bar"><span style="width:' + pct + '%"></span></span><span class="quiz-prog-lv">' + per + "</span></button>";
     });
     return h + "</div>";
   }
 
   function chips(name, values, on, label) {
     return '<div class="quiz-chips" data-group="' + name + '">' + values.map(function (v) {
-      return '<button class="quiz-chip' + (on.indexOf(v) >= 0 ? " is-on" : "") + '" data-val="' + esc(v) + '">' + esc(label ? label(v) : v) + "</button>";
+      return '<button class="quiz-chip' + (on.indexOf(v) >= 0 ? " is-on" : "") + '" data-val="' + esc(v) + '">' + label(v) + "</button>";
     }).join("") + "</div>";
+  }
+  function seg(name, opts, val) {
+    return '<div class="quiz-seg" data-seg="' + name + '">' + opts.map(function (o) {
+      return '<button class="quiz-seg-b' + (val === o[0] ? " is-on" : "") + '" data-val="' + o[0] + '">' + o[1] + "</button>";
+    }).join("") + "</div>";
+  }
+
+  function groupBar() {
+    var h = '<div class="quiz-groups"><span class="quiz-lab">Moje skupiny:</span>';
+    h += '<button class="quiz-gchip' + (f.group === "" ? " is-on" : "") + '" data-g="">všechny úlohy</button>';
+    groups().forEach(function (g) {
+      var n = DATA.filter(function (u) { var s = st(u.id); return s.groups && s.groups.indexOf(g) >= 0; }).length;
+      h += '<span class="quiz-gwrap"><button class="quiz-gchip' + (f.group === g ? " is-on" : "") + '" data-g="' + esc(g) + '">' + esc(g) +
+        ' <small>' + n + '</small></button><button class="quiz-gdel" data-del="' + esc(g) + '" title="smazat skupinu">' +
+        (armed === g ? "smazat?" : "×") + "</button></span>";
+    });
+    if (groups().length) h += '<button class="quiz-gchip' + (f.group === "__none" ? " is-on" : "") + '" data-g="__none">bez skupiny</button>';
+    h += '<input class="quiz-newgroup" type="text" placeholder="+ nová skupina (Enter)"></div>';
+    return h;
   }
 
   function renderList() {
     compute();
     var h = progress();
     h += '<div class="quiz-filters">' +
-      chips("types", [1, 2, 3, 4], f.types, function (t) { return t + " " + TYPES[t]; }) +
-      chips("sources", SOURCES, f.sources) +
-      '<div class="quiz-row">' +
-      '<select class="quiz-status">' +
-      [["all", "Všechny"], ["todo", "Nehotové"], ["done", "Hotové"], ["note", "S poznámkou"]].map(function (o) {
-        return '<option value="' + o[0] + '"' + (f.status === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
-      }).join("") + "</select>" +
-      '<input class="quiz-search" type="search" placeholder="Hledat v zadání…" value="' + esc(f.q) + '">' +
-      '<label class="quiz-check"><input type="checkbox" class="quiz-shuffle"' + (f.shuffle ? " checked" : "") + "> náhodné pořadí</label>" +
-      "</div></div>";
+      '<div class="quiz-frow"><span class="quiz-lab">Typ:</span>' + chips("types", [1, 2, 3, 4], f.types, function (t) { return t + " " + esc(TYPES[t]); }) + "</div>" +
+      '<div class="quiz-frow"><span class="quiz-lab">Obtížnost:</span>' + chips("levels", ["L", "S", "T"], f.levels, function (l) { return LNAME[l]; }) +
+      '<span class="quiz-hint">střední = úroveň ukázkového testu</span></div>' +
+      '<div class="quiz-frow"><span class="quiz-lab">Zdroj:</span>' + chips("sources", SOURCES, f.sources, esc) + "</div>" +
+      '<div class="quiz-frow"><span class="quiz-lab">Stav:</span>' +
+      seg("status", [["all", "vše"], ["todo", "nesplněné"], ["done", "splněné"], ["note", "s poznámkou"]], f.status) + "</div>" +
+      '<div class="quiz-frow"><span class="quiz-lab">Řadit:</span>' +
+      seg("sort", [["default", "podle zdroje"], ["level", "od nejlehčí"], ["random", "náhodně"]], f.sort) + "</div>" +
+      groupBar() +
+      '<div class="quiz-frow"><input class="quiz-search" type="search" placeholder="Hledat v zadání…" value="' + esc(f.q) + '"></div>' +
+      "</div>";
     h += '<div class="quiz-actions"><button class="md-button md-button--primary quiz-start"' + (list.length ? "" : " disabled") +
       ">Začít (" + list.length + ")</button>" +
-      '<button class="md-button quiz-start-todo">Náhodná nehotová</button></div>';
-    h += '<ol class="quiz-list">' + list.map(function (u, i) {
+      '<button class="md-button quiz-start-todo">Náhodná nesplněná</button></div>';
+    var last = null;
+    h += '<ol class="quiz-list">';
+    list.forEach(function (u, i) {
+      if (f.sort === "level" && u.level !== last) {
+        last = u.level;
+        var n = list.filter(function (x) { return x.level === last; });
+        h += '<li class="quiz-head">' + lvl(last) + " " + n.filter(function (x) { return st(x.id).done; }).length + " / " + n.length + " splněno</li>";
+      }
       var s = st(u.id);
-      return '<li class="quiz-item' + (s.done ? " is-done" : "") + '" data-i="' + i + '">' +
+      h += '<li class="quiz-item' + (s.done ? " is-done" : "") + '" data-i="' + i + '">' +
         '<span class="quiz-tick">' + (s.done ? "✓" : "") + "</span>" +
         '<span class="quiz-item-title">' + esc(u.title) + (u.snippet ? "<small>" + esc(u.snippet) + "</small>" : "") + "</span>" +
+        (s.groups && s.groups.length ? '<span class="quiz-ingroups">' + s.groups.map(esc).join(", ") + "</span>" : "") +
+        lvl(u.level) +
         '<span class="quiz-badge quiz-t' + u.type + '">' + u.type + "</span>" +
         '<span class="quiz-src">' + esc(u.source) + "</span>" +
         (s.note ? '<span class="quiz-has-note" title="' + esc(s.note) + '">✎</span>' : "") + "</li>";
-    }).join("") + "</ol>";
-    h += '<div class="quiz-backup">Pokrok a poznámky se ukládají jen v tomto prohlížeči. ' +
+    });
+    h += "</ol>";
+    h += '<div class="quiz-backup">Pokrok, poznámky a skupiny se ukládají jen v tomto prohlížeči. ' +
       '<button class="md-button quiz-export">Stáhnout zálohu</button> <label class="md-button quiz-import">Nahrát zálohu' +
       '<input type="file" accept="application/json" hidden></label></div>';
     app.innerHTML = h;
   }
 
-  var cur = -1;
   function open(i) {
     if (!list.length) return;
     cur = (i + list.length) % list.length;
     var id = list[cur].id;
     if (location.hash !== "#u/" + id) history.replaceState(null, "", "#u/" + id);
     renderTask();
+  }
+
+  function taskGroups(u) {
+    var mine = st(u.id).groups || [];
+    return '<div class="quiz-tgroups"><span class="quiz-lab">Skupiny:</span>' + groups().map(function (g) {
+      return '<button class="quiz-gchip' + (mine.indexOf(g) >= 0 ? " is-on" : "") + '" data-tg="' + esc(g) + '">' + esc(g) + "</button>";
+    }).join("") + '<input class="quiz-newgroup quiz-newgroup--task" type="text" placeholder="+ nová skupina (Enter)"></div>';
   }
 
   function renderTask() {
@@ -129,17 +200,18 @@
       '<span class="quiz-pos">' + (cur + 1) + " / " + list.length + "</span>" +
       '<button class="md-button quiz-next">Další ›</button></div>' +
       '<h2 class="quiz-title">' + esc(u.title) + "</h2>" +
-      '<p class="quiz-meta"><span class="quiz-badge quiz-t' + u.type + '">' + u.type + "</span> " + esc(TYPES[u.type]) +
-      " · " + esc(u.source) + ' · <a href="' + u.url + '">otevřít ve skriptech</a></p>' +
+      '<p class="quiz-meta"><span class="quiz-badge quiz-t' + u.type + '">' + u.type + "</span> " + esc(TYPES[u.type]) + " · " +
+      lvl(u.level) + " · " + esc(u.source) + ' · <a href="' + u.url + '">otevřít ve skriptech</a></p>' +
       '<div class="quiz-task">' + u.task + "</div>" +
       (u.solution ? '<div class="quiz-sol">' + u.solution + "</div>" : '<p><a href="' + u.url + '">Řešení je ve skriptech.</a></p>') +
       '<div class="quiz-mine">' +
-      '<button class="md-button quiz-done' + (s.done ? " md-button--primary" : "") + '">' + (s.done ? "✓ Hotovo" : "Označit jako hotové") + "</button>" +
+      '<button class="md-button quiz-done' + (s.done ? " md-button--primary" : "") + '">' + (s.done ? "✓ Splněno" : "Označit jako splněné") + "</button>" +
+      '<div class="quiz-tg-holder">' + taskGroups(u) + "</div>" +
       '<textarea class="quiz-note" rows="4" placeholder="Poznámka k úloze (ukládá se sama)…">' + esc(s.note || "") + "</textarea>" +
       '<span class="quiz-saved"></span></div>' +
       '<div class="quiz-nav quiz-nav--bottom"><button class="md-button quiz-prev">‹ Předchozí</button>' +
       '<button class="md-button md-button--primary quiz-next">Další ›</button></div>' +
-      '<p class="quiz-keys">Klávesy: ← → předchozí / další, H hotovo, R řešení.</p>';
+      '<p class="quiz-keys">Klávesy: ← → předchozí / další, H splněno, R řešení.</p>';
     typeset(app);
     window.scrollTo(0, app.getBoundingClientRect().top + window.scrollY - 80);
   }
@@ -157,7 +229,7 @@
   function toggleDone() {
     var u = list[cur]; setSt(u.id, { done: !st(u.id).done });
     var b = app.querySelector(".quiz-done"), d = st(u.id).done;
-    b.textContent = d ? "✓ Hotovo" : "Označit jako hotové";
+    b.textContent = d ? "✓ Splněno" : "Označit jako splněné";
     b.classList.toggle("md-button--primary", d);
   }
 
@@ -171,8 +243,25 @@
       if (g === "types") v = parseInt(v, 10);
       var arr = f[g], k = arr.indexOf(v);
       if (k >= 0) arr.splice(k, 1); else arr.push(v);
+      if (g === "levels") { var kk = arr.indexOf(""); if (arr.length === 3 && kk < 0) arr.push(""); else if (arr.length < 4 && kk >= 0) arr.splice(kk, 1); }
       saveUi(); renderList(); return;
     }
+    var sb = t.closest(".quiz-seg-b");
+    if (sb) {
+      var name = sb.parentNode.getAttribute("data-seg"); f[name] = sb.getAttribute("data-val");
+      if (name === "sort" && f.sort === "random") f.seed = Math.floor(Math.random() * 1e9) + 1;
+      saveUi(); renderList(); return;
+    }
+    var del = t.closest(".quiz-gdel");
+    if (del) {
+      var dn = del.getAttribute("data-del");
+      if (armed === dn) { armed = null; delGroup(dn); } else armed = dn;
+      renderList(); return;
+    }
+    var gc = t.closest(".quiz-gchip[data-g]");
+    if (gc) { f.group = gc.getAttribute("data-g"); armed = null; saveUi(); renderList(); return; }
+    var tg = t.closest(".quiz-gchip[data-tg]");
+    if (tg) { toggleMember(list[cur].id, tg.getAttribute("data-tg")); app.querySelector(".quiz-tg-holder").innerHTML = taskGroups(list[cur]); return; }
     var it = t.closest(".quiz-item");
     if (it) { open(parseInt(it.getAttribute("data-i"), 10)); return; }
     if (t.closest(".quiz-start")) { open(0); return; }
@@ -180,10 +269,9 @@
       compute();
       var todo = list.filter(function (u) { return !st(u.id).done; });
       if (!todo.length) return;
-      var pick = todo[Math.floor(Math.random() * todo.length)];
-      open(list.indexOf(pick)); return;
+      open(list.indexOf(todo[Math.floor(Math.random() * todo.length)])); return;
     }
-    if (t.closest(".quiz-back")) { history.replaceState(null, "", location.pathname); renderList(); return; }
+    if (t.closest(".quiz-back")) { history.replaceState(null, "", location.pathname); cur = -1; renderList(); return; }
     if (t.closest(".quiz-prev")) { open(cur - 1); return; }
     if (t.closest(".quiz-next")) { open(cur + 1); return; }
     if (t.closest(".quiz-done")) { toggleDone(); return; }
@@ -195,16 +283,31 @@
     }
   });
 
+  app.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (e.key !== "Enter" || !t.classList.contains("quiz-newgroup")) return;
+    var name = addGroup(t.value);
+    if (!name) return;
+    if (cur >= 0) {
+      if ((st(list[cur].id).groups || []).indexOf(name) < 0) toggleMember(list[cur].id, name);
+      app.querySelector(".quiz-tg-holder").innerHTML = taskGroups(list[cur]);
+      app.querySelector(".quiz-newgroup--task").focus();
+    } else { renderList(); app.querySelector(".quiz-newgroup").focus(); }
+  });
+
   app.addEventListener("change", function (e) {
     var t = e.target;
-    if (t.classList.contains("quiz-status")) { f.status = t.value; saveUi(); renderList(); }
-    else if (t.classList.contains("quiz-shuffle")) { f.shuffle = t.checked; f.seed = Math.floor(Math.random() * 1e9) + 1; saveUi(); renderList(); }
-    else if (t.type === "file" && t.files[0]) {
+    if (t.type === "file" && t.files[0]) {
       var r = new FileReader();
       r.onload = function () {
         try {
           var d = JSON.parse(r.result);
-          Object.keys(d).forEach(function (id) { if (!store[id] || (d[id].t || 0) > (store[id].t || 0)) store[id] = d[id]; });
+          (d.__groups || []).forEach(addGroup);
+          Object.keys(d).forEach(function (id) {
+            if (id === "__groups") return;
+            if (!store[id] || (d[id].t || 0) > (store[id].t || 0)) store[id] = d[id];
+            (store[id].groups || []).forEach(addGroup);
+          });
           save(KEY, store); renderList();
         } catch (err) { t.value = ""; }
       };

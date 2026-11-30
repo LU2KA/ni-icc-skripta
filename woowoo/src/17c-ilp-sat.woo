@@ -177,6 +177,8 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
 
   "Doporučené pořadí".notion (od nejlehčí): ILP 3.1 $\to$ 3.2 $\to$ 3.4 $\to$ 3.9 $\to$ 3.8 $\to$ 3.6 (velké $M$);
   SAT 3.3 $\to$ 3.7 $\to$ 3.5. Úloha 3 ukázkového testu ("rozvrh zkoušek"#ut-3) je obtížností mezi 3.2 a 3.9.
+  Lehčí rozcvičky než test, s jedním vzorem: ILP 3.10 (přiřazení „právě jeden / nejvýše jeden“), SAT 3.12
+  (výběr paralelek) $\to$ 3.11 (rozpis zápasů na vzorovém grafu); patří před 3.1, resp. 3.3.
 
 
   "Za plné body".notion (postup .reference:ch-test-postup-ilp-sat): proměnné s indexy, oborem a významem větou;
@@ -184,7 +186,7 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
   vzorec; krátce, proč se optimum modelu shoduje s optimem úlohy (u SAT dekódování a obě implikace).
 
 
-  "Vzorový graf.".notion Grafové formulace 3.3, 3.5 a 3.7 zkoušíme na stejném grafu $G$ jako self-redukce
+  "Vzorový graf.".notion Grafové formulace 3.3, 3.5, 3.7 a 3.11 zkoušíme na stejném grafu $G$ jako self-redukce
   (oddíl .reference:ch-typove-typ-2-self-redukce): $n=8$ vrcholů, $m=10$ hran, trojúhelníky $abc$ a $def$ spojené
   hranou $cd$ a cestou $b-g-h-f$. U každé z těch úloh je spočtená velikost formule pro tento graf a jedno řešení.
 
@@ -1519,3 +1521,451 @@ Postup na papíře je v oddílu .reference:ch-test-postup-ilp-sat.
 
   Optimální rozvrh instance c): řádek studenta ukazuje dny jeho zkoušek. "Všimni si:".emphasize každý student
   má mezi zkouškami aspoň den volna a den 3 je prázdný, přesto $u_3=1$ – patří do zkouškového, které končí dnem 6.
+
+
+.Exercise:
+  title: 'Typová úloha 3.10 [6 bodů]'
+  label: typ-3-10
+
+  Vedoucí rozděluje studentům $S$ témata bakalářských prací $T$, kde $|T|\ge|S|$. Student $s$ seřadil témata
+  podle zájmu: $c_{s,t}\in\{1,\dots,|T|\}$ je pořadí tématu $t$ u studenta $s$ ($1$ = nejraději). Každý student
+  dostane "právě jedno".notion téma a každé téma dostane "nejvýše jeden".notion student. Cílem je
+  "minimalizovat součet pořadí".notion přidělených témat.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Formulujte úlohu jako celočíselný lineární program. Uveďte proměnné a jejich význam, omezení (u každé
+      skupiny, co zajišťuje), účelovou funkci a velikost programu vzhledem k $|S|$ a $|T|$.
+
+    .item:
+
+      Proč omezení pro témata nesmí být rovnost?
+
+    .item:
+
+      Studenti Anna, Bára a Cyril, témata $1,\dots,4$, pořadí $c_{s,t}$ podle tabulky níže. Určete optimum
+      a porovnejte ho s postupem, kdy si studenti vybírají postupně (Anna, Bára, Cyril) nejlepší ještě volné téma.
+
+  .table:
+    columns: 'lcccc'
+
+    .row:
+      head: true
+
+      student
+
+      téma 1
+
+      téma 2
+
+      téma 3
+
+      téma 4
+
+    .row:
+
+      Anna
+
+      $1$
+
+      $2$
+
+      $3$
+
+      $4$
+
+    .row:
+
+      Bára
+
+      $1$
+
+      $3$
+
+      $2$
+
+      $4$
+
+    .row:
+
+      Cyril
+
+      $2$
+
+      $3$
+
+      $1$
+
+      $4$
+
+
+.Solution:
+
+  "a) Proměnné.".notion $x_{s,t}\in\{0,1\}$ pro $s\in S$, $t\in T$: $x_{s,t}=1$ právě když student $s$ dostane
+  téma $t$.
+
+
+  "Omezení.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Každý student právě jedno téma:".notion $\displaystyle\sum_{t\in T}x_{s,t}=1$ pro každé $s\in S$.
+
+    .item:
+
+      "Každé téma nejvýše jeden student:".notion $\displaystyle\sum_{s\in S}x_{s,t}\le1$ pro každé $t\in T$.
+
+
+  "Účelová funkce:".notion $\min\ \sum_{s\in S}\sum_{t\in T}c_{s,t}\,x_{s,t}$. Díky omezení 1 je vnitřní součet
+  pro studenta $s$ právě pořadí jeho tématu.
+
+
+  "Správnost.".notion Přidělení je prosté zobrazení $f\colon S\to T$ a odpovídá mu vektor s $x_{s,t}=1\iff f(s)=t$:
+  omezení 1 říká, že $f$ je zobrazení (každý student má jedno téma), omezení 2, že je prosté (žádné téma dvakrát).
+  Naopak z každého přípustného $x$ přečteme takové $f$. Účelová funkce je pro obě strany stejná, takže se optima
+  shodují. Protože $|T|\ge|S|$, prosté zobrazení existuje a program je vždy přípustný.
+
+
+  "Velikost:".notion $|S|\cdot|T|$ proměnných, $|S|+|T|$ omezení (bez podmínek oboru $\{0,1\}$).
+
+
+  "b) Rovnost u témat.".notion Sečtením omezení 1 přes všechny studenty je $\sum_{s,t}x_{s,t}=|S|$. Kdyby
+  omezení 2 byla rovnosti, dalo by jejich sečtení $\sum_{s,t}x_{s,t}=|T|$, takže pro $|T|>|S|$ by program neměl
+  žádné řešení (některé téma prostě zbude). Rovnost je správně jen při $|T|=|S|$.
+
+
+  "c) Instance.".notion Program má $3\cdot4=12$ proměnných a $3+4=7$ omezení.
+
+  .itemize:
+
+    .item:
+
+      "Postupný výběr:".notion Anna vezme téma 1 (pořadí 1), Bára z volných 2, 3, 4 téma 3 (pořadí 2), Cyrilovi
+      zbudou témata 2 a 4 a vezme 2 (pořadí 3). Součet je $1+2+3=6$.
+
+    .item:
+
+      "Lépe:".notion Anna téma 2, Bára téma 1, Cyril téma 3, součet $2+1+1=4$, tj.
+      $x_{\text{Anna},2}=x_{\text{Bára},1}=x_{\text{Cyril},3}=1$, ostatní proměnné $0$.
+
+    .item:
+
+      "Lepší nejde:".notion každý student přispěje aspoň $1$. Pořadí $1$ mají Anna i Bára jen u tématu 1, které
+      dostane nejvýše jedna z nich; druhá přispěje aspoň $2$. Součet je tedy aspoň $1+2+1=4$.
+
+  "Optimum je 4".notion a je jediné (ověřeno hrubou silou přes všech $2^{12}$ binárních vektorů).
+  "Všimni si:".emphasize postupný výběr je nejlepší pro toho, kdo vybírá první, ale ne pro součet; program bere ohled
+  na všechny najednou.
+
+
+  "Poznámka (nad rámec zadání).".notion Je to přiřazovací úloha, tedy nejlevnější párování v bipartitním grafu
+  studenti–témata. Matice omezení je incidenční matice bipartitního grafu, ta je totálně unimodulární (definice .reference:ch-resice-ilp-def-tu),
+  a podle věty .reference:ch-resice-ilp-thm-hoffman-kruskal dá už LP relaxace celočíselné optimum. Pro instanci c) vyjde LP relaxace také $4$.
+
+
+.Exercise:
+  title: 'Typová úloha 3.11 [6 bodů]'
+  label: typ-3-11
+
+  Liga sestavuje rozpis zápasů. Je dán graf $G=(V,E)$: vrcholy jsou týmy, hrana $\{u,v\}\in E$ je zápas, který
+  spolu $u$ a $v$ odehrají. K dispozici jsou kola $1,\dots,k$, kde $k\le|E|$. Každý zápas se odehraje v
+  "právě jednom".notion kole a "žádný tým nehraje v jednom kole dva zápasy".notion.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, která je splnitelná právě tehdy, když takový rozpis existuje. Popište proměnné a jejich
+      význam, klauzule po skupinách s tím, co zajišťují, jak ze splňujícího ohodnocení přečíst rozpis, a počet
+      proměnných a klauzulí vzhledem k $|E|$, $k$ a stupňům $\deg(v)$ vrcholů.
+
+    .item:
+
+      Jaké nejmenší $k$ je zřejmě nutné? Stačí vždy? Pro vzorový graf rozhodněte $k=2$ a $k=3$, spočítejte
+      velikost obou formulí a najděte rozpis.
+
+
+.Solution:
+
+  "a) Proměnné.".notion $z_{e,r}$ pro $e\in E$, $r\in\{1,\dots,k\}$: $z_{e,r}$ je pravdivá právě když se zápas
+  $e$ hraje v kole $r$. Celkem $|E|\,k$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Každý zápas v nějakém kole:".notion $(z_{e,1}\lor z_{e,2}\lor\dots\lor z_{e,k})$ pro každé $e\in E$;
+      $|E|$ klauzulí.
+
+    .item:
+
+      "Každý zápas nejvýše v jednom kole:".notion $(\lnot z_{e,r}\lor\lnot z_{e,r'})$ pro každé $e\in E$
+      a $1\le r<r'\le k$; $|E|\binom k2$ klauzulí.
+
+    .item:
+
+      "Tým hraje v kole nejvýše jednou:".notion $(\lnot z_{e,r}\lor\lnot z_{e',r})$ pro každý vrchol $v$, každou
+      dvojici různých hran $e,e'$ s koncem $v$ a každé kolo $r$; $k\sum_{v\in V}\binom{\deg(v)}2$ klauzulí.
+
+
+  "Dekódování:".notion zápas $e$ se hraje v tom jediném kole $r$, pro které je $z_{e,r}$ pravdivá (podle skupin
+  1 a 2 existuje právě jedno).
+
+
+  "Správnost.".notion Je-li $\rho\colon E\to\{1,\dots,k\}$ platný rozpis, položme $z_{e,r}$ pravdivé právě pro
+  $r=\rho(e)$: skupiny 1 a 2 platí zřejmě a klauzule skupiny 3 by byla nesplněná jen tehdy, kdyby dva zápasy
+  téhož týmu měly stejné kolo. Naopak ze splňujícího ohodnocení přečteme podle dekódování zobrazení $\rho$
+  a skupina 3 zakazuje, aby tým $v$ hrál v jednom kole dva zápasy.
+
+
+  "Velikost:".notion $|E|\,k$ proměnných a $|E|+|E|\binom k2+k\sum_v\binom{\deg(v)}2$ klauzulí. Dvě různé hrany
+  mají nejvýše jeden společný vrchol, takže $\sum_v\binom{\deg(v)}2\le\binom{|E|}2$ a klauzulí je
+  $O(|E|k^2+|E|^2k)$. Podmínka $k\le|E|$ nic neubírá: s $|E|$ koly má každý zápas vlastní kolo.
+
+
+  Je to vlastně barvení "hran".emphasize: kolo je barva a hrany se společným vrcholem musí mít různé barvy.
+  Proměnné a skupiny 1, 2 jsou stejné jako u barvení vrcholů (typová úloha .reference:typ-3-3), mění se jen to,
+  kdo s kým koliduje.
+
+
+  "b) Nutné $k$.".notion Tým $v$ hraje $\deg(v)$ zápasů a každý v jiném kole, proto je nutné $k\ge\Delta$, kde
+  $\Delta$ je největší stupeň. Vždy to nestačí: v trojúhelníku je $\Delta=2$, ale každé dva ze tří zápasů mají
+  společný tým, takže jsou potřeba $3$ kola. "(Nad rámec přednášky:)".emphasize podle Vizingovy věty vždy stačí
+  $\Delta+1$ kol.
+
+
+  "Vzorový graf.".notion Stupně jsou $3$ u $b,c,d,f$ a $2$ u $a,e,g,h$, tedy $\Delta=3$
+  a $\sum_v\binom{\deg(v)}2=4\cdot3+4\cdot1=16$.
+
+  .itemize:
+
+    .item:
+
+      "$k=2$:".notion $20$ proměnných a $10+10+2\cdot16=52$ klauzulí. Formule je nesplnitelná: tým $b$ hraje zápasy
+      $ab$, $bc$, $bg$, podle skupiny 1 má každý z nich kolo $1$ nebo $2$ a podle skupiny 3 se kola těchto tří zápasů
+      po dvou liší.
+
+    .item:
+
+      "$k=3$:".notion $30$ proměnných a $10+30+3\cdot16=88$ klauzulí. Rozpis: kolo 1 $ab,cd,ef,gh$; kolo 2
+      $ac,de,bg,hf$; kolo 3 $bc,df$ (obrázek níže). V každém kole je každý tým nejvýše jednou. Formule má $18$
+      modelů: tři různé rozdělení zápasů do kol, každé v $3!=6$ očíslováních kol (ověřeno skriptem).
+
+  .centered:
+
+    !tikz:
+      filename: 17c-ilp-sat-10
+      options: 'x=1.5cm,y=1.3cm'
+
+      \tikzset{k1/.style={draw=tB,very thick},k2/.style={draw=tT!80!black,very thick},k3/.style={draw=tF,very thick,dashed},
+        kl/.style={font=\scriptsize\bfseries,fill=white,inner sep=1pt}}
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[k1] (a)--node[kl,text=tB]{1}(b);
+      \draw[k1] (c)--node[kl,text=tB]{1}(d);
+      \draw[k1] (e)--node[kl,text=tB]{1}(f);
+      \draw[k1] (g)--node[kl,text=tB]{1}(h);
+      \draw[k2] (a)--node[kl,text=tT!80!black]{2}(c);
+      \draw[k2] (d)--node[kl,text=tT!80!black]{2}(e);
+      \draw[k2] (b)--node[kl,text=tT!80!black]{2}(g);
+      \draw[k2] (h)--node[kl,text=tT!80!black]{2}(f);
+      \draw[k3] (b)--node[kl,text=tF]{3}(c);
+      \draw[k3] (d)--node[kl,text=tF]{3}(f);
+      \foreach \n in {a,b,c,d,e,f,g,h} \node[v] at (\n) {$\n$};
+
+  Rozpis pro $k=3$: číslo na hraně je kolo zápasu. "Všimni si:".emphasize z každého vrcholu vycházejí hrany
+  s různými čísly; vrcholy $b,c,d,f$ stupně $3$ potřebují všechna tři kola, proto dvě kola nestačí.
+
+
+  "Poznámka.".notion Skupinu 2 lze vynechat jako u typové úlohy .reference:typ-3-3: formule zůstane
+  ekvisplnitelná a při dekódování se vezme libovolné pravdivé kolo (skupina 3 platí pro všechna).
+
+
+.Exercise:
+  title: 'Typová úloha 3.12 [6 bodů]'
+  label: typ-3-12
+
+  Student si skládá rozvrh. Zapsal si předměty $P$; předmět $p$ má paralelky (cvičení) $A_p$, množiny $A_p$ jsou
+  navzájem disjunktní a $N=\sum_p|A_p|$. Některé dvojice paralelek se časově překrývají, ty tvoří množinu $K$.
+  Paralelky z množiny $F$ jsou plné. Student chce z každého předmětu "právě jednu".notion paralelku tak, aby se
+  žádné dvě vybrané nepřekrývaly a žádná vybraná nebyla plná.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Navrhněte formuli v KNF, která je splnitelná právě tehdy, když takový výběr existuje. Popište proměnné
+      a jejich význam, klauzule po skupinách s tím, co zajišťují, jak ze splňujícího ohodnocení přečíst rozvrh,
+      a počet proměnných a klauzulí vzhledem k $|P|$, $N$, $|K|$ a $|F|$.
+
+    .item:
+
+      Předměty $A,B,C,D$ mají paralelky podle tabulky níže; každé cvičení trvá 90 minut, takže se překrývají
+      právě paralelky ve stejném čase. Rozhodněte instanci (i) bez paralelky $A_4$, (ii) s $A_4$, (iii) s $A_4$,
+      když je paralelka $D_1$ plná. Pro (ii) spočítejte proměnné a klauzule.
+
+  .table:
+    columns: 'lcccc'
+
+    .row:
+      head: true
+
+      předmět
+
+      Po 9:15
+
+      Út 11:00
+
+      St 9:15
+
+      Čt 12:45
+
+    .row:
+
+      $A$
+
+      $A_1$
+
+      $A_2$
+
+      $A_3$
+
+      ($A_4$)
+
+    .row:
+
+      $B$
+
+      $B_1$
+
+      ~
+
+      $B_2$
+
+      ~
+
+    .row:
+
+      $C$
+
+      ~
+
+      $C_1$
+
+      $C_2$
+
+      ~
+
+    .row:
+
+      $D$
+
+      $D_1$
+
+      $D_2$
+
+      ~
+
+      ~
+
+
+.Solution:
+
+  "a) Proměnné.".notion $y_a$ pro každou paralelku $a$: $y_a$ je pravdivá právě když si student vybere
+  paralelku $a$. Celkem $N$ proměnných.
+
+
+  "Klauzule.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Z každého předmětu aspoň jedna paralelka:".notion $\bigl(\bigvee_{a\in A_p}y_a\bigr)$ pro každé $p\in P$;
+      $|P|$ klauzulí.
+
+    .item:
+
+      "Z každého předmětu nejvýše jedna:".notion $(\lnot y_a\lor\lnot y_b)$ pro každé $p\in P$ a různé
+      $a,b\in A_p$; $\sum_p\binom{|A_p|}2$ klauzulí.
+
+    .item:
+
+      "Žádný překryv:".notion $(\lnot y_a\lor\lnot y_b)$ pro každou dvojici $\{a,b\}\in K$; $|K|$ klauzulí.
+
+    .item:
+
+      "Plné paralelky ne:".notion jednotková klauzule $(\lnot y_a)$ pro každé $a\in F$; $|F|$ klauzulí.
+
+
+  "Dekódování:".notion z předmětu $p$ si student vybere tu jedinou paralelku $a\in A_p$, pro kterou je $y_a$
+  pravdivá (podle skupin 1 a 2 je právě jedna).
+
+
+  "Správnost.".notion Je-li $a_p\in A_p$ ($p\in P$) přípustný výběr, položme pravdivé právě $y_{a_p}$: skupiny
+  1 a 2 platí, klauzule skupiny 3 by byla nesplněná jen pro dvě vybrané překrývající se paralelky a klauzule
+  skupiny 4 jen pro vybranou plnou paralelku – obojí výběr vylučuje. Naopak ze splňujícího ohodnocení přečteme
+  podle dekódování z každého předmětu jednu paralelku; skupina 3 zaručuje, že se žádné dvě nepřekrývají,
+  a skupina 4, že žádná není plná.
+
+
+  "Velikost:".notion $N$ proměnných a $|P|+\sum_p\binom{|A_p|}2+|K|+|F|\le|P|+\binom N2+|K|+|F|$ klauzulí.
+  Skupinu 2 lze vynechat (ekvisplnitelnost zůstane, při dekódování se vezme libovolná pravdivá paralelka)
+  a plné paralelky lze z formule rovnou vyškrtnout místo skupiny 4.
+
+
+  "b) Překryvy.".notion Dvojice ve stejném čase: $A_1B_1$, $A_1D_1$, $B_1D_1$ (Po), $A_2C_1$, $A_2D_2$, $C_1D_2$
+  (Út), $A_3B_2$, $A_3C_2$, $B_2C_2$ (St), tedy $|K|=9$.
+
+  .itemize:
+
+    .item:
+
+      "(i) Bez $A_4$ nesplnitelná.".notion Všechny paralelky jsou jen ve třech časech, ale student potřebuje čtyři
+      paralelky po dvou v různých časech (přihrádkový princip). Formule má $9$ proměnných a $4+6+9=19$ klauzulí.
+
+    .item:
+
+      "(ii) S $A_4$ splnitelná, dva rozvrhy.".notion Předměty $B,C,D$ mají paralelky jen v časech Po, Út, St
+      a musí být po dvou v různých časech, takže obsadí všechny tři a předmětu $A$ zbude jen $A_4$. Volba $B_1$
+      (Po) vynutí $D_2$ (Út) a pak $C_2$ (St); volba $B_2$ (St) vynutí $C_1$ (Út) a pak $D_1$ (Po). Rozvrhy jsou
+      $\{A_4,B_1,C_2,D_2\}$ a $\{A_4,B_2,C_1,D_1\}$ a formule má právě tyto dva modely. Proměnných je $10$,
+      klauzulí $4+(6+1+1+1)+9=22$.
+
+    .item:
+
+      "(iii) $D_1$ plná: jediný rozvrh.".notion Rozhodne to unit propagation bez větvení: $(\lnot y_{D_1})$ a klauzule
+      $(y_{D_1}\lor y_{D_2})$ dají $y_{D_2}$, překryvy pak $\lnot y_{A_2}$, $\lnot y_{C_1}$, klauzule předmětu $C$ dá
+      $y_{C_2}$, překryvy $\lnot y_{A_3}$, $\lnot y_{B_2}$, klauzule předmětu $B$ dá $y_{B_1}$, překryv $\lnot y_{A_1}$
+      a klauzule předmětu $A$ nakonec $y_{A_4}$. Zbude rozvrh $\{A_4,B_1,C_2,D_2\}$; formule má $23$ klauzulí.
+
+  Všechny tři odpovědi a počty modelů jsou ověřené proti hrubé síle přes všechny výběry paralelek.
+
+  .centered:
+
+    !tikz:
+      filename: 17c-ilp-sat-11
+      options: 'x=1.7cm,y=0.75cm'
+
+      \tikzset{pc/.style={draw=black!35,minimum width=13mm,minimum height=5.5mm,inner sep=0pt,font=\small},
+        ps/.style={pc,fill=acc!30,draw=acc!80!black,very thick}}
+      \foreach \t/\c in {Po 9:15/1,Út 11:00/2,St 9:15/3,Čt 12:45/4} \node[font=\scriptsize] at (\c,1) {\t};
+      \foreach \p/\r in {A/0,B/1,C/2,D/3} \node[font=\small,anchor=east] at (0.45,-\r) {$\p$};
+      \foreach \c/\r/\n in {1/0/A_1,2/0/A_2,3/0/A_3,1/1/B_1,3/1/B_2,2/2/C_1,3/2/C_2,1/3/D_1,2/3/D_2}
+        \node[pc] at (\c,-\r) {$\n$};
+      \foreach \c/\r/\n in {4/0/A_4,1/1/B_1,3/2/C_2,2/3/D_2} \node[ps] at (\c,-\r) {$\n$};
+      \foreach \c in {1,2,3} \draw[rej!60,dashed] (\c-0.45,0.55) rectangle (\c+0.45,-3.55);
+      \node[font=\scriptsize,rej,anchor=west] at (3.55,-3.3) {sloupec = překryv};
+
+  Instance (ii) s rozvrhem $\{A_4,B_1,C_2,D_2\}$ (zeleně). "Všimni si:".emphasize každý čárkovaný sloupec je
+  jeden čas, takže z něj smí být vybraná nejvýše jedna paralelka; předměty $B,C,D$ zaplní tři sloupce
+  a pro $A$ zbude jen čtvrtek.

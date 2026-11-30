@@ -81,7 +81,10 @@
   vyhledávání a mazání vrcholů) $\to$ 2.11 (vynucení jednoprvkovou množinou) $\to$ 2.6 (binárně zapsaná čísla)
   $\to$ 2.12 (váhy na vrcholech) $\to$ 2.4 (mazání čísel; v b) posun čísel o $M$) $\to$ 2.14 (mazání hran
   s optimem) $\to$ 2.5 (přidávání hran) $\to$ 2.8 $\to$ 2.7 $\to$ 2.9 (gadgety). Úloha 2 ukázkového testu
-  ("klika"#ut-2) je obtížností jako 2.2.
+  ("klika"#ut-2) je obtížností jako 2.2. Lehčí rozcvičky bez hledání optima, vhodné hned po 2.1: 2.15
+  (nesplňující ohodnocení přes $\prob{DNF-TAUT}$, jednotkové termy) $\to$ 2.16 ($\prob{0-1 ILP}$, fixace přidaným
+  řádkem) $\to$ 2.17 (latinský čtverec, vyplňování políček) $\to$ 2.18 (kopie podgrafu, mazání hran a vrcholů)
+  $\to$ 2.19 (disjunktní cesty, mazání hran) $\to$ 2.20 (Steinerův strom se zadaným $k$).
 
 
   "Za plné body".notion (postup .reference:ch-test-postup-self-redukce): hlavička „Redukce s orákulem: … $\to$ …“;
@@ -90,7 +93,7 @@
   k $n$ a polynomiální velikost dotazů.
 
 
-  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5, 2.7 až 2.9 a 2.12 až 2.14 ukazujeme na stejném grafu $G$
+  "Vzorový graf.".notion Průběh algoritmů v úlohách 2.2, 2.3, 2.5, 2.7 až 2.9, 2.12 až 2.14 a 2.18 až 2.20 ukazujeme na stejném grafu $G$
   s $n=8$ vrcholy a $m=10$ hranami: trojúhelníky $abc$ a $def$ spojené hranou $cd$ a cestou $b-g-h-f$. Vrcholy
   procházíme v abecedním pořadí, hrany v pořadí $ab,ac,bc,cd,de,df,ef,bg,gh,hf$.
 
@@ -189,6 +192,30 @@
       $3$
 
       jediné: $\{a,b,c\},\{d,e,f\},\{g,h\}$
+
+    .row:
+
+      kružnice délky 6 (kopie $C_6$, úloha 2.18)
+
+      ~
+
+      jediná: $b,c,d,f,h,g$
+
+    .row:
+
+      disjunktní cesty pro $(a,e)$, $(g,f)$
+
+      ~
+
+      $a,c,d,e$ nebo $a,b,c,d,e$, vždy s $g,h,f$
+
+    .row:
+
+      Steinerův strom pro $R=\{a,e,g\}$
+
+      $5$ hran
+
+      čtyři, např. $\{ac,bc,cd,de,bg\}$
 
 
 .Subsection Kde to ve skriptech je
@@ -2742,3 +2769,687 @@
 
   Výsledek na vzorovém grafu. "Všimni si:".emphasize orákulum dovolí smazat právě hrany mezi klikami jediného
   optimálního rozdělení; hrany uvnitř klik zůstanou a komponenty grafu $H$ jsou hledané kliky.
+
+
+.Exercise:
+  title: 'Typová úloha 2.15 [6 bodů]'
+  label: typ-2-15
+
+  Máte k dispozici orákulum pro problém $\prob{DNF-TAUT}$ ("úloha 4.3"#un-4-3): pro zadanou formuli $\psi$
+  v disjunktivní normální formě (disjunkce termů, term je konjunkce literálů) v jednom kroku odpoví, zda je $\psi$
+  "tautologie".notion (pravdivá při každém ohodnocení). Formule $\varphi$ v DNF má proměnné $x_1,\dots,x_n$. Pomocí
+  orákula "najděte".notion ohodnocení, při kterém je $\varphi$ nepravdivá, nebo oznamte, že $\varphi$ je tautologie.
+  Ptát se smíte jen na formule v DNF. Zdůvodněte, proč je výstup správný, a určete počet dotazů vzhledem k $n$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{DNF-TAUT}$ – hledání nesplňujícího ohodnocení $\to$ $\prob{DNF-TAUT}$ –
+  rozhodovací verze. Jak: proměnné postupně fixujeme jednotkovými termy a orákulem hlídáme, že formule pořád
+  "není".emphasize tautologie.
+
+
+  "Klíčové pozorování.".notion Formule $\psi\lor(x_i)$ je nepravdivá, právě když je nepravdivá $\psi$ a zároveň
+  $x_i=0$. Tedy $\psi\lor(x_i)$ "není".emphasize tautologie, právě když má $\psi$ nesplňující ohodnocení s $x_i=0$.
+  Přidaný jednotkový term $(x_i)$ resp. $(\lnot x_i)$ zachová DNF. Je to zrcadlo "typové úlohy 2.1"#typ-2-1: tam
+  jednotková klauzule $\land(x_i)$ vybírá splňující ohodnocení s $x_i=1$, tady jednotkový term $\lor(x_i)$
+  vybírá nesplňující ohodnocení s $x_i=0$.
+
+
+  "Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se na $\varphi$. Odpoví-li $\ANO$, je $\varphi$ tautologie – konec.
+
+    .item:
+
+      Polož $\varphi_0:=\varphi$. Pro $i=1,\dots,n$: zeptej se na $\varphi_{i-1}\lor(x_i)$. Při $\NE$ polož
+      $x_i:=0$ a $\varphi_i:=\varphi_{i-1}\lor(x_i)$, při $\ANO$ polož $x_i:=1$ a $\varphi_i:=\varphi_{i-1}\lor(\lnot x_i)$.
+
+    .item:
+
+      Vydej $(x_1,\dots,x_n)$.
+
+
+  "Invariant:".notion $\varphi_i$ není tautologie a každé ohodnocení, při kterém je $\varphi_i$ nepravdivá, je
+  nepravdivé i pro $\varphi$ a má hodnoty $x_1,\dots,x_i$ zvolené algoritmem.
+
+  .itemize:
+
+    .item:
+
+      Na začátku platí: $\varphi_0=\varphi$ není tautologie podle prvního dotazu.
+
+    .item:
+
+      Krok $\NE$: $\varphi_{i-1}\lor(x_i)$ není tautologie podle orákula a nepravdivá je jen při $x_i=0$.
+
+    .item:
+
+      Krok $\ANO$: $\varphi_{i-1}$ není tautologie (invariant), ale podle orákula nemá nesplňující ohodnocení
+      s $x_i=0$; každé její nesplňující ohodnocení má tedy $x_i=1$, a proto ani $\varphi_{i-1}\lor(\lnot x_i)$
+      není tautologie.
+
+    .item:
+
+      Přidáváme jen termy (disjunkcí), takže kde je nepravdivá $\varphi_i$, je nepravdivá i $\varphi$.
+
+
+  Po $n$ krocích $\varphi_n$ není tautologie a nepravdivá může být jen při vydaném ohodnocení (všechny proměnné
+  fixují jednotkové termy). Při něm je tedy nepravdivá $\varphi_n$, a tím i $\varphi$.
+
+
+  "Počet dotazů:".notion $1+n$. Každý dotaz je $\varphi$ s nejvýše $n$ jednotkovými termy navíc, tedy
+  polynomiálně velký. Úvodní dotaz lze vynechat stejně jako v "úloze 2.1"#typ-2-1 b): na konci vydané ohodnocení
+  dosadíme do $\varphi$, a vyjde-li $1$, je $\varphi$ tautologie; stačí tedy $n$ dotazů.
+
+
+  "Proč to jde, i když $\prob{DNF-TAUT}$ asi není v $\NP$.".notion Self-redukce nepotřebuje, aby problém byl v $\NP$;
+  stačí, aby se částečné řešení dalo zakódovat do instance téhož problému. Hledané nesplňující ohodnocení je
+  certifikát toho, že $\varphi$ "není".emphasize tautologie, tedy pro doplněk $\prob{DNF-TAUT}$ (oddíl
+  .reference:ch-prostor-doplnky-jazyku-conp-a-conl).
+
+
+  "Příklad.".notion $\varphi=(x_3\land x_4)\lor(\lnot x_2\land\lnot x_3)\lor(x_3\land\lnot x_4)\lor(\lnot x_1\land\lnot x_3)$
+  (první a třetí term dohromady dávají $x_3$, takže $\varphi\equiv x_3\lor\lnot x_1\lor\lnot x_2$; nepravdivá je jen
+  pro $x_1=x_2=1$, $x_3=0$, ověřeno všemi 16 ohodnoceními):
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      dotaz
+
+      odpověď
+
+      volba
+
+    .row:
+
+      $\varphi$
+
+      $\NE$
+
+      není tautologie, pokračuj
+
+    .row:
+
+      $\varphi\lor(x_1)$
+
+      $\ANO$: nesplňující ohodnocení mají $x_1=1$
+
+      $x_1:=1$, přidej $(\lnot x_1)$
+
+    .row:
+
+      $\varphi\lor(\lnot x_1)\lor(x_2)$
+
+      $\ANO$
+
+      $x_2:=1$, přidej $(\lnot x_2)$
+
+    .row:
+
+      $\varphi\lor(\lnot x_1)\lor(\lnot x_2)\lor(x_3)$
+
+      $\NE$: nepravdivá pro $1100$
+
+      $x_3:=0$, přidej $(x_3)$
+
+    .row:
+
+      $\varphi\lor(\lnot x_1)\lor(\lnot x_2)\lor(x_3)\lor(x_4)$
+
+      $\NE$: nepravdivá pro $1100$
+
+      $x_4:=0$, přidej $(x_4)$
+
+  Výsledek $x=1100$ po $1+4=5$ dotazech; $\varphi(1100)=0$.
+
+
+.Exercise:
+  title: 'Typová úloha 2.16 [6 bodů]'
+  label: typ-2-16
+
+  Máte k dispozici orákulum pro problém $\prob{0-1 ILP}$ ("úloha 11.12"#un-11-12): pro celočíselnou matici $A$ typu
+  $p\times n$ a celočíselný vektor $b$ délky $p$ v jednom kroku odpoví, zda existuje $x\in\{0,1\}^n$ s $Ax\ge b$.
+  Pomocí orákula "najděte".notion takové $x$, nebo oznamte, že neexistuje. Zdůvodněte, proč je výstup správný,
+  a určete počet dotazů vzhledem k $n$. Postup proveďte pro soustavu
+  $x_1+x_2+x_3+x_4\ge2$, $x_1+x_2\le1$, $x_1+x_3\le1$, $x_1+x_4\le1$, $x_2+x_4\le1$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{0-1 ILP}$ – nalezení přípustného $x$ $\to$ $\prob{0-1 ILP}$ – rozhodovací verze.
+  Jak: proměnné postupně fixujeme novým řádkem soustavy a orákulem hlídáme, že soustava zůstává řešitelná.
+
+
+  "Fixace proměnné.".notion Podmínku $x_i=1$ zapíšeme řádkem $x_i\ge1$, podmínku $x_i=0$ řádkem $-x_i\ge0$
+  (pro $x_i\in\{0,1\}$ je to $x_i\le0$). Oba jsou ve tvaru „řádek $A$ krát $x$ $\ge$ číslo“, takže přidáním
+  dostaneme zase instanci $\prob{0-1 ILP}$. (Stejně dobře lze $x_i$ dosadit: sloupec $i$ vypustit a při $x_i=1$
+  ho odečíst od $b$.) Značení: $O(A,b)$ je odpověď orákula.
+
+
+  "Algoritmus.".notion
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(A,b)$. Při $\NE$ řešení neexistuje – konec.
+
+    .item:
+
+      Pro $i=1,\dots,n$: zeptej se na soustavu s přidaným řádkem $x_i\ge1$. Při $\ANO$ polož $x_i:=1$ a řádek
+      v soustavě nech, při $\NE$ polož $x_i:=0$ a do soustavy místo něj přidej řádek $-x_i\ge0$.
+
+    .item:
+
+      Vydej $(x_1,\dots,x_n)$.
+
+
+  "Invariant:".notion aktuální soustava má řešení v $\{0,1\}^n$ a každé její řešení splňuje $Ax\ge b$ a má
+  hodnoty $x_1,\dots,x_i$ zvolené algoritmem. Na začátku platí podle prvního dotazu. Krok $\ANO$: soustava
+  s $x_i\ge1$ je řešitelná podle orákula. Krok $\NE$: soustava je řešitelná (invariant), ale žádné řešení nemá
+  $x_i=1$, každé tedy má $x_i=0$ a splňuje i přidaný řádek $-x_i\ge0$. Řádky jen přidáváme, takže řešení aktuální
+  soustavy splňuje i $Ax\ge b$.
+
+
+  Po $n$ krocích má soustava řešení a všechny proměnné jsou fixované; jediné možné řešení je vydané $x$, a to
+  tedy splňuje $Ax\ge b$.
+
+
+  "Počet dotazů:".notion $1+n$. Dotazovaná soustava má $p+n$ řádků a čísla nejvýše tak velká jako ve vstupu,
+  takže je polynomiálně velká.
+
+
+  "Příklad.".notion V tvaru $Ax\ge b$ jsou podmínky $x_1+x_2+x_3+x_4\ge2$ a $-x_1-x_2\ge-1$, $-x_1-x_3\ge-1$,
+  $-x_1-x_4\ge-1$, $-x_2-x_4\ge-1$. Řešení jsou jen dvě, $0011$ a $0110$ (ověřeno všemi 16 vektory).
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      dotaz
+
+      odpověď
+
+      volba
+
+    .row:
+
+      $O(A,b)$
+
+      $\ANO$ (např. $0011$)
+
+      pokračuj
+
+    .row:
+
+      $+\ (x_1\ge1)$
+
+      $\NE$: pak $x_2=x_3=x_4=0$ a součet je jen $1$
+
+      $x_1:=0$, přidej $-x_1\ge0$
+
+    .row:
+
+      $+\ (x_2\ge1)$
+
+      $\ANO$ ($0110$)
+
+      $x_2:=1$
+
+    .row:
+
+      $+\ (x_3\ge1)$
+
+      $\ANO$ ($0110$)
+
+      $x_3:=1$
+
+    .row:
+
+      $+\ (x_4\ge1)$
+
+      $\NE$: $x_2+x_4\le1$
+
+      $x_4:=0$, přidej $-x_4\ge0$
+
+  Výsledek $x=0110$ po $1+4=5$ dotazech.
+
+
+  "Pozor:".notion orákulum odpovídá na otázku o $x\in\{0,1\}^n$. Kdyby orákulum řešilo obecné celočíselné $x$
+  (problém .reference:prob-ilp), musely by v soustavě zůstat řádky $0\le x_i\le1$, aby se odpovědi týkaly téže úlohy.
+
+
+.Exercise:
+  title: 'Typová úloha 2.17 [6 bodů]'
+  label: typ-2-17
+
+  Máte k dispozici orákulum pro problém $\prob{Latin Square Completion}$ ("úloha 14.1"#un-14-1): pro číslo $n$
+  a částečně vyplněnou tabulku $n\times n$ (množinu $P$ předepsaných trojic „řádek $r$, sloupec $s$, číslo $v$“)
+  v jednom kroku odpoví, zda lze tabulku "doplnit na latinský čtverec".notion (v každém řádku i sloupci je každé
+  z čísel $1,\dots,n$ právě jednou). Pomocí orákula "najděte".notion doplnění tabulky, nebo oznamte, že neexistuje.
+  Zdůvodněte, proč je výstup správný, a odhadněte počet dotazů vzhledem k $n$. Postup proveďte pro $n=3$
+  s předepsanými políčky $(1,1)=1$ a $(3,3)=3$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Latin Square Completion}$ – nalezení doplnění $\to$
+  $\prob{Latin Square Completion}$ – rozhodovací verze. Jak: prázdná políčka po jednom vyplňujeme a orákulem
+  hlídáme, že tabulka jde pořád doplnit.
+
+
+  "Algoritmus.".notion Značení: $O(P)$ je odpověď orákula pro tabulku s předepsanými políčky $P$.
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(P)$. Při $\NE$ doplnění neexistuje – konec.
+
+    .item:
+
+      Pro každé prázdné políčko $(r,s)$ (po řádcích): pro $v=1,\dots,n-1$ se ptej $O(P\cup\{(r,s,v)\})$; při
+      prvním $\ANO$ polož $P:=P\cup\{(r,s,v)\}$ a přejdi na další políčko. Odpověděl-li $\NE$ každý z $v\le n-1$,
+      polož $P:=P\cup\{(r,s,n)\}$ "bez dotazu".emphasize.
+
+    .item:
+
+      Vydej $P$ (teď je vyplněné každé políčko).
+
+
+  "Invariant:".notion tabulku $P$ lze doplnit na latinský čtverec. Na začátku platí podle prvního dotazu, přidání
+  s odpovědí $\ANO$ ho zachová podle orákula. Volba $v=n$ bez dotazu: podle invariantu existuje doplnění $L$
+  a v něm má políčko $(r,s)$ nějakou hodnotu $v^*$; pro $v^*\le n-1$ by orákulum na $P\cup\{(r,s,v^*)\}$
+  odpovědělo $\ANO$, tedy $v^*=n$ a doplnění $L$ dál existuje.
+
+
+  "Konec.".notion Po posledním políčku je vyplněná celá tabulka a podle invariantu ji lze doplnit; doplnění úplně
+  vyplněné tabulky je ona sama, takže $P$ je latinský čtverec, který rozšiřuje původní předpis.
+
+
+  "Počet dotazů:".notion nejvýše $1+(n-1)\cdot e\le1+(n-1)n^2=O(n^3)$, kde $e$ je počet prázdných políček. Každý
+  dotaz je tabulka $n\times n$, tedy polynomiálně velký vzhledem k velikosti tabulky (výstup sám má $n^2$ čísel).
+  Hodnoty, které už jsou v řádku nebo ve sloupci, lze přeskočit bez dotazu; počet dotazů v nejhorším případě to
+  nemění.
+
+
+  "Příklad.".notion $n=3$, $P=\{(1,1,1),(3,3,3)\}$. Doplnění je jediné (ověřeno výčtem všech 12 latinských
+  čtverců řádu 3), proto orákulum souhlasí jen s jeho hodnotami:
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      políčko
+
+      dotazy
+
+      hodnota
+
+    .row:
+
+      $(1,2)$
+
+      $v=1$: $\NE$ (v řádku už je), $v=2$: $\NE$
+
+      $3$ bez dotazu
+
+    .row:
+
+      $(1,3)$
+
+      $v=1$: $\NE$, $v=2$: $\ANO$
+
+      $2$
+
+    .row:
+
+      $(2,1)$
+
+      $v=1$: $\NE$, $v=2$: $\NE$
+
+      $3$ bez dotazu
+
+    .row:
+
+      $(2,2)$
+
+      $v=1$: $\NE$, $v=2$: $\ANO$
+
+      $2$
+
+    .row:
+
+      $(2,3)$
+
+      $v=1$: $\ANO$
+
+      $1$
+
+    .row:
+
+      $(3,1)$
+
+      $v=1$: $\NE$, $v=2$: $\ANO$
+
+      $2$
+
+    .row:
+
+      $(3,2)$
+
+      $v=1$: $\ANO$
+
+      $1$
+
+  Výsledek má řádky $1\,3\,2$, $3\,2\,1$, $2\,1\,3$; celkem $1+12=13$ dotazů. "Všimni si:".emphasize odpověď $\NE$
+  pro $(1,2)=2$ z řádku ani sloupce vidět není: řádek 1 by pak byl $1,2,3$, ale číslo $3$ už má sloupec 3
+  v políčku $(3,3)$. Takové globální důvody rozhoduje orákulum.
+
+
+.Exercise:
+  title: 'Typová úloha 2.18 [6 bodů]'
+  label: typ-2-18
+
+  Máte k dispozici orákulum pro problém $\prob{Subgraph Isomorphism}$ (.reference:cv-3-2): pro dva grafy $G$
+  a $H$ v jednom kroku odpoví, zda $G$ obsahuje "podgraf izomorfní s $H$".notion (ne nutně indukovaný). Pro grafy
+  $G=(V,E)$, $n=|V|$, $m=|E|$, a $H$ pomocí orákula "najděte".notion podgraf $G$ izomorfní s $H$ (vydejte jeho
+  vrcholy a hrany), nebo oznamte, že neexistuje. Zdůvodněte, proč je výstup správný, a odhadněte počet dotazů
+  vzhledem k $n$ a $m$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Subgraph Isomorphism}$ – nalezení kopie $H$ $\to$
+  $\prob{Subgraph Isomorphism}$ – rozhodovací verze. Jak: hrany a pak vrcholy grafu $G$ po jednom mažeme
+  a orákulem hlídáme, že kopie $H$ v grafu zůstává.
+
+
+  "Algoritmus.".notion Značení: $O(G',H)$ je odpověď orákula.
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(G,H)$. Při $\NE$ kopie neexistuje – konec.
+
+    .item:
+
+      $G':=G$. Pro každou hranu $e\in E$: zeptej se $O(G'-e,H)$; při $\ANO$ polož $G':=G'-e$, při $\NE$ hranu nech.
+
+    .item:
+
+      Pro každý vrchol $v\in V$: zeptej se $O(G'-v,H)$ ($v$ smažeme i s hranami, které mu zbyly); při $\ANO$
+      polož $G':=G'-v$, při $\NE$ vrchol nech.
+
+    .item:
+
+      Vydej vrcholy a hrany $G'$.
+
+
+  "Invariant:".notion $G'$ je podgraf $G$ a obsahuje podgraf izomorfní s $H$. Na začátku platí podle prvního
+  dotazu, mažeme jen při odpovědi $\ANO$.
+
+
+  "Proč zbude přesně kopie $H$.".notion Podle invariantu obsahuje výsledný $G'$ podgraf $K$ izomorfní s $H$.
+  Kdyby v $G'$ zůstala hrana nebo vrchol mimo $K$: v okamžiku, kdy jsme ho testovali, byl tehdejší graf nadgrafem
+  výsledného $G'$ (jen mažeme), takže i bez tohoto prvku obsahoval $K$ a orákulum by odpovědělo $\ANO$ – prvek by
+  byl smazaný. Spor. Tedy $G'=K$, výstup je izomorfní s $H$ a je to podgraf $G$.
+
+
+  "Počet dotazů:".notion $1+m+n=O(n^2)$, každý dotaz je na podgraf $G$ spolu s $H$. Úloha chce jen podgraf;
+  zobrazení $V(H)\to V(G')$ z odpovědí orákula přímo nevyčteme.
+
+
+  "Příklad (vzorový graf).".notion $H=C_6$ (kružnice na 6 vrcholech). Ve vzorovém grafu je jediná kružnice délky 6,
+  $b,c,d,f,h,g$ (ověřeno hrubou silou), proto orákulum dovolí smazat právě prvky mimo ni. Hrany v pořadí
+  $ab,ac,\dots,hf$: smazané jsou $ab$, $ac$, $de$, $ef$ ($\ANO$), ostatních šest dostane $\NE$. Vrcholy abecedně:
+  smazané jsou $a$ a $e$ (už bez hran), ostatní dostanou $\NE$. Celkem $1+10+8=19$ dotazů.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-15
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[ebad] (a)--(b) (a)--(c) (d)--(e) (e)--(f);
+      \draw[esel] (b)--(c) (c)--(d) (d)--(f) (b)--(g) (g)--(h) (h)--(f);
+      \foreach \n in {b,c,d,f,g,h} \node[vsel] at (\n) {$\n$};
+      \foreach \n in {a,e} \node[vbad] at (\n) {$\n$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{červeně}}: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {zbude kopie $C_6$: $b,c,d,f,h,g$};
+
+  Výsledek pro $H=C_6$. "Všimni si:".emphasize nejdřív se mažou hrany, pak vrcholy, které zůstaly mimo kopii;
+  pořadí fází na správnosti nic nemění, argument „prvek mimo $K$ by se dal smazat“ platí pro oba druhy prvků.
+
+
+.Exercise:
+  title: 'Typová úloha 2.19 [6 bodů]'
+  label: typ-2-19
+
+  Problém $\prob{Disjoint Paths}$: "Vstup:".notion graf $G=(V,E)$ a dvojice vrcholů $(s_1,t_1),\dots,(s_p,t_p)$,
+  všech $2p$ vrcholů navzájem různých. "Otázka:".notion existují cesty $P_1,\dots,P_p$, kde $P_i$ vede z $s_i$ do $t_i$,
+  které jsou po dvou "vrcholově disjunktní".notion? Máte k dispozici orákulum pro tento problém. Pomocí orákula
+  "najděte".notion takové cesty (vydejte pořadí vrcholů každé z nich), nebo oznamte, že neexistují. Zdůvodněte,
+  proč je výstup správný, a odhadněte počet dotazů vzhledem k $m=|E|$. Postup proveďte na vzorovém grafu pro dvojice
+  $(a,e)$ a $(g,f)$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Disjoint Paths}$ – nalezení cest $\to$ $\prob{Disjoint Paths}$ – rozhodovací
+  verze. Jak: hrany po jedné mažeme a orákulem hlídáme, že disjunktní cesty v grafu zůstávají; zbylé hrany pak
+  tvoří přesně hledané cesty.
+
+
+  "Algoritmus.".notion Značení: $O(G')$ je odpověď orákula pro graf $G'$ a pevné dvojice.
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(G)$. Při $\NE$ cesty neexistují – konec.
+
+    .item:
+
+      $G':=G$. Pro každou hranu $e\in E$: zeptej se $O(G'-e)$; při $\ANO$ polož $G':=G'-e$, při $\NE$ hranu nech.
+
+    .item:
+
+      Bez orákula: pro každé $i$ jdi z $s_i$ po hranách $G'$ (vždy do souseda, ze kterého jsi nepřišel), dokud
+      nedojdeš do $t_i$; vydej prošlé vrcholy jako $P_i$.
+
+
+  "Invariant:".notion $G'$ obsahuje vrcholově disjunktní cesty pro všechny dvojice. Na začátku platí podle
+  prvního dotazu, hranu mažeme jen při $\ANO$.
+
+
+  "Proč zbudou přesně cesty.".notion Podle invariantu má výsledný $G'$ systém cest $P_1,\dots,P_p$. Kdyby v $G'$
+  zůstala hrana $e$, která na žádné $P_i$ neleží: při testu $e$ byl tehdejší graf nadgrafem $G'$, takže i bez $e$
+  obsahoval $P_1,\dots,P_p$ a orákulum by řeklo $\ANO$. Spor. Hrany $G'$ jsou tedy přesně hrany cest
+  $P_1,\dots,P_p$. Protože jsou cesty vrcholově disjunktní, má v $G'$ vrchol $s_i$ i $t_i$ stupeň 1, vnitřní vrcholy
+  cest stupeň 2 a ostatní vrcholy stupeň 0. Krok 3 proto z $s_i$ projde právě cestu $P_i$ a skončí v $t_i$.
+
+
+  "Počet dotazů:".notion $1+m$, každý dotaz je na podgraf $G$ se stejnými dvojicemi. Krok 3 je lineární
+  v $n+m$.
+
+
+  "Příklad (vzorový graf).".notion Dvojice $(a,e)$ a $(g,f)$. Systémy cest jsou jen dva: $a,c,d,e$ nebo $a,b,c,d,e$,
+  vždy s $g,h,f$ (ověřeno hrubou silou; přes $f$ ani $g$ první cesta vést nesmí). Hrany v pořadí $ab,ac,\dots,hf$:
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      hrana
+
+      odpověď $O(G'-e)$
+
+      proč
+
+    .row:
+
+      $ab$
+
+      $\ANO$, smazána
+
+      zbývá $a,c,d,e$
+
+    .row:
+
+      $ac$
+
+      $\NE$
+
+      bez $ab$ i $ac$ je $a$ izolovaný
+
+    .row:
+
+      $bc$
+
+      $\ANO$, smazána
+
+      na systému $a,c,d,e$ / $g,h,f$ neleží
+
+    .row:
+
+      $cd$, $de$
+
+      $\NE$
+
+      jediná zbylá cesta z $a$ do $e$
+
+    .row:
+
+      $df$, $ef$, $bg$
+
+      $\ANO$, smazány
+
+      neleží na cestách
+
+    .row:
+
+      $gh$, $hf$
+
+      $\NE$
+
+      jediná cesta z $g$ do $f$ mimo $a,c,d,e$
+
+  Zbude $P_1=a,c,d,e$ a $P_2=g,h,f$ po $1+10=11$ dotazech.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-16
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[ebad] (a)--(b) (b)--(c) (d)--(f) (e)--(f) (b)--(g);
+      \draw[esel] (a)--(c) (c)--(d) (d)--(e) (g)--(h) (h)--(f);
+      \foreach \n in {b,c,d,h} \node[v] at (\n) {$\n$};
+      \foreach \n in {a,e,g,f} \node[vsel] at (\n) {$\n$};
+      \node[font=\scriptsize] at ($(a)+(0,0.42)$) {$s_1$};
+      \node[font=\scriptsize] at ($(e)+(0,0.42)$) {$t_1$};
+      \node[font=\scriptsize] at ($(g)+(0,-0.42)$) {$s_2$};
+      \node[font=\scriptsize] at ($(f)+(0.42,0)$) {$t_2$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {$P_1=a,c,d,e$, $P_2=g,h,f$};
+
+  Výsledek na vzorovém grafu. "Všimni si:".emphasize kdyby se hrany testovaly v jiném pořadí (třeba $ac$ před
+  $ab$), mohla by zbýt druhá možnost $a,b,c,d,e$; obě jsou správná odpověď.
+
+
+.Exercise:
+  title: 'Typová úloha 2.20 [6 bodů]'
+  label: typ-2-20
+
+  Máte k dispozici orákulum pro problém $\prob{Steiner Tree}$ (problém .reference:prob-steiner): pro graf $H$,
+  množinu terminálů $R$ a číslo $k$ v jednom kroku odpoví, zda v $H$ existuje strom s nejvýše $k$ hranami, který
+  obsahuje všechny terminály. Pro graf $G=(V,E)$, $m=|E|$, terminály $R\subseteq V$, $|R|\ge2$, a "zadané".emphasize
+  číslo $k$ pomocí orákula "najděte".notion takový strom (vydejte jeho hrany), nebo oznamte, že neexistuje.
+  Zdůvodněte, proč je výstup správný, a odhadněte počet dotazů vzhledem k $m$. Postup proveďte na vzorovém grafu
+  pro $R=\{a,e,g\}$ a $k=5$.
+
+
+.Solution:
+
+  "Redukce s orákulem:".notion $\prob{Steiner Tree}$ – nalezení stromu $\to$ $\prob{Steiner Tree}$ – rozhodovací
+  verze. Jak: hrany po jedné mažeme a orákulem (se stále stejnými $R$ a $k$) hlídáme, že vhodný strom v grafu
+  zůstává.
+
+
+  "Algoritmus.".notion Značení: $O(H)$ je odpověď orákula na $(H,R,k)$.
+
+  .enumerate:
+
+    .item:
+
+      Zeptej se $O(G)$. Při $\NE$ strom neexistuje – konec.
+
+    .item:
+
+      $G':=G$. Pro každou hranu $e\in E$: zeptej se $O(G'-e)$; při $\ANO$ polož $G':=G'-e$, při $\NE$ hranu nech.
+
+    .item:
+
+      Vydej hrany $G'$.
+
+
+  "Invariant:".notion $G'$ obsahuje strom s nejvýše $k$ hranami, který obsahuje $R$. Na začátku platí podle prvního
+  dotazu, hranu mažeme jen při $\ANO$.
+
+
+  "Proč zbude přesně strom.".notion Podle invariantu obsahuje výsledný $G'$ takový strom $T$. Hrana $e\notin T$ by při
+  svém testu dostala $\ANO$ (tehdejší graf bez $e$ obsahoval $T$) a byla by smazaná. Hrany $G'$ jsou tedy přesně hrany
+  $T$: tvoří strom s nejvýše $k$ hranami, který obsahuje všechny terminály; zbylé vrcholy $G'$ jsou izolované.
+
+
+  "Počet dotazů:".notion $1+m$, každý dotaz je na podgraf $G$ se stejnými $R$ a $k$.
+
+
+  "Nejmenší strom.".notion Kdyby $k$ zadané nebylo a hledal se strom s nejméně hranami, přidá se krok 1 jako
+  v "úloze 2.2"#typ-2-2: odpověď je monotónní v $k$ a nejmenší strom má nejvýše $n-1$ hran, takže binárním
+  vyhledáváním na $[1,n-1]$ stačí $\lceil\log_2(n-1)\rceil$ dotazů; pak mazání s přesným optimem.
+
+
+  "Příklad (vzorový graf).".notion $R=\{a,e,g\}$, $k=5$. Se 4 hranami strom neexistuje, s 5 hranami jsou čtyři:
+  $\{ab,ac,cd,de,bg\}$, $\{ab,bc,cd,de,bg\}$, $\{ac,bc,cd,de,bg\}$ a $\{ab,ef,bg,gh,hf\}$ (ověřeno hrubou silou).
+  Hrany v pořadí $ab,ac,\dots,hf$: smazání $ab$ projde ($\ANO$), a tím zbude jediný strom $\{ac,bc,cd,de,bg\}$
+  (jediný ze čtyř bez $ab$). Jeho hrany $ac,bc,cd,de,bg$ dostanou $\NE$, ostatní $df,ef,gh,hf$ dostanou $\ANO$.
+  Celkem $1+10=11$ dotazů.
+
+  .centered:
+
+    !tikz:
+      filename: 17b-self-redukce-17
+      options: 'x=1.5cm,y=1.3cm'
+
+      \foreach \n/\x/\y in {a/1.0/3,b/0.5/2,c/1.5/2,d/2.6/2,e/3.1/3,f/3.6/2,g/1.0/1,h/3.1/1} \coordinate (\n) at (\x,\y);
+      \draw[ebad] (a)--(b) (d)--(f) (e)--(f) (g)--(h) (h)--(f);
+      \draw[esel] (a)--(c) (b)--(c) (c)--(d) (d)--(e) (b)--(g);
+      \foreach \n in {b,c,d,f,h} \node[v] at (\n) {$\n$};
+      \foreach \n in {a,e,g} \node[vsel] at (\n) {$\n$};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.6) {\textcolor{rej}{\textbf{čárkovaně}}: smazáno (\ANO)};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,2.2) {\textcolor{acc!80!black}{\textbf{zeleně}}: \NE, zůstane};
+      \node[font=\scriptsize,align=left,anchor=west] at (4.2,1.8) {terminály $a,e,g$ (zeleně), 5 hran};
+
+  Výsledný Steinerův strom; Steinerovy vrcholy $b,c,d$ jsou použité, $f,h$ zůstaly izolované.

@@ -139,7 +139,9 @@ například mimo jiné požadavek na čas, prostor, (ne)determinismus.“ (6 bod
   s diagramem) $\to$ "1.2"#typ-1-2 (dvě kola párování; první nedeterminismus) $\to$ "1.4"#typ-1-4 (uhodnutý
   prostředek) $\to$ "1.10"#typ-1-10 (uhodnutá dvojice bloků; ukazatele místo kopie) $\to$ "1.7"#typ-1-7
   (hladové párování) $\to$ "1.6"#typ-1-6 (sčítání s přenosem) $\to$ "1.5"#typ-1-5 (součin, tři pásky)
-  $\to$ "1.8"#typ-1-8 (cyklický posun, nejtěžší).
+  $\to$ "1.8"#typ-1-8 (cyklický posun). Nad úrovní testu jsou podobně jako 1.8 i "1.11"#typ-1-11 (délka
+  třetiny bez oddělovače, kopie čtená pozpátku i popředu) a "1.12"#typ-1-12 (binární čítač a amortizovaný
+  odhad času).
 
 
 
@@ -2162,3 +2164,570 @@ například mimo jiné požadavek na čas, prostor, (ne)determinismus.“ (6 bod
   větev stroje z části a) má jen $2n+1$ kroků. Část b) je tentýž algoritmus „rozbalený“: dvojici $(i,j)$,
   kterou stroj v a) hádá, prochází deterministický stroj cyklem a místo kopie $w_i$ si pamatuje jen začátek
   $p$. Typická chyba v a): hádat $w_i$ symbol po symbolu bez vazby na vstup; taková větev nemusí skončit.
+
+
+.Exercise:
+  title: 'Typová úloha 1.11 [6 bodů]'
+  label: typ-1-11
+
+  Pro slovo $w$ označme $w^R$ jeho zrcadlové obrácení (např. $(abb)^R=bba$). Uvažujte jazyk nad abecedou
+  $\{a,b\}$
+
+  .equation:
+
+    L = \{\, w\,w^R\,w \mid w\in\{a,b\}^* \,\}.
+
+  Např. $\varepsilon\in L$, $aaa\in L$, $abbaab\in L$ ($w=ab$), $bbb\in L$, $aba\notin L$, $abba\notin L$,
+  $abbaba\notin L$, $aabbaa\notin L$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Popište "deterministický dvoupáskový".notion Turingův stroj, který rozhoduje $L$ v čase $O(n)$.
+      Uveďte myšlenku, význam stavů (nebo fází výpočtu) a odhad času.
+
+    .item:
+
+      Popište "deterministický".notion Turingův stroj se vstupní páskou pouze pro čtení, který rozhoduje $L$
+      s "pracovním prostorem".notion $O(\log n)$. Zdůvodněte odhad prostoru.
+      "(Formální přechodovou funkci nepožadujeme.)".emphasize
+
+
+.Solution:
+
+  "a) Dvoupáskový stroj v čase $O(n)$".notion
+
+
+  "Myšlenka.".notion Mezi třetinami slova není žádný oddělovač, takže stroj nejdřív musí zjistit
+  $m=|w|=n/3$. Projde vstup a za každou trojici přečtených symbolů zapíše na pásku 2 jednu značku $\sharp$
+  (zbytek po dělení třemi si nese ve stavu). Pak obě hlavy převine na začátek a značky použije jako
+  „pravítko“ délky $m$: přepíše je prvními $m$ symboly vstupu, tím vznikne kopie $w$ a hlava 1 stojí
+  přesně na začátku druhé třetiny. Druhou třetinu porovná s kopií čtenou "pozpátku".emphasize (jako
+  u palindromů v příkladu .reference:ex-palin), třetí s kopií čtenou "popředu".emphasize (jako
+  v "typové úloze 1.1"#typ-1-1). Stroj tedy skládá tři známé kroky; nový je jen první z nich.
+
+
+  "Pásky.".notion Vstup leží v buňkách $1,\dots,n$ pásky 1, buňky $0$ a $n+1$ jsou $\blank$; obě hlavy
+  začínají v buňce 1. Páska 1 se nepřepisuje, hlava 1 přejede vstup doprava, vrátí se na začátek a znovu
+  jde doprava. Páska 2 nese nejdřív $m$ značek $\sharp$ v buňkách $1,\dots,m$, pak ve stejných buňkách
+  kopii první třetiny.
+
+
+  "Stavy a jejich význam".notion ($x\in\{a,b\}$, $s$ libovolný symbol, $\qR$ ve všech nevypsaných situacích):
+
+  .description:
+
+    .ditem:
+      bullet: '$d_0$ (počáteční), $d_1$, $d_2$:'
+
+      hlava 1 jde doprava; bylo přečteno $t$ symbolů, $t\equiv r\pmod 3$ ve stavu $d_r$, a na pásce 2 je
+      $\lceil t/3\rceil$ značek, hlava 2 stojí za nimi. Na $\blank$ ve stavu $d_0$ je $n=3m$ a na pásce 2
+      je přesně $m$ značek; na $\blank$ v $d_1$ nebo $d_2$ není $n$ dělitelné třemi.
+
+    .ditem:
+      bullet: '$\mathit{rew}$:'
+
+      hlava 1 couvá k $\blank$ před vstupem, hlava 2 couvá po značkách a na $\blank$ před nimi čeká
+      (značek je $m\le n$, hlava 2 je tam dřív).
+
+    .ditem:
+      bullet: '$\mathit{copy}$:'
+
+      hlava 1 stojí na $k$-tém symbolu vstupu, hlava 2 na $k$-té značce; značka se přepíše tím symbolem.
+      Když hlava 2 dojde za značky, je $k=m+1$: kopie $w$ je hotová a hlava 1 stojí na začátku druhé třetiny.
+
+    .ditem:
+      bullet: '$\mathit{rev}$:'
+
+      hlava 1 stojí na pozici $m+k$, hlava 2 na buňce $m+1-k$ kopie a předchozích $k-1$ dvojic se shodovalo.
+      Když hlava 2 přejede začátek kopie, stojí hlava 1 na pozici $2m+1$, na začátku třetí třetiny.
+
+    .ditem:
+      bullet: '$\mathit{fwd}$:'
+
+      hlava 1 stojí na pozici $2m+k$, hlava 2 na buňce $k$ kopie a předchozích $k-1$ dvojic se shodovalo.
+
+
+  "Přechodová funkce".notion $\delta(q,s_1,s_2)=(q',s_1',s_2',D_1,D_2)$:
+
+  .table:
+    columns: 'lll'
+
+    .row:
+      head: true
+
+      stav
+
+      přechod
+
+      význam
+
+    .row:
+
+      $d_0$
+
+      $\delta(d_0,x,\blank)=(d_1,x,\sharp,\Rgt,\Rgt)$
+
+      začátek trojice: jedna značka
+
+    .row:
+
+      ~
+
+      $\delta(d_0,\blank,\blank)=(\mathit{rew},\blank,\blank,\Lft,\Lft)$
+
+      $n=3m$, převíjej
+
+    .row:
+
+      $d_1$
+
+      $\delta(d_1,x,\blank)=(d_2,x,\blank,\Rgt,\Stay)$
+
+      druhý symbol trojice
+
+    .row:
+
+      $d_2$
+
+      $\delta(d_2,x,\blank)=(d_0,x,\blank,\Rgt,\Stay)$
+
+      třetí symbol trojice
+
+    .row:
+
+      $\mathit{rew}$
+
+      $\delta(\mathit{rew},x,\sharp)=(\mathit{rew},x,\sharp,\Lft,\Lft)$
+
+      obě hlavy couvají
+
+    .row:
+
+      ~
+
+      $\delta(\mathit{rew},x,\blank)=(\mathit{rew},x,\blank,\Lft,\Stay)$
+
+      hlava 2 už čeká před značkami
+
+    .row:
+
+      ~
+
+      $\delta(\mathit{rew},\blank,\blank)=(\mathit{copy},\blank,\blank,\Rgt,\Rgt)$
+
+      obě hlavy na buňku 1
+
+    .row:
+
+      $\mathit{copy}$
+
+      $\delta(\mathit{copy},x,\sharp)=(\mathit{copy},x,x,\Rgt,\Rgt)$
+
+      značku přepiš symbolem $w$
+
+    .row:
+
+      ~
+
+      $\delta(\mathit{copy},s,\blank)=(\mathit{rev},s,\blank,\Stay,\Lft)$
+
+      značky došly, hlava 1 na pozici $m+1$
+
+    .row:
+
+      $\mathit{rev}$
+
+      $\delta(\mathit{rev},x,x)=(\mathit{rev},x,x,\Rgt,\Lft)$
+
+      druhá třetina proti kopii pozpátku
+
+    .row:
+
+      ~
+
+      $\delta(\mathit{rev},s,\blank)=(\mathit{fwd},s,\blank,\Stay,\Rgt)$
+
+      kopie přečtena, hlava 2 na její začátek
+
+    .row:
+
+      $\mathit{fwd}$
+
+      $\delta(\mathit{fwd},x,x)=(\mathit{fwd},x,x,\Rgt,\Rgt)$
+
+      třetí třetina proti kopii popředu
+
+    .row:
+
+      ~
+
+      $\delta(\mathit{fwd},\blank,\blank)=(\qA,\dots)$
+
+      všechny dvojice se shodovaly
+
+    .row:
+
+      ~
+
+      ostatní situace $\to\qR$
+
+      $n$ není dělitelné třemi; neshoda $(a,b)$ nebo $(b,a)$
+
+
+  .centered:
+
+    !tikz:
+      filename: 17a-turinguv-stroj-14
+
+      \def\row#1#2#3#4#5#6{%
+        \node[font=\small\sffamily\bfseries,anchor=east] at (-0.4,#1+0.9) {#2};
+        \node[font=\scriptsize,anchor=east] at (-0.2,#1+0.35) {páska 1};
+        \typtape{0}{#1+0.35}{\blank,a,b,b,a,a,b,\blank}{#3}
+        \node[font=\scriptsize,anchor=east] at (-0.2,#1-0.95) {páska 2};
+        \typtape{0}{#1-0.95}{#4}{#5}
+        \node[note,anchor=west,text width=58mm,align=left] at (6.0,#1-0.3) {\hyphenpenalty=10000\relax #6\par};}
+      \row{0}{Konec $d_r$}{8}{\blank,$\sharp$,$\sharp$,\blank,\blank,\blank,\blank,\blank}{4}{$d_0$ čte $(\blank,\blank)$: $n=6$ je dělitelné třemi, na pásce 2 jsou $m=2$ značky.}
+      \row{-3.0}{Konec copy}{4}{\blank,a,b,\blank,\blank,\blank,\blank,\blank}{4}{Po převinutí $\mathit{copy}$ přepsalo značky na $w=ab$. Hlava 2 čte $\blank$, hlava 1 stojí na začátku druhé třetiny.}
+      \row{-6.0}{Fáze rev}{5}{\blank,a,b,\blank,\blank,\blank,\blank,\blank}{2}{$\mathit{rev}$: druhá třetina $ba$ proti kopii zprava doleva, teď druhá dvojice $(a,a)$.}
+      \row{-9.0}{Konec fwd}{8}{\blank,a,b,\blank,\blank,\blank,\blank,\blank}{4}{$\mathit{fwd}$: třetí třetina $ab$ proti kopii zleva doprava; $(\blank,\blank)$ $\Rightarrow$ $\qA$ po $23$ krocích.}
+
+  Výpočet stroje z části a) na vstupu $abbaab$ ($n=6$, $w=ab$). "Všimni si:".emphasize značky z první
+  fáze odměří délku třetiny a kopie pak vznikne přesně na jejich místě.
+
+
+  "Správnost.".notion Fáze $d_r$ skončí v $d_0$, právě když $n=3m$, a nechá na pásce 2 přesně $m$ značek.
+  Fáze $\mathit{copy}$ z nich udělá kopii $u=w_1\dots w_m$ první třetiny vstupu (tady $w_k$ je $k$-tý
+  symbol vstupu). Fáze $\mathit{rev}$ projde, právě když symbol na pozici $m+k$ je roven $u_{m+1-k}$ pro
+  $k=1,\dots,m$, tj. druhá třetina je $u^R$. Fáze $\mathit{fwd}$ projde, právě když třetí třetina je $u$;
+  obě hlavy pak čtou $\blank$ současně, protože třetina má délku $m$. Stroj tedy přijme, právě když vstup
+  je $u\,u^R\,u$. Naopak je-li vstup $w\,w^R\,w$, je $|w|=n/3=m$ a $u=w$, takže všechna porovnání projdou.
+  Pro $\varepsilon$: $d_0$ čte $(\blank,\blank)$, $\mathit{rew}$, $\mathit{copy}$ a $\mathit{rev}$ udělají
+  po jednom kroku a $\mathit{fwd}$ čte $(\blank,\blank)$: přijme po 5 krocích. Slovo $aba$ ($m=1$) zamítne
+  $\mathit{rev}$ na dvojici $(b,a)$.
+
+
+  "Čas.".notion Fáze $d_r$ má $n+1$ kroků (hlava 1 přejede vstup a přečte $\blank$), $\mathit{rew}$ také
+  $n+1$ (hlava 1 dojede z buňky $n$ do buňky $0$ a jeden krok doprava), $\mathit{copy}$, $\mathit{rev}$
+  i $\mathit{fwd}$ po $m+1$ krocích. Celkem nejvýše $2(n+1)+3(m+1)=3n+5$ kroků (zamítnutá slova skončí
+  dřív), čas je $O(n)$ a stroj vždy zastaví.
+
+
+  "b) Logaritmický pracovní prostor".notion
+
+
+  "Myšlenka.".notion Kopie první třetiny by zabrala $n/3$ buněk. Místo ní si stroj spočítá binárně
+  $m=n/3$ a pro každé $i=1,\dots,m$ porovná tři pozice vstupu: $i$-tý symbol první třetiny (pozice $i$),
+  $i$-tý symbol od konce druhé třetiny (pozice $2m+1-i$) a $i$-tý symbol třetí třetiny (pozice $2m+i$).
+
+
+  "Pracovní pásky".notion nesou tři binární čítače, každý na vlastní pásce s nejnižším bitem vlevo: $m$
+  (délka třetiny), $i$ (index) a $c$ (pracovní kopie pro přesun hlavy). Zbytek po dělení třemi, přečtený
+  symbol a fázi nese stav.
+
+
+  "Fáze výpočtu.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Délka třetiny.".notion Jeden průchod vstupem; stav nese počet přečtených symbolů modulo 3 a pokaždé,
+      když se zbytek vrátí na 0, stroj přičte $m:=m+1$. Je-li na konci zbytek nenulový, zamítni. Jinak je
+      $m=n/3$.
+
+    .item:
+
+      "Porovnání.".notion Pro $i=1,\dots,m$: přesuň vstupní hlavu na pozici $i$ a symbol $\sigma$ si
+      zapamatuj ve stavu. Pak ji přesuň na pozici $2m+1-i$ a porovnej se $\sigma$, nakonec na pozici $2m+i$
+      a porovnej znovu. Při neshodě zamítni.
+
+    .item:
+
+      Prošla-li všechna $i$, přijmi.
+
+
+  "Přesun hlavy".notion nepotřebuje sčítání ani násobení čísel: hlava se vrátí na levý okraj ($\blank$
+  před vstupem), $c:=m$ a posouvá se doprava a odečítá od $c$, dokud není $c=0$; totéž ještě jednou
+  s $c:=m$, a stojí na pozici $2m$. Pro pozici $2m+i$ pak ještě $c:=i$ kroků doprava, pro pozici $2m+1-i$
+  jeden krok doprava a $c:=i$ kroků doleva. Pozici $i$ dá jediný posun o $c:=i$ od levého okraje. Operace
+  s čítači (přičtení, odečtení jedničky, test nuly, kopie) jsou jako v "úloze 1 b)"#ut-1 ukázkového testu.
+
+
+  "Správnost.".notion Slovo je v $L$, právě když $n=3m$ a pro $u=w_1\dots w_m$ je druhá třetina $u^R$
+  a třetí $u$. Druhá třetina zabírá pozice $m+1,\dots,2m$ a $u^R$ má na pozici $2m+1-i$ symbol $u_i$;
+  třetí třetina má na pozici $2m+i$ symbol $u_i$. Fáze 2 kontroluje přesně tyto rovnosti pro všechna $i$.
+
+
+  "Prostor.".notion Vždy $m\le n/3$, $i\le m$ a $c\le m$, takže každý ze tří čítačů zabere nejvýše
+  $\lceil\log_2(n+1)\rceil$ buněk, celkem $3\lceil\log_2(n+1)\rceil+O(1)=O(\log n)$ buněk pracovních pásek.
+  Pozice $2m+i$ se nikde nezapisuje: hlava ji „složí“ z posunů o $m$, $m$ a $i$. Vstupní páska se nepočítá
+  a stroj na ni nepíše. Stroj vždy zastaví, protože smyčku řídí čítač $i$ rostoucí k $m$ (čas je
+  polynomiální, zadání ho neomezuje).
+
+
+.Remark:
+  title: 'K typové úloze 1.11'
+
+  Proč je úloha nad úrovní testu: na rozdíl od $w\#w$ ("typová úloha 1.1"#typ-1-1) tu chybí oddělovač, a tak
+  se délka třetiny musí nejdřív spočítat; trik „jedna značka za každé tři symboly“ je potřeba vymyslet. Zbytek
+  jsou dvě známá porovnání s kopií. Typické chyby: zapomenout zamítnout $n$, které není dělitelné třemi;
+  porovnat druhou třetinu s kopií popředu (ověřilo by to $www$, ne $ww^Rw$); v části b) zkopírovat třetinu
+  na pracovní pásku ($\Theta(n)$ buněk). Slovo z $L$ obecně není palindrom: $abbaab$ obrácené je $baabba$,
+  takže stroj pro palindromy nepomůže.
+
+
+.Exercise:
+  title: 'Typová úloha 1.12 [6 bodů]'
+  label: typ-1-12
+
+  Uvažujte jazyk
+
+  .equation:
+
+    L = \{\, a^i b^{2^i} \mid i\ge 0 \,\}.
+
+  Např. $b\in L$ ($i=0$), $abb\in L$, $aabbbb\in L$, $a^3b^8\in L$, $\varepsilon\notin L$, $ab\notin L$,
+  $aabbb\notin L$, $ba\notin L$.
+
+  .enumerate:
+    type: a
+
+    .item:
+
+      Popište "deterministický dvoupáskový".notion Turingův stroj, který rozhoduje $L$ v čase $O(n)$.
+      Uveďte myšlenku, význam stavů a odhad času. Nápověda: počítejte symboly $b$ "binárně".emphasize na
+      pásce 2 a spočítejte, kolik bitů se "celkem".emphasize změní při $j$ přičteních jedničky.
+
+    .item:
+
+      Popište "deterministický".notion Turingův stroj se vstupní páskou pouze pro čtení, který rozhoduje $L$
+      s "pracovním prostorem".notion $O(\log n)$. Zdůvodněte odhad prostoru.
+      "(Formální přechodovou funkci nepožadujeme.)".emphasize
+
+
+.Solution:
+
+  "a) Dvoupáskový stroj v čase $O(n)$".notion
+
+
+  "Pozorování.".notion Pro $j\ge1$ platí $j=2^i$, právě když binární zápis $j$ psaný "od nejnižšího bitu".emphasize
+  je $0^i1$: $i$ nul a za nimi jediná jednička.
+
+
+  "Myšlenka.".notion Unární čárky jako v .reference:ut-1 tu nepomohou, protože se neporovnává $j$ s $i$, ale
+  $j$ s $2^i$. Stroj proto počítá symboly $b$ "binárně".emphasize na pásce 2, nejnižší bit vlevo. Po
+  přečtení vstupu se hlava 1 vrátí přes blok $b$ k bloku $a$ a pak jde doleva po $a$, zatímco hlava 2 jde
+  doprava po bitech: každému $a$ musí odpovídat bit $0$, za posledním $a$ musí přijít bit $1$ a za ním
+  konec čítače. Jedno přičtení jedničky může trvat dlouho (přenos přes všechny bity), ale "v součtu".emphasize
+  jsou přičtení levná, stejně jako snižování budíku v oddílu .reference:ch-ts-univerzalni-turinguv-stroj
+  (obr. .reference:fig-ts-budik).
+
+
+  "Pásky.".notion Páska 1 nese vstup a stroj ji nepřepisuje. Páska 2 nese binární čítač počtu dosud
+  přečtených $b$: nejnižší bit v buňce 1, vyšší bity doprava. Buňka 0 zůstává $\blank$ a slouží jako
+  zarážka, podle které hlava 2 pozná začátek čítače.
+
+
+  "Stavy a jejich význam".notion ($s\in\{0,1\}$, $y\in\{a,\blank\}$, $\qR$ ve všech nevypsaných situacích):
+
+  .description:
+
+    .ditem:
+      bullet: '$q_a$ (počáteční):'
+
+      čteme blok $a$, páska 2 je prázdná a hlava 2 stojí v buňce 1. $(a,\blank)$: $\Rgt,\Stay$.
+      $(b,\blank)$: první $b$, bez pohybu do $\mathit{inc}$. $(\blank,\blank)$: žádné $b$, $j=0\neq2^i$,
+      zamítni.
+
+    .ditem:
+      bullet: '$\mathit{inc}$:'
+
+      hlava 1 stojí na $b$, které se právě započítává, hlava 2 na bitu, kam došel přenos. $(b,1)$: zapiš $0$,
+      $\Stay,\Rgt$ (přenos pokračuje). $(b,0)$ a $(b,\blank)$: zapiš $1$, $\Stay,\Lft$, do $\mathit{ret}$
+      (přenos skončil). Na začátku přičítání stojí hlava 2 na nejnižším bitu; čte-li hlava 1 v tu chvíli
+      $\blank$, blok $b$ skončil: $\Lft,\Stay$, do $\mathit{back}$. Čte-li $a$, je $a$ za $b$: zamítni.
+
+    .ditem:
+      bullet: '$\mathit{ret}$:'
+
+      hlava 2 se vrací k nejnižšímu bitu. $(b,s)$: $\Stay,\Lft$. $(b,\blank)$: hlava 2 je na zarážce,
+      $\Rgt,\Rgt$ (hlava 1 na další symbol, hlava 2 na nejnižší bit), do $\mathit{inc}$.
+
+    .ditem:
+      bullet: '$\mathit{back}$:'
+
+      na pásce 2 je binárně $j$, hlava 2 čeká na nejnižším bitu a hlava 1 couvá přes blok $b$. $(b,s)$:
+      $\Lft,\Stay$. $(y,s)$: hlava 1 je na posledním $a$ (nebo na $\blank$ před vstupem, když $i=0$), bez
+      pohybu do $\mathit{cmp}$.
+
+    .ditem:
+      bullet: '$\mathit{cmp}$:'
+
+      hlava 1 jde doleva po bloku $a$, hlava 2 doprava po bitech; dosud každému $a$ odpovídal bit $0$.
+      $(a,0)$: $\Lft,\Rgt$. $(\blank,1)$: všechna $a$ spárována s nulami a další bit je $1$: $\Stay,\Rgt$,
+      do $\mathit{last}$. Jinak zamítni: $(a,1)$ znamená jedničku na bitu menším než $i$, $(a,\blank)$ příliš
+      krátký čítač ($j<2^i$), $(\blank,0)$ nulu na bitu $i$.
+
+    .ditem:
+      bullet: '$\mathit{last}$:'
+
+      $(\blank,\blank)$: za bitem $i$ už nic není, $j=2^i$, přijmi. $(\blank,s)$: vyšší bity, $j>2^i$, zamítni.
+
+
+  .centered:
+
+    !tikz:
+      filename: 17a-turinguv-stroj-15
+
+      \node[st,initial,initial text=] (qa) at (0,0) {$q_a$};
+      \node[st] (inc) at (5,0) {$\mathit{inc}$};
+      \node[st] (ret) at (10,0) {$\mathit{ret}$};
+      \node[st] (back) at (10,-4) {$\mathit{back}$};
+      \node[st] (cmp) at (5,-4) {$\mathit{cmp}$};
+      \node[st] (last) at (0,-4) {$\mathit{last}$};
+      \node[stacc] (acc) at (0,-7) {\qA};
+      \draw[tr] (qa) edge[loop above] node[lab]{$(a,\blank)/(a,\blank),\ \Rgt,\Stay$} (qa);
+      \draw[tr] (qa) -- node[lab,above]{$(b,\blank)$, $\Stay,\Stay$} (inc);
+      \draw[tr] (inc) edge[loop above] node[lab]{$(b,1)/(b,0),\ \Stay,\Rgt$} (inc);
+      \draw[tr] (inc) to[bend left=18] node[lab,above,align=center]{$(b,0)/(b,1),\ \Stay,\Lft$\\$(b,\blank)/(b,1),\ \Stay,\Lft$} (ret);
+      \draw[tr] (ret) to[bend left=18] node[lab,below]{$(b,\blank),\ \Rgt,\Rgt$} (inc);
+      \draw[tr] (ret) edge[loop above] node[lab]{$(b,s),\ \Stay,\Lft$} (ret);
+      \draw[tr] (inc) -- node[lab,above,sloped,pos=0.45]{$(\blank,s),\ \Lft,\Stay$} (back);
+      \draw[tr] (back) edge[loop right] node[lab,right]{$(b,s),\ \Lft,\Stay$} (back);
+      \draw[tr] (back) -- node[lab,below]{$(y,s),\ \Stay,\Stay$} (cmp);
+      \draw[tr] (cmp) edge[loop below] node[lab]{$(a,0),\ \Lft,\Rgt$} (cmp);
+      \draw[tr] (cmp) -- node[lab,below]{$(\blank,1),\ \Stay,\Rgt$} (last);
+      \draw[tr] (last) -- node[lab,right]{$(\blank,\blank)$} (acc);
+      \node[note,anchor=west,text width=80mm,align=left] at (2.2,-7) {$s\in\{0,1\}$, $y\in\{a,\blank\}$; u hran bez lomítka se nic nepřepisuje; nevypsané situace vedou do $\qR$};
+
+  Stavový diagram stroje z části a). "Všimni si:".emphasize dvojice $\mathit{inc}$, $\mathit{ret}$ je jedno
+  přičtení jedničky; hlava 1 při něm stojí na započítávaném $b$.
+
+
+  "Průběh čítače".notion na vstupu $aabbbb$ (bity od nejnižšího; „kroků“ je počet kroků v $\mathit{inc}$
+  a $\mathit{ret}$ při tomto přičtení):
+
+  .table:
+    columns: 'cccc'
+
+    .row:
+      head: true
+
+      přečteno $b$
+
+      $j$
+
+      páska 2
+
+      kroků
+
+    .row:
+
+      1
+
+      1
+
+      $1$
+
+      2
+
+    .row:
+
+      2
+
+      2
+
+      $01$
+
+      4
+
+    .row:
+
+      3
+
+      3
+
+      $11$
+
+      2
+
+    .row:
+
+      4
+
+      4
+
+      $001$
+
+      6
+
+  Pak $\mathit{back}$ vrátí hlavu 1 na druhé $a$ a $\mathit{cmp}$ čte $(a,0)$, $(a,0)$, $(\blank,1)$
+  a $\mathit{last}$ čte $(\blank,\blank)$: přijme po 27 krocích. Na $aabbb$ je čítač $11$ a $\mathit{cmp}$
+  zamítne hned na $(a,1)$.
+
+
+  "Správnost.".notion Stav $q_a$ a zákaz $(a,s)$ v $\mathit{inc}$ hlídají tvar $a^*b^*$ a $q_a$ zamítne
+  slovo bez $b$. Invariant přičítání: když $\mathit{inc}$ začíná přičítat, stojí hlava 2 na nejnižším bitu
+  a na pásce 2 je binárně počet dosud započítaných $b$; přičtení přepíše koncové jedničky na nuly a první
+  nulu (nebo $\blank$) na jedničku, to je přesně $+1$ (jako v .reference:cv-1-4). Po bloku $b$ je tedy na
+  pásce 2 binárně $j$ bez úvodních nul a $\mathit{cmp}$ s $\mathit{last}$ ověří, že zápis je $0^i1$, tj.
+  podle pozorování $j=2^i$.
+
+
+  "Čas.".notion Přičtení k hodnotě s $t$ jedničkami na nejnižších bitech trvá $t+1$ kroků v $\mathit{inc}$
+  a $t+1$ kroků v $\mathit{ret}$. Každý přenos přepíše jedničku na nulu a každá jednička vznikla jedním
+  z $j$ předchozích přičtení, takže součet všech $t$ je nejvýše $j$. Všech $j$ přičtení tedy stojí nejvýše
+  $2j+2j=4j$ kroků, i když jedno z nich může trvat $\Theta(\log n)$. K tomu $q_a$ dělá $i+1$ kroků,
+  přechod do $\mathit{back}$ jeden, $\mathit{back}$ nejvýše $j+1$, $\mathit{cmp}$ nejvýše $i+1$
+  a $\mathit{last}$ jeden. Celkem nejvýše $2i+5j+5\le5n+5$ kroků, čas je $O(n)$ a stroj vždy zastaví.
+
+
+  "b) Logaritmický pracovní prostor".notion
+
+
+  "Myšlenka.".notion Stejný test bez pásky 2: stroj spočítá binárně $A=\#a$ a $B=\#b$ a ověří, že zápis $B$
+  od nejnižšího bitu je $0^A1$.
+
+
+  "Pracovní pásky".notion nesou tři binární čítače s nejnižším bitem vlevo: $A$, $B$ a $c$. Fázi (čtu $a$,
+  čtu $b$) nese stav.
+
+
+  "Fáze výpočtu.".notion
+
+  .enumerate:
+
+    .item:
+
+      "Počty.".notion Jeden průchod vstupem: na $a$ ve fázi $b$ zamítni, jinak $A:=A+1$; na $b$ přejdi do
+      fáze $b$ a $B:=B+1$.
+
+    .item:
+
+      "Test mocniny.".notion Je-li $B=0$, zamítni. Jinak $c:=A$ a hlava na pásce s $B$ jde od nejnižšího bitu
+      doprava. U každého bitu, za kterým ještě nějaký bit je: musí to být $0$ a musí být $c>0$, pak
+      $c:=c-1$; jinak zamítni. U nejvyššího bitu (za ním je $\blank$): je to $1$ (u čítače bez úvodních nul
+      vždy) a přijmi, právě když $c=0$.
+
+
+  "Správnost.".notion Fáze 1 ověří tvar $a^Ab^B$. Fáze 2 přijme, právě když $B$ má nad nejvyšším bitem
+  přesně $A$ nižších bitů a všechny jsou nulové, tj. $B=2^A$.
+
+
+  "Prostor.".notion Vždy $A,B\le n$ a $c\le A$, takže každý čítač zabere nejvýše $\lceil\log_2(n+1)\rceil$
+  buněk, celkem $3\lceil\log_2(n+1)\rceil+O(1)=O(\log n)$. Pro slovo z $L$ je dokonce $A\le\log_2 n$, ale
+  na to se spoléhat nelze: pro vstup $a^n$ je $A=n$, a i tak stačí $\lceil\log_2(n+1)\rceil$ bitů. Vstupní
+  páska se nepočítá a nepíše se na ni. Stroj vždy zastaví: vstup čte jednou a test projde nejvýše
+  $\lceil\log_2(n+1)\rceil$ bitů.
+
+
+.Remark:
+  title: 'K typové úloze 1.12'
+
+  Proč je úloha nad úrovní testu: odhad času v a) nestačí udělat „po krocích“. Kdo řekne „jedno přičtení
+  stojí $O(\log n)$“, dostane jen $O(n\log n)$; lineární čas dá až "amortizace".emphasize, tj. součet přes
+  všechna přičtení. Typické chyby: zapomenout, že $b\in L$ ($i=0$) a $\varepsilon\notin L$ ($2^0=1$);
+  v b) tvrdit, že čítač $A$ má jen $O(\log\log n)$ bitů – to platí jen pro slova z $L$.
