@@ -535,9 +535,9 @@ Procvičování.
   "Velikost.".notion Proměnných $|P||M||D|(s-1)$; omezení $|P|+|M||D|s+|V||D|s$ (plus fixace (4) a obor).
 
 
-  "Malá instance.".notion Jeden den, $s=4$, místnosti $V$ ($100$ míst) a $M$ ($40$ míst); předměty $P_1$
+  "Malá instance.".notion Jeden den, $s=4$, místnosti $m_1$ ($100$ míst) a $m_2$ ($40$ míst); předměty $P_1$
   ($90$ studentů), $P_2$ ($35$) s vyučujícím $u_1$ a $P_3$ ($30$), $P_4$ ($60$) s vyučujícím $u_2$. Program má
-  $24$ proměnných a $4+8+8=20$ omezení. $P_1$ a $P_4$ musí do $V$ (prázdných $10+40$), $P_2$, $P_3$ nejlépe do $M$
+  $24$ proměnných a $4+8+8=20$ omezení. $P_1$ a $P_4$ musí do $m_1$ (prázdných $10+40$), $P_2$, $P_3$ nejlépe do $m_2$
   ($5+10$), takže optimum je aspoň $65$; rozvrh na obrázku ho dosáhne (řešič i hrubá síla: $65$).
 
   .centered:
@@ -549,14 +549,14 @@ Procvičování.
       \tikzset{bl/.style={draw=black!70,minimum height=6mm,minimum width=3.1cm,inner sep=0pt,font=\scriptsize,anchor=west}}
       \foreach \t in {1,...,4} \node[font=\scriptsize] at (\t-0.5,2.0) {slot \t};
       \foreach \x in {0,...,4} \draw[black!25] (\x,-0.45)--(\x,1.6);
-      \node[font=\scriptsize,anchor=east] at (-0.1,1) {$V$ (100)};
-      \node[font=\scriptsize,anchor=east] at (-0.1,0) {$M$ (40)};
+      \node[font=\scriptsize,anchor=east] at (-0.1,1) {$m_1$ (100)};
+      \node[font=\scriptsize,anchor=east] at (-0.1,0) {$m_2$ (40)};
       \node[bl,fill=defc!25] at (0.03,1) {$P_1$: 90, $u_1$};
       \node[bl,fill=exc!25] at (2.03,1) {$P_4$: 60, $u_2$};
       \node[bl,fill=exc!25] at (0.03,0) {$P_3$: 30, $u_2$};
       \node[bl,fill=defc!25] at (2.03,0) {$P_2$: 35, $u_1$};
 
-  Optimální rozvrh (modře $u_1$, zeleně $u_2$). "Všimni si:".emphasize $P_2$ nesmí do $M$ ve slotech $1$–$2$,
+  Optimální rozvrh (modře $u_1$, zeleně $u_2$). "Všimni si:".emphasize $P_2$ nesmí do $m_2$ ve slotech $1$–$2$,
   protože tam už $u_1$ přednáší $P_1$ – to hlídá omezení (3).
 
 
@@ -957,7 +957,7 @@ Procvičování.
 
   Obsazení spojů pro $W=4$ h (nahoře, $2$ řidiči) a $W=3$ h (dole, $3$ řidiči); číslo v pruhu je číslo spoje.
   "(Nad rámec přednášky:)".emphasize bez limitu $W$ je úloha pokrytí acyklického grafu cestami a řeší se
-  v polynomiálním čase párováním. S limitem $W$ je NP-těžká: když na sebe navazují všechny spoje, je to
+  v polynomiálním čase párováním. S limitem $W$ je NP-těžká: jedou-li spoje jeden po druhém a $N$ obsahuje všechny dvojice (dřívější, pozdější), je to
   $\prob{Bin Packing}$ (spoje jsou předměty velikosti $d_j$, řidiči koše kapacity $W$).
 
 
@@ -1370,7 +1370,8 @@ Procvičování.
   Cílem je minimalizovat celkovou cenu (role a přestavení).
 
 
-  Například pro $W=100$, šířky $45,30,20$, objednávku $5,9,6$, $c=10$ a $s=15$ stojí nejlevnější plán $100$:
+  Například pro $W=100$, šířky $45,30,20$, objednávku $5,9,6$, $c=10$, $s=15$, $K=2$ a seznam $P$ všech vzorů
+  stojí nejlevnější plán $100$:
   dvakrát vzor $30+30+20+20$ a pětkrát vzor $45+30+20$.
 
 
@@ -1445,8 +1446,8 @@ Procvičování.
   "Příklad ze zadání".notion "(ověřeno hrubou silou)".emphasize: maximálních vzorů pro šířky $45,30,20$ je sedm.
   Celková šířka objednávky je $5\cdot45+9\cdot30+6\cdot20=615$, takže potřebujeme aspoň $7$ rolí. Jediný vzor
   nestačí na $7$ rolí; nejlepší jednovzorový plán je $9\times(45{+}30{+}20)$ za $9\cdot10+15=105$. Plán
-  na obrázku má $7$ rolí a $2$ vzory, tedy $70+30=100$, a to je optimum (pro $K\ge2$). Bez přestavení ($s=0$) by
-  stačilo také $7$ rolí, ale s třemi vzory.
+  na obrázku má $7$ rolí a $2$ vzory, tedy $70+30=100$, a to je optimum (pro $K\ge2$; při $K=1$ je
+  optimum $105$): každý plán se dvěma a více vzory stojí aspoň $70+2\cdot15$.
 
   .centered:
 
@@ -1467,7 +1468,8 @@ Procvičování.
       \draw[|-|,black!60] (0,-2.2) -- node[below,font=\scriptsize] {$W=100$} (100,-2.2);
 
   Dva použité vzory: $2+5=7$ rolí dá $5$ kusů šířky $45$, $2\cdot2+5=9$ kusů šířky $30$ a $2\cdot2+5=9\ge6$ kusů
-  šířky $20$. "Všimni si:".emphasize přestavení nutí šetřit vzory, i když nějaká role zůstane navíc.
+  šířky $20$. "Všimni si:".emphasize objednávka je jen dolní mez – rolí šířky $20$ je $9$ místo $6$, a plán
+  je přesto optimální.
 
 
 .Exercise:
@@ -1673,7 +1675,8 @@ Procvičování.
 
 
   "Malá instance".notion "(nad rámec zadání, ověřeno hrubou silou)".emphasize: koloběžka $\mathrm{Ko}$ ($d=5$)
-  se skládá z rámu $\mathrm{R}$ a dvou kol $\mathrm{O}$, kolo ze dvou ložisek $\mathrm{L}$.
+  se skládá z rámu $\mathrm{R}$ a dvou kol $\mathrm{O}$, kolo ze dvou ložisek $\mathrm{L}$. Přípravek koloběžky
+  bereme $g=0$ (koloběžky se vyrábět musí, jinak by jen přičetl konstantu).
 
   .centered:
 
@@ -1698,7 +1701,7 @@ Procvičování.
   title: 'Testová úloha 3.18 [6 bodů]'
   label: tu-3-18
 
-  Firma plánuje investice na roky $1,\dots,T$ s počátečním kapitálem $K_0$. Projekt $j\in J$ trvá $L_j$ let;
+  Firma plánuje investice na roky $1,\dots,T$ s počátečním kapitálem $K_0\in\N$. Projekt $j\in J$ trvá $L_j$ let;
   je-li zahájen v roce $s$, má v roce $s+\tau$ ($\tau=0,\dots,L_j-1$) peněžní tok $a_{j,\tau}\in\mathbb Z$
   (záporný je výdaj, kladný příjem). Každý projekt lze zahájit nejvýše jednou, nejdříve v roce $e_j$, a musí
   skončit nejpozději v roce $T$. Co se v roce neutratí, přechází do dalšího roku (bez úroku); zůstatek na konci
@@ -1722,7 +1725,8 @@ Procvičování.
 
     .item:
 
-      $m_t\ge0$ pro $t=1,\dots,T$: zůstatek na konci roku $t$ (konstanta $m_0:=K_0$).
+      $m_t\in\mathbb Z_{\ge0}$ pro $t=1,\dots,T$: zůstatek na konci roku $t$ (konstanta $m_0:=K_0$; všechna data
+      jsou celá, takže zůstatky jsou celé čísla).
 
 
   "Účelová funkce a omezení:".notion
@@ -1733,7 +1737,7 @@ Procvičování.
     \text{(1)}\quad & \sum_{s\in S_j} x_{j,s} \le 1 && \forall j\in J \\
     \text{(2)}\quad & m_t = m_{t-1} + \sum_{j\in J}\ \sum_{\substack{s\in S_j\\ 0\le t-s<L_j}} a_{j,t-s}\,x_{j,s} && \forall t=1,\dots,T \\
     \text{(3)}\quad & x_{j',s'} \le \sum_{s\in S_j,\ s+L_j\le s'} x_{j,s} && \forall (j,j')\in P,\ s'\in S_{j'} \\
-    \text{(4)}\quad & x_{j,s}\in\{0,1\},\ m_t\ge0
+    \text{(4)}\quad & x_{j,s}\in\{0,1\},\ m_t\in\mathbb Z_{\ge0}
 
 
   .description:
