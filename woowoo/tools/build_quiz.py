@@ -7,7 +7,7 @@ Zařazení: typové úlohy typ-T-k a testové úlohy tu-T-k mají typ T, ukázko
 (řádek „N – …“; část za „a ze sbírky“ je ze sbírky), cvičení podle tabulky CV níže.
 Spouští ho tools/build_web.sh po link_terms.py:  python3 tools/build_quiz.py ../skripta/html
 """
-import json
+import html, json
 import re
 import sys
 from pathlib import Path
@@ -91,9 +91,29 @@ def snippet(html, n=140):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
 
 
+def unwrap_tex(t):
+    """\\href{url}{X} a \\class{c}{X} -> X (odkazy do pojmů v nadpisu kvízu nedávají smysl)."""
+    out, i = [], 0
+    while i < len(t):
+        m = re.match(r"\\(href|class)\{", t[i:])
+        if not m:
+            out.append(t[i]); i += 1; continue
+        j, d = i + m.end(), 1
+        while d:
+            d += {"{": 1, "}": -1}.get(t[j], 0); j += 1
+        if t[j:j + 1] == "{":
+            k, d = j + 1, 1
+            while d:
+                d += {"{": 1, "}": -1}.get(t[k], 0); k += 1
+            t = t[:i] + t[j + 1:k - 1] + t[k:]
+        else:
+            i = j
+    return "".join(out)
+
+
 def title_of(div):
     m = re.search(r'<p class="admonition-title">(.*?)</p>', div, re.S)
-    return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+    return unwrap_tex(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()) if m else ""
 
 
 def main():

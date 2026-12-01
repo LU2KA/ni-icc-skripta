@@ -86,6 +86,10 @@
     }
   }
 
+  function tmath(t) {
+    return esc(t).replace(/\\\(([\s\S]*?)\\\)/g, function (m) { return '<span class="arithmatex">' + m + "</span>"; });
+  }
+
   function typeset(el) {
     if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
       MathJax.startup.promise.then(function () { return MathJax.typesetPromise([el]); }).catch(function () {});
@@ -165,7 +169,7 @@
       var s = st(u.id);
       h += '<li class="quiz-item' + (s.done ? " is-done" : "") + '" data-i="' + i + '">' +
         '<span class="quiz-tick">' + (s.done ? "✓" : "") + "</span>" +
-        '<span class="quiz-item-title">' + esc(u.title) + (u.snippet ? "<small>" + esc(u.snippet) + "</small>" : "") + "</span>" +
+        '<span class="quiz-item-title">' + tmath(u.title) + (u.snippet ? "<small>" + esc(u.snippet) + "</small>" : "") + "</span>" +
         (s.groups && s.groups.length ? '<span class="quiz-ingroups">' + s.groups.map(esc).join(", ") + "</span>" : "") +
         lvl(u.level) +
         '<span class="quiz-badge quiz-t' + u.type + '">' + u.type + "</span>" +
@@ -177,6 +181,7 @@
       '<button class="md-button quiz-export">Stáhnout zálohu</button> <label class="md-button quiz-import">Nahrát zálohu' +
       '<input type="file" accept="application/json" hidden></label></div>';
     app.innerHTML = h;
+    typeset(app);
   }
 
   function open(i) {
@@ -202,7 +207,7 @@
       '<button class="md-button quiz-prev">‹ Předchozí</button>' +
       '<span class="quiz-pos">' + (cur + 1) + " / " + list.length + "</span>" +
       '<button class="md-button quiz-next">Další ›</button></div>' +
-      '<h2 class="quiz-title">' + esc(u.title) + "</h2>" +
+      '<h2 class="quiz-title">' + tmath(u.title) + "</h2>" +
       '<p class="quiz-meta"><span class="quiz-badge quiz-t' + u.type + '">' + u.type + "</span> " + esc(TYPES[u.type]) + " · " +
       lvl(u.level) + " · " + esc(u.source) + ' · <a href="' + u.url + '">otevřít ve skriptech</a></p>' +
       '<div class="quiz-task">' + u.task + "</div>" +
